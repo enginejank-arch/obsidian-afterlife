@@ -7,7 +7,7 @@
 **Authority:** Obsidian vault is canonical. This document applies approved lobby, match, and five-map decisions; it does not certify runtime readiness.  
 > **Identifier correction — 27 December 2026:** This architecture document was initially labeled “OD-067” as a design handoff. The owner-decision sequence now uses OD-067 for party-aware public matchmaking. This file is an architecture specification, not an owner decision; its canonical document identity is RS-LOBBY-MATCH-ARCH-001. The historical filename is retained for link compatibility.
 
-**Related authority:** OD-060, OD-063 through OD-068; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
+**Related authority:** OD-060, OD-063 through OD-069; V1 Map Portfolio; LobbyService API Contract; Five-Map V1 Runtime Integration Requirements and Implementation Backlog; Implementation Traceability and Release Readiness Matrix.
 
 ## 1. Decision and intent
 
@@ -92,7 +92,7 @@ No second controller, AI replacement, or alternate controller count is implied. 
 
 The matchmaking fill window is approximately 30 seconds.
 
-1. A compatible queue cohort is formed from eligible players/parties.
+1. A compatible queue cohort is formed from players/eligible intact parties. Players enter without a role choice or role ticket.
 2. The server reserves the match context and selected map/pillar.
 3. The queue attempts to fill to 12 total players.
 4. If 12 eligible players are secured before the fill window expires, launch immediately.
@@ -115,11 +115,15 @@ Party membership is an atomic matchmaking unit unless the user explicitly leaves
 
 The party maximum is not separately established by this document. It cannot exceed the 24-member social-lobby capacity, and it must be bounded by the 12-player match capacity for a single match cohort.
 
-### 4.4 Role assignment and fairness
+### 4.4 Server-assigned roles and fairness — OD-069
 
-Exactly one player is assigned as Threat Controller. Role assignment must be server-authoritative and use the canonical role/fairness system. The matchmaker may not treat a party leader's UI selection as authoritative role assignment. The queue must ensure at least one eligible controller candidate and at least one eligible Survivor candidate before launch.
+Players queue as participants and cannot choose, request, ticket, opt into, or opt out of Survivor or Threat Controller. Do not provide a role-selection UI, role-preference field, role ticket, or client-supplied role declaration in matchmaking requests or snapshots.
 
-The detailed controller preference, opt-in/opt-out, fairness history, and role reassignment policy must reconcile with RoleService and its persistent role history. Do not create a second independent role-selection authority inside LobbyService or the client.
+RoleService is the sole authority for assigning exactly one human Threat Controller. Every other participant in the frozen match roster is assigned Survivor. Matchmaking may request or consume the authoritative assignment but must not implement an independent role-selection or fairness algorithm. A party leader cannot select roles for party members, and a party remains an indivisible Survivor group under OD-067.
+
+The assigned role may be shown to a player only after the server commits the assignment; this is read-only presentation. The frozen match context and destination admission must validate the same server-authored assignment. Client claims never establish role.
+
+If RoleService cannot produce exactly one valid Threat Controller and at least one Survivor, the match is invalid and must not launch. Continue/re-evaluate within the approved queue lifecycle or fail closed; never fabricate a missing role. Detailed role eligibility, fairness-history weighting, repeat-role avoidance and assignment algorithm remain owned by RoleService and its separately approved policy. Do not invent new numeric weights or eligibility exceptions.
 
 ### 4.5 Map selection and queue compatibility
 
@@ -133,11 +137,11 @@ A selected MapId is not sufficient to launch. The server must confirm the map is
 
 Required user flows:
 
-1. **Solo arrival:** player enters an open social lobby; one-member lobby is valid.
+1. **Solo arrival:** player enters an open social lobby; one-member lobby is valid. A solo queues as an unassigned participant, not as a requested Survivor or Threat Controller.
 2. **Create party/lobby:** player creates a public or private social group within the 24-member capacity.
 3. **Invite/join:** invited users join after server-side privacy, capacity and membership checks.
 4. **Discover:** player inspects all five destinations and current truthful availability.
-5. **Queue:** party leader or authorized member initiates the approved queue flow; all party members receive the same queue state.
+5. **Queue:** party leader or authorized member initiates the approved queue flow; all party members receive the same queue state. No member chooses or requests a match role.
 6. **Fill:** server forms a valid roster within the 30-second target window.
 7. **Roster lock:** server freezes the selected participants, party units, roles, map and versioned match context.
 8. **Transfer:** trusted backend prepares the match and moves only the frozen roster.
@@ -155,7 +159,7 @@ The lobby remains a social environment, not a mandatory pre-match tutorial. A pl
 | PartyService (new logical responsibility; may be integrated with LobbyService only through explicit contract) | Atomic party membership, leader and party generation | Durable match transfer or role fairness |
 | MapCatalog (shared authoritative catalog) | Five stable MapIds, pillar, controller identity/mode, display keys, availability and catalog version | Runtime map loading or vote state |
 | MapVoteService | Vote IDs/revisions, eligible voter snapshot, votes, finalization and selected MapId | Lobby membership or match roster |
-| MatchmakingService (new) | Queue cohorts, 30-second fill window, compatible roster selection, 12-player cap and party integrity | Mutating lobby internals or independently assigning roles |
+| MatchmakingService (new) | Unified queue cohorts, population-first compatible Forming-match fill, 30-second fill window, 12-player cap and party integrity; consume the server-authored RoleService assignment | Mutating lobby internals, exposing player role choice/tickets, or independently assigning roles |
 | RoleService | Exactly-one-controller assignment and role fairness | Client-side role selection |
 | MatchCoordinator / MatchBackend | Start authorization, durable reservation, transfer, reconciliation | Recomputing the social party roster after lock |
 | MatchArrivalService / MatchRuntime | Destination admission, roster validation, map/controller context and startup | Accepting client-asserted roster or map state |
@@ -179,7 +183,7 @@ Minimum public lobby snapshot:
 - Host/party leader identity as allowed by privacy rules.
 - Party roster and party generation.
 - Destination catalog version and five availability states.
-- Queue state and queue generation when applicable.
+- Queue state and queue generation when applicable. No player-selected role or role-ticket field.
 - VoteId/VoteRevision and public counts when applicable.
 - Server-authoritative queue elapsed/remaining time.
 
@@ -188,7 +192,7 @@ Minimum frozen match context:
 - MatchId.
 - LobbyId / originating party IDs as permitted.
 - Roster user IDs and join order.
-- Exactly one assigned Threat Controller and Survivor role assignments.
+- Exactly one server-assigned Threat Controller and server-assigned Survivor roles; assignment source/version or authoritative reference as defined by RoleService.
 - MapId and MapVersion.
 - ThreatId / controller mode.
 - ObjectiveGraphVersion.
@@ -212,7 +216,7 @@ No secret transfer token or ReservedServerId is exposed to clients. The frozen m
 - **Player disconnect after roster lock:** follow transfer recovery and destination admission policy; never silently mutate the frozen roster.
 - **Transfer uncertain:** reconcile against durable MatchBackend state; do not reopen or duplicate the start.
 - **Duplicate request:** idempotent request/correlation behavior where a mutation can be retried.
-- **Unauthorized map/role/party request:** reject server-side and rate-limit.
+- **Unauthorized map/role/party request:** reject server-side and rate-limit. Reject client attempts to choose/request a role or submit role tickets; role assignment is server-owned.
 - **Capacity race:** serialize or atomically compare-and-set membership and capacity.
 - **Client timer/count tampering:** ignore client-provided values for launch, roster or availability.
 - **Cross-lobby contamination:** vote and queue records are scoped by stable IDs and generation/revision.
@@ -232,7 +236,7 @@ Record privacy-conscious, server-authored events sufficient to diagnose the full
 - destination inspected and map vote/preference lifecycle;
 - queue entered/exited, QueueGeneration, queue wait duration and reason;
 - roster composition and whether launch was full or underfilled;
-- party deferral reason and role eligibility failures;
+- party deferral reason, RoleService assignment outcome and role eligibility failures; do not record or expose player role preferences because none are collected;
 - selected MapId, map/catalog/content versions and runtime-ready result;
 - roster lock, reservation, transfer attempt, arrival and reconciliation;
 - disconnect stage, cancellation, match start and return-to-hub.
@@ -251,11 +255,13 @@ Track queue time distributions, 12-player fill rate, underfilled launch rate, in
 - [ ] Mobile, gamepad and keyboard/mouse can complete all essential flows.
 
 ### Matchmaking
-- [ ] A two-player roster (one Survivor, one Threat Controller) can start.
+- [ ] A two-player roster (one server-assigned Survivor, one server-assigned Threat Controller) can start.
 - [ ] A 12-player roster (one Threat Controller, eleven Survivors) can start.
 - [ ] No match can exceed 12 participants.
 - [ ] No match can contain more than one Threat Controller.
-- [ ] No match can start without at least one Survivor and one Threat Controller.
+- [ ] No match can start without at least one server-assigned Survivor and exactly one server-assigned Threat Controller.
+- [ ] No client or UI path can choose, request, ticket, opt into or opt out of either role.
+- [ ] Role assignment is committed by RoleService and validated in the frozen roster and at destination admission.
 - [ ] A valid 12-player roster launches immediately when secured before timeout.
 - [ ] A valid underfilled roster launches at the approximately 30-second window expiry.
 - [ ] An invalid or under-two-player roster does not launch at expiry.
@@ -321,7 +327,7 @@ Track queue time distributions, 12-player fill rate, underfilled launch rate, in
 This architecture does not approve:
 - a social hub theme, final floor plan dimensions, final portal art or final map-preview assets;
 - a maximum party size below the 24-member lobby limit;
-- exact controller opt-in/opt-out and role-preference policy;
+- detailed RoleService eligibility and fairness algorithm parameters (player role choice, role tickets and role opt-in/opt-out are prohibited by OD-069);
 - vote duration, tie-break, no-vote, rejoin-vote or private between-match vote behavior;
 - a specific physical interaction method for each destination;
 - public queue regional partitioning, skill-based matchmaking or latency thresholds;
@@ -331,7 +337,13 @@ This architecture does not approve:
 
 These remain separate owner decisions or implementation/verification gates.
 
-## 14. Source reconciliation snapshot
+## 14. OD-069 policy reconciliation
+
+OD-069 is approved with modification by the Project Owner on 27 December 2026. Matchmaking is unified and population-first, but players have no role-selection agency: there are no Survivor/Threat Controller selectors, role tickets, role preferences, or role opt-in/opt-out controls. RoleService alone assigns exactly one human Threat Controller; all other roster members are Survivors. Party members remain an indivisible Survivor group. A match that cannot obtain a valid server-authored role composition must not launch. This policy does not define new RoleService weighting/eligibility values.
+
+**Source and verification impact:** remove any client role-choice or role-ticket payloads, UI, telemetry, queue fields and tests if present; add negative tests proving such client inputs are rejected/ignored and positive tests proving RoleService assigns exactly one controller. Do not mark implementation complete until source, contracts, tests and runtime evidence are reconciled.
+
+## 15. Source reconciliation snapshot
 
 Static review of the canonical source on 2026-12-27 found:
 - `LobbyPolicy.lua` and `MultiplayerConfig.lua` in the inspected GitHub main snapshot still showed 8/10/12 values and 8-player minimum/capacity; the current canonical vault traceability matrix records a later source addendum implementing the 2-player floor. Reconcile the exact current branch/head before changing these files.
@@ -344,7 +356,7 @@ Static review of the canonical source on 2026-12-27 found:
 
 This is a static source snapshot, not a test report. The Obsidian vault remains the source of truth. Before any code patch, refresh the exact source branch and reconcile the later canonical source changes to avoid overwriting the approved 2-player floor.
 
-## 15. Completion truth
+## 16. Completion truth
 
 This document establishes the target architecture and acceptance criteria. It does not mean the lobby UI, physical hub, five-map catalog, party integrity, matchmaking queue, transfer path, maps, or tests are implemented. Mark each phase complete only with source diff plus relevant automated/Studio/runtime evidence.
 
