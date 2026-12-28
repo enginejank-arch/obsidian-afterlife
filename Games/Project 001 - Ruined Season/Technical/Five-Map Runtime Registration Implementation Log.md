@@ -290,3 +290,22 @@ All generated models are marked `PrototypeOnly=true`, `RuntimeReady=false`, `Map
 The validator checks stable IDs, semantic folders, controller markers, objective/ability presence, non-final objective markers, dedicated final escape, dependency references and objective graph acyclicity. It intentionally reports missing numeric tuning, ability effect definitions, approved version bundle and human geometry/traversal review as blockers.
 
 **Execution status:** Source and static assertions were checked from GitHub. The scripts have not been run in Roblox Studio, and no generated Workspace models have been inspected or playtested. This wave creates the repeatable authoring tool, not verified map geometry.
+
+
+## Implementation wave 9 — matchmaking-stack authoring port
+
+**Date:** 2026-12-28  
+**Branch:** `implementation/five-map-greybox-authoring`  
+**Draft PR:** [#16 — Add five-map greybox authoring workflow](https://github.com/enginejank-arch/Afterlife/pull/16)
+
+The Studio greybox generator, semantic validator, authoring checklist and map template contract were ported to a new branch created directly from the current PR #10 matchmaking/shop head (`codex/rs-od065-queue-shop-integration-v3`, base SHA `6f631d3f7e237c0cd708a228ef3ba51d862580fc)). This avoids overwriting the newer matchmaking/shop implementations with the older backend snapshots carried by PR #14.
+
+The port also aligns prototype controller-mode labels with the PR #10 MapCatalog (`EmbodiedHunter` / `EnvironmentalSystem`) and adds a second fail-closed MapLoader boundary: catalog entries must be runtime-ready and a template marked `PrototypeOnly` cannot load.
+
+**Stack verification:** GitHub compare reports PR #16's branch as 9 commits ahead and 0 behind its declared PR #10 head base, with six changed files. Static assertions pass for all five prototype map definitions, representative IDs across the 38-region set, explicit map-specific route graphs, objective-region assignments, controller-mode alignment, prototype/readiness flags, Studio-only execution, semantic objective-DAG validation and runtime project exclusion.
+
+**Merge status:** PR #16 remains draft. GitHub's PR metadata currently reports `mergeable=false` even though the compare endpoint reports 0 commits behind; do not assume merge readiness until GitHub recalculates and the PR is reviewed.
+
+PR #14 remains the separate five-map runtime integration branch based on `main`; it is not reconciled with PR #10/PR #13 and must not be merged directly. PR #13's lobby-client work remains a separate integration dependency.
+
+**Execution boundary:** The generator has still not been executed in Roblox Studio. No generated models exist in a verified Studio session, and no geometry, traversal, performance, multiplayer or device test is claimed.
