@@ -211,3 +211,27 @@ Use these terms consistently:
 - **RuntimeReady:** only after the approved map manifest, content/version bundle, assets, required services, automated checks and Studio evidence satisfy the release gate.
 
 No open PR, source file, or structural validator alone proves a map is playable.
+
+
+## 10. Disaster Controller source implementation detail — PR #40 branch
+
+Further inspection of `src/server/Services/DisasterControllerService.lua` on `codex/rs-threat-service` returned blob SHA `3143a011ce6ff9b1eec694ce6f8a2d960fd69def`.
+
+The inspected implementation:
+- creates reliable RemoteEvents `RuinedSeasonDisasterAbilityRequest` and `RuinedSeasonDisasterAbilityResult`;
+- accepts client intent as AbilityId, RegionId and RequestId only;
+- validates active Player, assigned Threat role, map-specific ThreatRole, current MatchId/MapId, allowed match phase, known AbilityId and allowed RegionId;
+- validates the target region exists in server MapContext;
+- applies additional fuel/firebreak/fuel-consumed checks for Wildfire Spot Fire;
+- uses a request ledger keyed by MatchId/UserId/RequestId; same payload returns the previous result and a changed AbilityId/RegionId payload conflicts;
+- checks per-ability cooldown;
+- emits a Warning hazard via MapHazardService where WarningSeconds > 0, then rechecks match phase before creating the Active effect;
+- returns Accepted first, then Applied or Rejected to the controller.
+
+Related inspected `MapHazardService.lua` blob SHA `191da8e68e68dc662f8a5c933f95da6c02eb8de5` owns region/effect state, version-bound ApplyHazard/ClearHazard, per-region snapshots and local server BindableEvent changes.
+
+**Specific gap:** the inspected DisasterControllerService has no `GetSnapshot` method. Its result RemoteEvent replies to the requester, while MapHazardService.HazardChanged is server-local. The controller UI therefore still needs an authorized initial/snapshot/resync and region-state update adapter for late join/reconnect, missed events and client role context. This is described in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]].
+
+**Additional hardening:** the inspected DisasterControllerService checks a per-ability cooldown and RequestId idempotency, but no explicit global/per-player request-rate limiter is visible in the inspected RequestAbility path. Add bounded request ingress/rate limiting before production. The role/phase/allowed-region checks do not replace transport flood protection.
+
+No client Command Deck was found in the inspected authoring branch client tree (ShopController only). The server service is source present on a draft PR branch; no Studio or multiplayer execution is claimed.
