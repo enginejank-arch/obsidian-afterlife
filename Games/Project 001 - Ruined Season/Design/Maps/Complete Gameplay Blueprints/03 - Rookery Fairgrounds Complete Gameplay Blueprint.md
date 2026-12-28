@@ -96,9 +96,9 @@ Survivors can verify by checking the reflection response, following the cue to i
 | `RF_TOLLING_BELL` | Create temporary pressure in one broad sector | Distinct bell preparation/strike; Survivor leaves sector, takes cover or uses an optional sound control | Coarse sector only; no exact location reveal |
 | `RF_MIRROR_LURE` | Create a short-lived distorted reflection/decoy silhouette or false attraction cue at one registered point | Stable lure signature in reflection/audio/light behavior; Survivor verifies through a second channel, checks the actual route or chooses not to commit | Cannot impersonate a real teammate identity or authoritative player marker, objective prompt, objective completion, system warning or extraction state; lure is bounded and expires |
 | `RF_RIDE_REVERSAL` | Change one eligible attraction shutter/route segment | Motor clank, light sequence and route marker show pending change | One segment; never changes collision unexpectedly beneath a player or closes every path |
-| `RF_SHOWTIME` | A bounded reveal/engagement window that makes the Bellman's staged presence or intended pressure lane conspicuous for a short authored state | Distinct start cue, spotlight/attention shift and persistent end cue; Survivor breaks the announced sightline, changes route, uses cover or waits for the window to resolve | Does not disable Survivor controls, suppress trusted HUD or create a guaranteed hit; duration, exact reveal semantics and any follow-up attack remain catalog/tuning decisions, not an assumed rush |
+| `RF_SHOWTIME` | Localized stage pressure that reveals recent activity sectors to the Bellman, not exact Survivor positions | Spotlight/announcer wind-up and marked affected region; Survivor can silence the registered stage-power interaction, take cover or move beyond the marked area | Coarse sector information only; no exact position, wall outline, private inventory or guaranteed hit; does not disable controls or suppress trusted UI |
 
-**Bellman signature object:** one tolling instrument is the primary recognition prop. Active sound stations can echo its signature but must not visually duplicate the instrument. Keep Bellman movement physical and deliberate. The current design dossier treats Showtime as a timed reveal/engagement window, not a separate committed rush. Any follow-up attack must be defined by its own approved ability/effect state rather than smuggled into Showtime.
+**Bellman signature object:** one tolling instrument is the primary recognition prop. Active sound stations can echo its signature but must not visually duplicate the instrument. Keep Bellman movement physical and deliberate. The newer ThreatAbilityCatalog defines Showtime as localized stage pressure that reveals activity sectors, not exact positions, through a bounded spotlight/announcer event. Survivor responses are to silence stage power, use cover or move beyond the marked region. Do not reinterpret it as a short-range rush or omniscient reveal. Any follow-up attack must be a separately approved ability/effect state.
 
 ## 6. Optional attraction interactions
 
@@ -129,7 +129,7 @@ Candidate buildables: `BUILDABLE_PORTABLE_WORKLIGHT` and `BUILDABLE_NOISE_DAMPEN
 4. **Service Yard:** power repair; Bellman chooses route pressure, bell sector or attack threat, not all at once.
 5. **Gate release:** mechanical gate animation gives clear state; ride reversal may change one approach but alternate remains.
 6. **Rescue signal:** active beacon creates final pressure opportunity.
-7. **Perimeter escape:** use either approach; Bellman may open one bounded Showtime reveal/engagement window or choose a separate committed attack opportunity, then enters its authored recovery state.
+7. **Perimeter escape:** use either approach; Bellman may create one bounded Showtime stage-pressure sector or choose a separate legal attack opportunity, then enters its authored recovery state.
 
 ## 9. Visual, audio and UI requirements
 
@@ -209,3 +209,8 @@ The newer game-repository `Design/Maps/ThreeMapExperienceDossiers.md` and Threat
 - Mirror Lure as a short-lived distorted reflection/decoy silhouette or false attraction cue, never an authoritative player identity or trusted UI event.
 
 This blueprint now aligns to those concepts. Exact reveal scope, privacy, duration, attack follow-up, cooldown, telegraph timing and effect behavior remain owned by the approved ThreatAbilityCatalog and are not numerically specified here.
+
+
+## Ability source cross-reference — exact Showtime grammar
+
+The PR #40 ThreatAbilityCatalog source describes RF_SHOWTIME as: localized stage pressure that reveals activity sectors, not exact positions; a bounded spotlight/announcer pressure event; Survivor counterplay is to silence stage power, take cover or leave the marked area. This is the more precise current source concept and supersedes the earlier generic "reveal/engagement window" shorthand. It is still DesignOnly and has no approved timing/cooldown values.
