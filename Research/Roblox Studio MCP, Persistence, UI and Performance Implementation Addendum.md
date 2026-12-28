@@ -354,3 +354,7 @@ See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling 
 - Custom rapid player-to-player messaging falls under TextChatService rules. Trade toasts and preset one-way notices stay non-chat; do not add free-text trade chat through ordinary remotes.
 - Roblox permits multiple BindToClose callbacks but runs them in parallel with a 30-second deadline. AFTERLIFE retains one ShutdownCoordinator for deterministic ordering, not because the platform permits only one callback.
 - Studio MCP searches are bounded; save_place does not publish; studio_id can change when a place is closed/reopened. Re-enumerate and verify target identity.
+
+## Third-pass smoothness and communication notes — 27 December 2026
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16 for new acceptance criteria: frame-time profiling (not average FPS), selective ContentProvider preloading, first-60-second API load sequencing, AutomaticSize/constraint stress tests, and May 2027 Quick Words/platform-integrated chat readiness. The current MicroProfiler and Script Profiler evidence requirements should be applied in both Client and Server contexts.
