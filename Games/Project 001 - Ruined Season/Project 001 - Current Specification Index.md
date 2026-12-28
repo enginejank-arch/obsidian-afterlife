@@ -104,3 +104,5 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — typed server ownership and transaction contract.
 - [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — progression HUD, profile, Quest Board and dual-route Shop.
 - [[Production/Ruined Season Shop Catalog Expansion/README - Shop Catalog Expansion]] — full catalog and implementation workstream navigation.
+
+- [[Architecture/Ruined Season Progression and Salvage Integration Crosswalk - Existing Project Authority]] — explains how the new features fit the existing Project 001 service, persistence, match result, inventory, monetization and UI contracts.
