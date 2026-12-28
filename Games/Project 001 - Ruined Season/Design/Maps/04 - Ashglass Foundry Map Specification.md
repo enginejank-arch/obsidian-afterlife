@@ -102,3 +102,8 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 ## Audio implementation cross-reference
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for AF region beds, objective cues and Breaker wind-up/impact/recovery signatures. The inspected feature-branch MonsterEffectCatalog has BREAKER_BREACH_CHARGE and BREAKER_SHATTER_GRIP, which alter registered barriers/obstacles; these are not verified implementations of AF_GROUNDING_BLOW, AF_RIPPER_CHARGE, AF_FORGE_LOCK or AF_TEMPERED_HIDE. Do not assign sound cues by semantic guess.
+
+
+## Manifest point-integrity audit dependency
+
+See [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]. The inspected PR #21 draft manifest currently maps all six Ashglass ObjectivePoints to AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT, although Furnace Stabilize, Clear Shipping, Release Gate and the optional objectives are separate nodes/regions. Its extraction marker is also assigned to AF_BREAK_ROOM_SHELTER while the map specification and greybox route map point to AF_SHIPPING_BAY. Treat these as blocking manifest defects until repaired and compiler-validated. Do not wire objective audio against the incorrect points.
