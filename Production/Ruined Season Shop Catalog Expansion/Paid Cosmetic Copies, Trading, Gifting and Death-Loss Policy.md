@@ -137,11 +137,12 @@ Roblox's PolicyService reference defines `IsPaidItemTradingAllowed`: when true, 
 
 If Managed Pricing or regional Developer Product pricing is enabled for any transferable product:
 
-- Use `MarketplaceService:GetUsersPriceLevelsAsync({senderUserId, recipientUserId})` at transfer time. Do not rely on a stale cached value.
+- Use `MarketplaceService:GetUsersPriceLevelsAsync({senderUserId, recipientUserId})` at player join for session context and re-fetch fresh values at final transfer confirmation. Roblox price levels can change; do not cache beyond the current session or rely on an earlier offer-stage value.
+- PriceLevel is an integer from 1 to 1000. 1000 represents the full global price; 500 represents 50% of the full global price.
 - For gifts, allow only when sender price level is greater than or equal to recipient price level.
 - For trades, allow only when both price levels are equal.
-- If the call fails, returns a missing value, or cannot establish the comparison, fail closed and do not transfer.
-- Recheck this rule at final confirmation, not just when the offer is opened.
+- If the call fails, a participant is missing, or either price level is absent/invalid, fail closed and do not transfer.
+- Use MarketplaceService:GetProductInfoAsync() or GetDeveloperProductsAsync() for runtime display of player-specific Developer Product prices; proposed defaults in the Vault are never the runtime price.
 
 Roblox's official regional pricing guidance explicitly recommends the API to regulate Developer Product transfers and gives these gift/trade comparison examples. The price level ranges from 1 to 1000, and Roblox warns against caching values across sessions. [Regional pricing and transfer protection](https://create.roblox.com/docs/production/monetization/regional-pricing).
 
