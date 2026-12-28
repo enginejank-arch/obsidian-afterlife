@@ -7,9 +7,9 @@
 ## Source implementation
 
 Repository: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)  
-Implementation PR: [#38 — versioned disconnect and survivor victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/39)  
-Branch: `codex/rs-outcome-policy-on-combat`  
-Stack: [PR #36 — canonical Survivor participant state service](https://github.com/enginejank-arch/Afterlife/pull/36) → [PR #37 — server-authoritative combat effects and revive lifecycle](https://github.com/enginejank-arch/Afterlife/pull/37) → [PR #39 — outcome-policy foundations](https://github.com/enginejank-arch/Afterlife/pull/39)
+Implementation PR: [#38 — versioned disconnect and survivor victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/46)  
+Branch: `codex/rs-policy-results-stack-on-threat-orchestrator`  
+Stack: [PR #36 — canonical Survivor participant state service](https://github.com/enginejank-arch/Afterlife/pull/36) → [PR #37 — server-authoritative combat effects and revive lifecycle](https://github.com/enginejank-arch/Afterlife/pull/37) → [PR #40 — full five-map ThreatService and ThreatAbilityCatalog](https://github.com/enginejank-arch/Afterlife/pull/40) → [PR #46 — consolidated result, policy, reward and recovery integration](https://github.com/enginejank-arch/Afterlife/pull/46)
 
 The draft is stacked after PR #37 so its test-project changes preserve the combat test registration. It adds:
 
@@ -47,7 +47,7 @@ This PR is a policy/state foundation, not the complete match lifecycle:
 
 - Policy test cases are authored and registered; they have **not** been executed in Roblox Studio.
 - No Luau parser/build, live DataStore/TeleportService test, target-place runtime test, asset validation, publish or deployment is claimed.
-- PR #39 is a draft and remains unmerged.
+- PR #46 is a draft and remains unmerged.
 - Static source additions are not evidence that any match can currently be played.
 
 ## Next implementation dependencies
@@ -59,3 +59,32 @@ This PR is a policy/state foundation, not the complete match lifecycle:
 5. Validate all five production maps, then run Studio multiplayer and failure-recovery acceptance tests.
 
 Related authorities: [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]], [[Games/Project 001 - Ruined Season/Architecture/README - Project 001 Architecture Index]], and the canonical owner register in [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]].
+
+
+## Consolidated implementation checkpoint — 27 December 2026
+
+The active source review target is now [Afterlife PR #46](https://github.com/enginejank-arch/Afterlife/pull/46), branch `codex/rs-policy-results-stack-on-threat-orchestrator`. It is based on the fuller Threat orchestration in PR #40, not the superseded thin facade. Dependency chain: PR #36 → #37 → #40 → #46. The earlier duplicate/sibling source PRs #38 and #39, and #41–#45, were closed as superseded with their intended non-duplicate changes consolidated into #46.
+
+### Additional implementation on PR #46
+
+- MatchResultsStoreProvider: explicit DataStore identity/scope/key prefix/schema/claim lease; unavailable unless configured.
+- ReturnFailurePolicy: pure versioned failure-class rules; unknown classes remain unclassified/Pending.
+- BoundedRetryScheduler with result, per-grant reward and return adapters; explicit policy version, interval and ceiling.
+- RewardPolicy: versioned per-role base/outcome/contribution/cap rules, immutable GrantId payloads and injected canonical fingerprints. It does not invent reward values or AFK eligibility.
+- MatchResultsService preserves Pending/Unavailable reward-policy status without persisting an incomplete final aggregate.
+- RewardService: durable per-GrantId dispatcher using repository claim, idempotent PlayerDataService profile transaction and claim completion; transient failures release only the matching claim and schedule a bounded retry.
+- MatchResultsRepository: claim-identity/revision-guarded ReleaseGrantClaim.
+- MatchRuntimeService forwards ProfileLoaded to RewardService when the service is injected.
+- The MatchPlaceReadinessGate's current module-presence check is 43/43 on the consolidated branch. This is structural presence only.
+
+### Still blocked
+
+- MatchPlaceBootstrap still does not construct/start MatchRuntimeService or the full match/results/reward/return dependency graph.
+- MatchService still uses its legacy team escape flag and mutable ActiveSurvivorCount outcome/disconnect path. The pure disconnect policy and canonical per-participant state work is not yet integrated into the match owner. The candidate AtLeastOneEscaped threshold is not approved or activated.
+- RewardService is implemented but not yet constructed/injected by MatchPlaceBootstrap.
+- Production store identity, reward definition and canonical fingerprint, reward eligibility/contribution producers, return failure classes and retry policies are not configured.
+- All five maps remain DesignOnly / RuntimeReady=false pending complete playable production templates, assets, version bundles and Studio verification.
+- Full launch shop catalog and end-to-end purchase/ownership/equip/receipt recovery remain incomplete.
+- No Roblox Studio run, automated test execution, live DataStore/Profile/Teleport test, publishing, deployment or multiplayer acceptance is claimed.
+
+The release verdict remains **not launch ready** despite 43/43 module presence.
