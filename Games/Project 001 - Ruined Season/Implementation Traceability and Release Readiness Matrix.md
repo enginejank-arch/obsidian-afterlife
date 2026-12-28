@@ -1024,3 +1024,18 @@ Current local evidence:
 - The source repository's Git metadata cannot currently be read by this sandbox due to Git's dubious-ownership check. No global Git safe-directory setting was changed. Therefore source HEAD, branch, divergence and sync status remain unverified.
 
 Release assessment: **not launch-ready**. The hard blockers remain production PlaceIds, complete MatchPlace composition, authored/runtime-ready maps and player-facing gameplay, client integration, approved result/reward/disconnect policies, monetization configuration, and operational/live verification. The next engineering increment should first make the source checkout identity and sync state verifiable, then close the highest-priority runtime composition gaps without weakening fail-closed gates or fabricating owner-controlled values. Only verification and sync checks have been run or are authorized under the current project instruction; no playtest, publish or deployment was performed.
+
+## Current source integration checkpoint — 2026-12-28
+
+The earlier local-source reconciliation above is superseded. A local branch `codex/ruin-season-integration-20261228` now tracks the newest coherent local integration candidate found in the fetched source refs: `origin/agent01/map-manifest-compiler-port-2026-12-28`. It preserves the five-map compiler, MatchPlace composition, gameplay/client/shop integrations, OD-070 reconciliation, and the Agent 08 QA artifacts as source history. This branch is separate from `main`; no blind merge was performed because merge preview showed conflicts in core service, map manifest, bootstrap and project-mapping files. The candidate remains a local integration branch and has not been published.
+
+Implemented on this branch:
+
+- Added the owner-confirmed UniverseId `10796067101` to `MultiplayerConfig`, with positive-integer validation.
+- Added `game.GameId` checks to both WaitingRoom and MatchPlace bootstraps so either place fails startup outside the approved experience.
+- Added and registered `MultiplayerConfigUniverseIdTest.server.lua`, covering valid place IDs plus zero and fractional UniverseId rejection.
+- Updated the source README to identify the current integration branch and distinguish integrated code from production readiness.
+
+Verification performed: Rojo 7.8.1 built `default.project.json`, `match.project.json`, and `test.project.json`; `git diff --check` reported no whitespace errors. The new test was registered but not executed. No TestEZ, Studio, live Roblox, multi-client, DataStore/Teleport, or publish verification is claimed.
+
+Release blockers remain: LobbyPlaceId and MatchPlaceId are zero sentinels; map content is prototype/design-only and all five maps remain `RuntimeReady=false`; owner-approved/operational policy and platform configuration gates remain; and human Studio/gameplay verification is outstanding. Source and vault work are locally saved; the owner retains publication.
