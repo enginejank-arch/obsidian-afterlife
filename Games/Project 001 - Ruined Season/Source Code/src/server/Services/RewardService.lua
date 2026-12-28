@@ -415,9 +415,11 @@ function RewardService:OnProfileLoaded(player: any)
 						if deliveryStatus ~= "Complete" then inboxPending += 1 end
 						end
 					end
+				else
+					-- NotFound/Pending reads are deliberately left unresolved. A pre-result
+					-- inbox entry is not authority to grant and may be a recoverable write.
+					inboxPending += 1
 				end
-				-- NotFound/Pending reads are deliberately left unresolved. A pre-result
-				-- inbox entry is not authority to grant and may be a recoverable write.
 			end
 		end
 	end
