@@ -109,3 +109,5 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 All Agent 06 landmark/Threat models remain Proposed / PrototypeOnly. The Studio utilities have not been executed, and no map is RuntimeReady.
 
 - [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] — material-family and damage-state implementation guidance for all five maps.
+
+- [[Art/Production/2026-12-28 Agent06 Cross-Modal Visual Equivalents for Agent07 81-Cue Catalog]] — visual equivalents for the 81-cue Agent 07 draft; no invented gameplay timing or hazard footprint.
