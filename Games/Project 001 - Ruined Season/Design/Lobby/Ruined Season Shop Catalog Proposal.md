@@ -79,3 +79,8 @@ Potential earnable families for later owner approval:
 Start with a small curated launch set rather than a large low-quality catalog: three Survivor outfit concepts, five threat identity cosmetics (one per V1 threat), a small universal emote set and profile banners. Expand only after the core shop, durable ownership, receipt recovery and item-quality pipeline are proven.
 
 No line in this proposal is an active product listing. The live MonetizationCatalog must remain empty until real IDs and approved grant definitions exist.
+
+
+## Pricing research cross-reference — 27 December 2026
+
+See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]] for the current Roblox platform research, proposed Robux price bands, launch assortment, Managed Pricing/Regional Pricing guidance, analytics plan and owner-supplied placeholder reconciliation contract. The proposed bands are not approved prices. Preserve all Product IDs and existing placeholder values until the owner-supplied SKU list is reconciled. Keep the active catalog empty and `CommerceEnabled=false` until the per-SKU release gates are satisfied.
