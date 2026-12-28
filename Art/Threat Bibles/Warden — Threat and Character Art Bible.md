@@ -83,3 +83,8 @@ Required: front/side/rear/three-quarter orthographic views; neutral scale refere
 - [ ] Provenance, asset IDs and lifecycle state recorded.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+
+
+## Audio event implementation dependency
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] to bind Warden's cues to validated states. Current feature-branch source treats Scent Trace and Echo Howl as Intel-only private hint results; the map specification requests a directional audio/visual tell for Echo Howl, so the reveal/audience contract must be resolved before wiring. Root Snare contact needs a dedicated server outcome signal. Pounce, Root Snare and Shadow Step need explicit manifest AbilityId-to-effect mappings. Preserve coarse information, committed recovery and no-omniscience fairness.
