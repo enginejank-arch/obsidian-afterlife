@@ -232,3 +232,16 @@ Expanded `Design/MapTemplateAuthoringContract.md` with map-specific stable autho
 
 The crosswalk preserves the approved one-Survivor sequential-completion requirement. It does not fabricate dimensions, coordinates, progress thresholds, cooldowns, warning/active durations, resource yields, health, costs, or asset IDs. Those remain TBD and prevent RuntimeReady until authored and tested.
 
+
+
+## Implementation wave 6 — objective marker completeness hardening
+
+The source branch now makes ObjectiveInteractionAdapter fail closed when:
+- an ObjectivePoints child is not a BasePart;
+- a marker lacks a matching objective definition, ProximityPrompt, positive progress amount or valid interaction cooldown;
+- a FinalEscape objective is incorrectly exposed through generic ObjectivePoints;
+- any non-FinalEscape objective definition has no bound ObjectivePoint.
+
+Initialization now disconnects any already-created prompt connections when validation fails, avoiding partial adapter registration leaks. Definitions marked `IsFinalEscape=true` are classified as final escape even if their ObjectiveType is a non-final category, keeping them on the dedicated EscapeCoordinator path.
+
+This hardening prevents a map from entering a match with a required objective that has no trusted interaction point. It is source-only and remains untested in Roblox Studio.
