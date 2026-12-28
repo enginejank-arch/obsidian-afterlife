@@ -99,3 +99,10 @@ Greybox tests must measure region readability, route ambiguity, cue discriminati
 ## Codex gameplay implementation handoff
 
 The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
+
+
+## Complete gameplay blueprint and interaction registry
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/03 - Rookery Fairgrounds Complete Gameplay Blueprint.md]] — detailed gameplay, area layout, objective steps, counterplay, resources, HUD/audio direction, greybox and map-specific QA.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds and world-state commit rules.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared item, transaction, routing, streaming and acceptance contracts.
