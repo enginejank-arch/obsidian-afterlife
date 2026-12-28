@@ -201,66 +201,117 @@ Keep one ProcessReceipt owner per server process. All profile mutations pass thr
 
 Use approved MonetizationLifecycle event names only where the event contract exists: ShopViewed, ProductDetailViewed, PreviewStarted/Ended, PromptOpened/Cancelled, ReceiptPending/Applied/Conflict, CosmeticEquipped/Unequipped. Transactional events must be server-authoritative. Analytics is not the ownership ledger. Do not log private receipt payloads, profile contents, session tokens, or another player's purchase history.
 
-## 11. Codex execution boundaries
+## 11. Codex execution and Roblox Studio MCP boundaries
 
-Codex should:
-1. Read this handoff and the linked canonical vault documents before editing.
-2. Inspect the current PR branch and its latest base/head; do not assume an older branch snapshot.
-3. Preserve existing APIs, stable IDs, data schemas, and owner decisions unless a migration is explicitly scoped.
-4. Work in small reviewable increments; update this handoff/status and tests with each increment.
-5. Add tests only after selecting a Luau test runner compatible with the repo/CI; document the runner and invocation.
-6. Run all available static checks, tests, Rojo project validation, and report unavailable Studio/runtime checks without claiming success.
-7. Keep commerce disabled unless a separate explicit owner approval and complete product packet exist.
-8. Never fabricate assets, platform IDs, prices, grants, support policies, telemetry contracts, or approval status.
-9. Produce a changed-file summary, architectural rationale, migration/rollback notes, test evidence, unresolved gates, and exact commit/PR references.
+Codex must read these linked authorities before editing:
+- [[Architecture/Ruined Season Shop and Monetization Architecture]]
+- [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
+- [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
+- [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
 
-Codex must not merge, publish, enable commerce, create Creator Hub products, or change live experience settings unless the owner explicitly instructs it.
+Execution order:
+1. Refresh GitHub active branch, open PRs, latest base/head commit and Rojo project mappings. Do not assume main is the latest shop source.
+2. Inspect the currently open Afterlife source branch and Studio place. The previously inspected branch snapshot is not proof of current live Studio state.
+3. Reconcile API contracts and state invariants before code. Assign one writer to PlayerDataService, profile schema, receipt handling and transfer coordinator.
+4. Implement schema-v3 copy inventory and migration tests first. Then one-copy-per-receipt vertical slice. Then match reserve/return/death consume. Then transfer coordinator. Then Exchange/UI and full device QA.
+5. Keep source edits bounded, reviewed and committed. Re-read every changed script and inspect console output after every Studio edit.
+6. Use a separate verifier for critical receipt, copy, death-loss, transfer and UI state transitions. Preserve meaningful dissent/edge-case findings rather than relying on agent confidence or majority vote.
+7. Run formatter, linter, Luau type/static checks, unit/integration tests and Rojo validation discovered in the actual repo. Use Studio MCP to inspect/run the place and capture visual evidence. Report anything unavailable as NOT RUN.
+8. Keep CommerceEnabled false, all active product tables/maps empty, and draft catalog entries hidden until owner release approval. Never invent IDs/assets/grants or publish.
+
+### Studio MCP connection and operation
+
+1. Use current Roblox Studio and a Codex client that supports the local Studio MCP server. Roblox documents Codex CLI Quick Connect/local stdio as a supported connection route.
+2. In Studio, open Assistant → Manage MCP Servers and enable **Studio as MCP server**. Complete the documented Codex connection and confirm the Studio MCP indicator is connected.
+3. Call list_roblox_studios, select the exact Studio instance and retain its studio_id. Use that exact ID for every Studio tool call. After Studio closes/reopens, enumerate again.
+4. Call get_studio_state and inspect the universe/place identity, DataModel hierarchy, edit/play mode, Rojo mappings and current scripts. Confirm the target is a safe development copy, not an unapproved production place.
+5. Save a recoverable place checkpoint before destructive edits.
+6. Use script_search/script_grep/script_read and inspect_instance before multi_edit. After edits, re-read scripts, inspect the affected DataModel paths and check server/client console.
+7. Use execute_luau only with explicit DataModel context. Use start_stop_play for one-client and two-client tests; get_console_output for server and each client; screen_capture for static UI states; short video capture for countdown/notification motion; supported input simulation for touch/gamepad/keyboard/mouse.
+8. Do not assume a successful MCP edit has been saved, published or deployed. Local Studio runtime proof is not published experience proof.
+9. Do not publish, change Creator Hub prices, create or edit listings, upload paid assets or enable commerce without separate explicit authorization.
+
+Required Codex phase report:
+- repository, branch, commit and open PR reviewed;
+- Studio instance/place identity and exact MCP tool actions used;
+- changed source files/DataModel instances and rationale;
+- schema migration and rollback state;
+- tests and actual results;
+- screenshots/video and server/client console review;
+- errors, limitations and NOT RUN checks;
+- unresolved decisions and release blockers.
+
+
 
 ## 12. Acceptance criteria and proof ladder
 
-### Foundation acceptance
-- [ ] Persistent Shop navigation opens the shared shop panel.
-- [ ] Physical counter opens the same panel and is server validated.
-- [ ] No duplicate storefront/counter is generated.
-- [ ] Physical placement uses an authored anchor or is explicitly marked temporary.
-- [ ] UI remains usable at 24 lobby members and does not block core lobby circulation.
-- [ ] Catalog categories are derived from approved content, not static empty tabs.
-- [ ] Owned inventory and equip state are server authoritative.
-- [ ] Compatibility and equip validation are server enforced.
-- [ ] No draft concepts leak into public listings.
-- [ ] Missing art/metadata produces a truthful unavailable state.
-- [ ] Touch, gamepad, and keyboard/mouse navigation are implemented and tested.
-- [ ] Commerce remains disabled with empty product tables unless explicitly approved.
+### Shop foundation
+- [ ] Persistent Shop navigation and physical counter open the same shared panel.
+- [ ] No duplicate storefront/counter is generated; physical interaction is server validated.
+- [ ] UI remains usable at 24 lobby members and does not obstruct core lobby circulation.
+- [ ] Catalog categories derive from approved content; no draft concept leaks into public listings.
+- [ ] Current player-specific platform price is shown; price lookup failure is truthful.
+- [ ] Touch, gamepad and keyboard/mouse operation are complete; PreferredInput switching preserves selection/focus.
+- [ ] Menus, toast and panels respect safe areas, text scaling, reduced motion and low effects.
 
-### Commerce acceptance (blocked pending owner approval and product packet)
-- [ ] Every paid SKU has approved final asset/provenance, CosmeticId, compatibility, immutable grant definition, real platform ID, price mode, support policy and QA evidence.
-- [ ] Publication validator proves exact bidirectional mapping and lifecycle validity.
-- [ ] Client displays current platform-derived price and fails closed on lookup errors.
-- [ ] Server independently validates listing and opens native prompt.
-- [ ] Permanent entitlement/receipt path grants exactly once and recovers ambiguous writes.
-- [ ] Cancelled, pending, duplicate, conflict, offline, retired and refund/revocation cases are covered.
-- [ ] No paid random items, premium currency or gameplay power exist.
+### Copy inventory and death-loss
+- [ ] All 114 IDs have Creator Hub verification; all are confirmed Developer Products or mismatched rows remain blocked.
+- [ ] Every unique PurchaseId grants exactly one new CopyId; distinct PurchaseIds for same product grant additional copies without AlreadyOwned checks.
+- [ ] Same PurchaseId replay does not add a second copy; changed receipt fingerprint is a conflict.
+- [ ] Schema-v2 to schema-v3 migration is tested on copied profiles with rollback and old-server drain plan.
+- [ ] Equipped/reserved CopyId and Available copies are distinct; no copy can occupy multiple states.
+- [ ] Authoritative Survivor death consumes one reserved outfit copy; survival/escape returns it.
+- [ ] Authoritative Threat Controller/player death consumes only one reserved Threat presentation copy; no invented Tempest/Wildfire death rule.
+- [ ] Un-equipped duplicates remain; emotes and banners survive death.
+- [ ] Disconnect, ambiguous result, replay, server shutdown and recovery cannot double-consume, duplicate or delete a copy.
+
+### Gifts, trades and passive invitation UX
+- [ ] Paid-item PolicyService eligibility is true for both parties; errors/false block transfers.
+- [ ] When Managed Pricing applies, fresh price-level checks enforce gift sender >= recipient and equal price levels for trade.
+- [ ] Invitation receipt never opens a menu or steals focus. Accept / Decline / Later toast is non-blocking.
+- [ ] Later/dismiss retains invitation in Exchange → Pending until server expiry.
+- [ ] Accepting invite creates one negotiation session only; accepting the invite does not confirm the offer.
+- [ ] Both parties confirm the same OfferRevision and OfferFingerprint before server starts exactly five seconds.
+- [ ] Either participant can cancel; edit/disconnect/policy/friendship/price-level/lease/copy changes reset or abort the countdown.
+- [ ] Server revalidates at zero and only reports success after durable TransferRecord Completed.
+- [ ] TransferId escrow, CommitDecided recovery, idempotent delivery and conflict handling prevent item loss or duplication.
+
+### Studio, UI and release proof
+- [ ] Two-client same-server playtest covers invitations, Pending inbox, trade, gift, countdown, cancel and recovery.
+- [ ] Network latency and disconnect races are tested; both clients see matching offer revision/deadline.
+- [ ] Touch, gamepad, keyboard/mouse, device aspect ratios, safe areas, text scale, low-effects/reduced-motion and 24-player crowd cases pass.
+- [ ] Static checks, Luau analysis, unit/integration tests, Rojo validation, Studio console and visual captures are recorded.
+- [ ] No untested item is marked production-ready or active. Commerce remains disabled pending owner release approval.
 
 ### Proof ladder
-1. Static source and project-file validation.
-2. Luau lint/type analysis and service/unit tests.
-3. Integration tests with fake MarketplaceService/DataStore/Profile dependencies.
-4. Fault injection for throttling, ambiguous writes, duplicate receipts, stale leases, disconnects and shutdown.
-5. Roblox Studio UI, prompt, physical placement, touch/gamepad and crowd testing.
-6. Purchase sandbox and end-to-end durable ownership verification.
-7. Explicit owner release approval.
+1. Contract, source and project-file reconciliation.
+2. Schema migration rehearsal and Luau lint/type/static checks.
+3. Service/unit tests with fake MarketplaceService, DataStore and profile dependencies.
+4. Fault injection for duplicate receipts, concurrent callbacks, stale leases, throttling, unknown writes, disconnects and shutdown.
+5. Studio single-client UI tests and two-client transfer tests.
+6. Touch/gamepad/keyboard, safe-area, latency, screenshot/video and crowd testing.
+7. Purchase sandbox and end-to-end durable copy/transfer/death-loss verification.
+8. Independent evidence review and explicit owner release approval.
+
+
 
 ## 13. Canonical source links
 
 - Obsidian: [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]]
 - Obsidian: [[Architecture/Ruined Season Shop and Monetization Architecture]]
 - Obsidian: [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Catalog Proposal]]
-- Obsidian: [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]
-- Afterlife: `Design/ShopImplementationStatus.md`
-- Afterlife: `src/server/Services/ShopService.lua`
-- Afterlife: `src/server/Services/JunctionShopAreaService.lua`
-- Afterlife: `src/server/Services/CatalogPublicationValidator.lua`
-
+- Obsidian: [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]]
+- Obsidian: [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
+- Obsidian: [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
+- Obsidian: [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- Obsidian: [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
+- Obsidian: [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
+- Afterlife: Design/ShopImplementationStatus.md
+- Afterlife: src/server/Services/ShopService.lua
+- Afterlife: src/server/Services/JunctionShopAreaService.lua
+- Afterlife: src/server/Services/CatalogPublicationValidator.lua
 
 ## 14. Implemented local preview and navigation bridge — 27 December 2026
 
