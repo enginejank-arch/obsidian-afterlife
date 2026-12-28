@@ -17,7 +17,7 @@ This is an execution index, not a new product specification. Sequence is depende
 
 ## Phase 2 — shared foundations
 
-- Stabilize capacity/role/group contracts; integrate PR #93 MatchmakingAllocator/CompositeMatchTransfer V2 with PR #102 PartyService/Q_GLOBAL MatchmakingQueueRepository/MatchmakingPolicy; implement MatchmakingQueueService worker/outbox, durable FormingMatch index/append and PartyService group-scoped composite transfer adapter; resolve config issue #113; preserve profile lease fencing, exact MapId and versioned MatchContext.
+- Stabilize capacity/role/group contracts; integrate PR #93 MatchmakingAllocator/CompositeMatchTransfer V2 with PR #102 PartyService/Q_GLOBAL MatchmakingQueueRepository/MatchmakingPolicy; implement MatchmakingQueueService worker/outbox, durable FormingMatch index/append and PartyService group-scoped composite transfer adapter per contract PR #118; resolve config issue #113; preserve profile lease fencing, exact MapId and versioned MatchContext.
 - Depends on Phase 0 contract reconciliation.
 - Exit: policy and repository tests cover races, retries, duplicates and compatibility.
 

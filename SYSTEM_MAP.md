@@ -89,4 +89,4 @@ PR #93 and #102 both edit LobbyPolicy, LobbyService, MatchBackend, MultiplayerCo
 8. Each source server dispatches only its own locked group; it must not transition or complete the whole social lobby. MatchArrivalService validates exact durable composite membership.
 9. MatchPlaceBootstrap starts the gameplay runtime only after the full committed roster, profiles and exact map/controller/objective readiness are ready.
 
-The allocator/policy split above must be made explicit in API contracts before implementation. MessagingService is wake-up only; durable queue/outbox and transfer records remain authoritative.
+The allocator/policy split and group-scoped transfer boundary are now recorded in draft contract PR #118 (child of #115). The contracts are not implementation evidence.  MessagingService is wake-up only; durable queue/outbox and transfer records remain authoritative.
