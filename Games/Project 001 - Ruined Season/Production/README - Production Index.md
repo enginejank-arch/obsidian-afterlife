@@ -50,3 +50,11 @@ Ruined Season's production records remain project-specific. Development Intellig
 - [[Development Intelligence/Creative Production and Code Index]]
 - [[Development Intelligence/Transferability and Lessons Library]]
 - [[Templates/Game Project Folder Blueprint]]
+
+
+## Complete model and animation authoring handoff
+- [[Production/Ruined Season Model and Animation Production/Ruined Season Complete Model Build Matrix]] — V1 shared, character, five-map, gameplay prop and 105 cosmetic model-family build matrix.
+- [[Production/Ruined Season Model and Animation Production/Ruined Season Complete Animation Production Matrix]] — Survivor, Warden, Bellman, Breaker, Tempest, Wildfire, match-state and 25-emote clip production matrix.
+- [[Production/Ruined Season Model and Animation Production/Codex Start Prompt - Complete Models and Animations via Studio MCP]] — paste-ready Codex directive; mandatory Phase 0 reconnaissance before authoring.
+
+These are production handoffs, not evidence that binary assets, rigs, clips, uploads or runtime integrations exist. The live Studio rig, map manifests, animation registry and device budgets remain mandatory preflight inputs.
