@@ -362,3 +362,24 @@ Required implementation sequence:
 7. Run parser/compiler/static tests, then Studio TestService Play/Run and multi-client tests, then physical map traversal/accessibility/device tests. Do not infer runtime correctness from PR mergeability or file presence.
 
 Do not promote any map or start a live match from the current source snapshot. The maps remain DesignOnly / RuntimeReady=false and the readiness gate is intentionally blocking.
+
+
+## PR #35 / PR #40 implementation reality — re-check before source edits
+
+Read [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+Preserve these verified candidate improvements from the newer PR line:
+- MapLoader compares all nine catalog/template version-bundle fields.
+- It enforces eleven unique Survivor starts and mode-specific ThreatSpawn/ControllerAnchor exclusivity.
+- MapLoaderFiveMapTemplateContractTest has positive/negative fixtures for both modes and version-bundle mismatches.
+- Luau MapManifestCompiler validates objective graph/solo/final escape semantics.
+
+But do not overstate integration:
+- MapManifestCompiler reads the manually authored Luau MapManifestCatalog, not YAML, and does not emit Interactions, ObjectivePoints or ExtractionRegionId.
+- TrustedInteractionAdapter exists but is not injected by MatchService; the active MatchService still uses ObjectiveInteractionAdapter.
+- No atomic item-consumption + objective-progress transaction is provided by the current interaction path.
+- PR #40 ThreatService is not wired into MatchService/MatchPlaceBootstrap and needs a concrete six-method AbilityRuntime implementation. Its test uses a fake runtime.
+- ThreatAbilityCatalog's EFFECT_<AbilityId> values and TBD profile data are placeholders, not approved handler bindings.
+- Cinderline WildfireSpreadService expects FuelLoad, SpreadDelaySeconds and ConnectedRegions on every hazard-region instance; manifest compilation currently does not project this graph.
+
+Do not generalize older MapVersion-only MapLoader findings to the PR #35/40 branch. Its full version-bundle check is present, but the PRs remain unmerged/draft and are not Studio-verified.
