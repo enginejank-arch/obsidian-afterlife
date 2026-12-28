@@ -290,6 +290,9 @@ function CraftingService:CommitCraft(player: any, requestId: string)
 	elseif status == "Pending" or status == "Unavailable" then
 		record.State = "PendingReconciliation"
 		self.CraftChanged:Fire("CraftPendingReconciliation", self:_operationSnapshot(record))
+	elseif status == "Conflict" then
+		record.State = "Ready"
+		self.CraftChanged:Fire("CraftConflict", self:_operationSnapshot(record))
 	else
 		record.State = "Rejected"
 		self.CraftChanged:Fire("CraftRejected", self:_operationSnapshot(record))

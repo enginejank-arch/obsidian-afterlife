@@ -164,12 +164,22 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 	local operationId = self._matchId .. ":shelter-token:" .. reservation.ReservationId
 	local consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, operationId, snapshot.Revision,
-		{ { ItemId = tokenItemId, Quantity = 1, Metadata = {} } }, {},
+		{ { ItemId = tokenItemId, Quantity = 1 } }, {},
 		"ShelterService", { StructureRequestId = reservation.RequestId, CraftOperationId = craftRecord.OperationId }
 	)
+	if consumeStatus == "Conflict" then
+		local refreshed = self._inventory:GetInventorySnapshot(player)
+		if refreshed ~= nil then
+			consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
+				player, operationId, refreshed.Revision,
+				{ { ItemId = tokenItemId, Quantity = 1 } }, {},
+				"ShelterService", { StructureRequestId = reservation.RequestId, CraftOperationId = craftRecord.OperationId }
+			)
+		end
+	end
 	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
-		reservation.State = if consumeStatus == "Pending" or consumeStatus == "Unavailable" then "PendingReconciliation" else "Reserved"
-		return consumeStatus, copy(reservation), consumeResult
+		reservation.State = if consumeStatus == "Pending" or consumeStatus == "Unavailable" then "PendingReconciliation" else "CompensationRequired"
+		return if consumeStatus == "Rejected" then "Pending" else consumeStatus, copy(reservation), consumeResult
 	end
 	if self._spawnStructure == nil then
 		reservation.State = "CompensationRequired"
@@ -309,6 +319,16 @@ function ShelterService:RepairStructure(player: any, structureId: string, reques
 		{ { ItemId = definition.RepairTokenItemId, Quantity = 1 } }, {},
 		"ShelterService", { StructureId = structureId, RepairRequestId = requestId }
 	)
+	if consumeStatus == "Conflict" then
+		local refreshed = self._inventory:GetInventorySnapshot(player)
+		if refreshed ~= nil then
+			consumeStatus, consumeSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
+				player, consumeId, refreshed.Revision,
+				{ { ItemId = definition.RepairTokenItemId, Quantity = 1 } }, {},
+				"ShelterService", { StructureId = structureId, RepairRequestId = requestId }
+			)
+		end
+	end
 	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
 		self._repairs[repairKey] = {
 			Status = "Pending", Reason = consumeResult, StructureId = structureId,
