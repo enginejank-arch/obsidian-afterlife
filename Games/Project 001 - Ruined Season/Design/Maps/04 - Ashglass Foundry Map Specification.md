@@ -72,7 +72,7 @@ Resource allocation:
 - Control Loft: optional safety-light controls.
 - Break Room: shelter placement.
 
-Candidate structures: BUILDABLE_HEAT_SHIELD_BARRIER, BUILDABLE_REINFORCED_COVER and BUILDABLE_PORTABLE_WORKLIGHT. Separate KitItemId, BuildableId and RecipeId definitions are required. No structure may block objective or extraction path volumes.
+Candidate structures: BUILDABLE_HEAT_SHIELD_BARRIER and BUILDABLE_REINFORCED_COVER. BUILDABLE_PORTABLE_WORKLIGHT is reserved for Rookery Fairgrounds in the shared catalog. Separate KitItemId, BuildableId and RecipeId definitions are required. No structure may block objective or extraction path volumes.
 
 Ambient hazards such as steam release or hot-floor segments should have a distinct, predictable warning grammar and should not stack into unavoidable damage with Breaker abilities. The Breaker does not directly trigger instant environmental damage on arbitrary client-provided coordinates.
 
@@ -101,3 +101,10 @@ Greybox tests must measure attack-lane readability, heavy-attack response window
 ## Codex gameplay implementation handoff
 
 The complete map-specific gameplay loops, mechanics, controller counterplay, HUD/accessibility requirements, shared runtime rules and phased Codex execution prompts are maintained in [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]. This handoff supplements this map's region/objective/ability specification; it does not mark the map runtime-ready.
+
+
+## Complete gameplay blueprint and interaction registry
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/04 - Ashglass Foundry Complete Gameplay Blueprint]] — complete gameplay, area layout, objective steps, controller counterplay, resources, HUD/audio direction, greybox and map-specific QA.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]] — stable InteractionIds, world-state commit rules and placement-zone definitions.
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]] — shared objective, inventory, routing, streaming and acceptance contracts.
