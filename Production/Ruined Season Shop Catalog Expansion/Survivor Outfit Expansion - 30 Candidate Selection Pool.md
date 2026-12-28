@@ -61,7 +61,7 @@
 
 
 
-**Owner-label reconciliation note:** The labels supplied during the review for RS-SURV-021–030 differed from the canonical candidate names in the 30-candidate pool. The REVISE decisions are recorded against the supplied IDs as instructed, while the owner-decision log uses the canonical names above. Confirm the intended ID-to-concept mapping before producing revised designs for RS-SURV-021–030.
+**Owner-label reconciliation note (resolved for concept drafting):** The review prompts for RS-SURV-021–030 used alternate labels that differed from the canonical names in this pool. The owner submitted REVISE against those IDs. For the revision brief, the canonical ID-to-name mapping in the tables below and in the owner-decision log is authoritative; alternate prompt labels are not treated as renames or reassigned concepts. The discrepancy is preserved for audit. The owner must still approve the revised concepts before any candidate advances.
 
 ## Original 15 candidates
 
