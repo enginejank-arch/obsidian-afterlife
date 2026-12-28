@@ -491,3 +491,21 @@ Vault PR #109 changes PartyService/MatchmakingPolicy/RoleService and their API c
 8. Every invalid roster remains fail-closed: fewer than two participants, no Threat, multiple Threats, more than twelve participants, split party identity or mismatched result group snapshot must be rejected.
 
 This matrix defines the implementation/test target derived from approved OD-070 and unchanged OD-060/065/067/068. It does not supply new fairness weights or numeric policy values.
+
+
+### 12.11 Current source PR topology refresh — 28 December 2026, 10:59 UTC
+
+A live metadata refresh of the remaining specialist PRs confirms that the source integration is a set of divergent workstreams, not one clean linear stack:
+
+| PR | Current state | Declared base / head relationship | Canonical treatment |
+|---:|---|---|---|
+| #71 — Agent 04 client | Open, draft, unmerged, mergeable | Base `codex/afterlife-match-snapshot-publisher-v1`; head `bd4c12c` | Reconcile client/publisher contracts against current Agent 01 composition and OD-071. |
+| #73 — Agent 08 performance | Closed, not merged | Base main; head `4eb301b` | Not integrated. Preserve branch provenance; do not count as production performance evidence. |
+| #74 — Agent 06 interaction security | Open, draft, unmerged, not mergeable | Base Agent 02 Threat branch; head `cdad1d8` | Resolve branch conflict against current Threat/runtime contracts before porting. |
+| #75 — Agent 06 snapshot security | Open, draft, unmerged, not mergeable | Base Agent 04 client branch; head `ab50dfe` | Reconcile with current client/publication and roster contracts. |
+| #79 — Agent 03 map/content | Open, draft, unmerged, not mergeable | Base Agent 01 at older SHA `ef4c5b0`; head `f0b5c3f` | Must be selectively rebased/ported against current Agent 01 head `f6c7d6d`; no direct merge. |
+| #80 — Agent 07 persistence | Open, draft, unmerged, mergeable | Base results/return branch `codex/rs-matchplace-results-return-port`; head `792cfb4` | Preserve as a separate transfer/persistence tranche; reconcile its identity and recovery contracts before integration. |
+| #81 — Agent 06 runtime security | Open, draft, unmerged, not mergeable | Base Agent 01 at older SHA `84e195b`; head `f746bce` | Requires conflict resolution and exact current-composition review. |
+
+These metadata states were observed at 10:59 UTC and can change. Mergeable means only that GitHub can currently reconcile the PR with its declared base; it does not prove compatibility with the current Agent 01 head, source main, or another PR stack. Preserve all branch contents until file-level review; do not force-push, rebase shared branches, close, delete or merge on the basis of this table.
+
