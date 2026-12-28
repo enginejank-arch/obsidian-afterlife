@@ -334,3 +334,14 @@ The greybox generator now adds four provisional boundary walls and two opening r
 Both review volumes carry `GameplayProtectionImplemented=false` so they cannot be mistaken for active hazard immunity or a runtime safety system. The validator checks that both exist, reference valid map regions, and retain the non-enforcement flag. The greybox review checklist now explicitly requires human verification of these volumes against the approved opening rules.
 
 These are layout aids only. Actual spawn exclusion, protected opening phases, hazard filtering and ability targeting remain server-runtime work and must be implemented from approved design rules.
+
+
+## Implementation wave 12 — MapLoader readiness regression test
+
+Added `tests/MapLoaderRuntimeReadinessTest.server.lua` and mapped it in `test.project.json`. The test asserts:
+- all five V1 MapCatalog entries remain not runtime-ready;
+- MapLoader rejects each of those five IDs with `MapNotRuntimeReady` before looking for production templates;
+- unknown map IDs fail with `InvalidMap`;
+- no map data is returned for rejected requests.
+
+The test source and Rojo test-project JSON were fetched back and inspected; the JSON parses successfully. The test has **not** been executed in Roblox Studio. This is an authored regression test, not a passing runtime test report.
