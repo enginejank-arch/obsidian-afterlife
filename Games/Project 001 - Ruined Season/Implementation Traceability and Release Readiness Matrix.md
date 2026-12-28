@@ -967,3 +967,12 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 - MatchClientState mirrors MatchService.ALLOWED_TRANSITIONS and rejects impossible/backward phase changes; legal forward skips are accepted only with a sufficient PhaseRevision delta. Added regression coverage for legal skip and invalid rollback.
 - PR #69 remains blocked: MatchPlaceBootstrap required services are nil; MatchRemoteProvisioner is not composed; provider domains and self-only Match provider are not registered; SurvivorClientPublicationBridge is not started; ObjectiveService:SetRoster callsite lacks baseContext; ThreatController mapping is absent.
 - GitHub Actions run #221 passed three Rojo builds, 107 Luau compiles and 35 registered test-path checks. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.
+
+
+## Agent 4 role projection and current static validation — 2026-12-28
+
+- PR #71 adds MatchClientRoleSnapshotProvider, which validates the invoking Player against the pinned match roster/RoleService and projects only OwnRole at RosterRevision. Agent 1 must register it as the Match domain in MatchPlace.
+- Current PR #69 publisher API matches SurvivorClientPublicationBridge and carries Phase/ServerTimestamp notification fields; PR #71 tests the envelope. MatchRemoteProvisioner creates the canonical RuinedSeasonRemotes folder.
+- MatchClientState mirrors MatchService.ALLOWED_TRANSITIONS for snapshots/notifications, rejecting impossible/backward phases while permitting legal revision-consistent forward skips.
+- PR #69 remains blocked by nil required services, missing remote provisioner injection, missing provider/bridge/Match provider registration, missing ThreatController mapping and ObjectiveService:SetRoster's missing baseContext argument.
+- GitHub Actions run #251 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.
