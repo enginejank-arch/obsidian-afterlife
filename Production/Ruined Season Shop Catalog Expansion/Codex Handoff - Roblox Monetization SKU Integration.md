@@ -308,3 +308,7 @@ Return:
 10. explicit confirmation that no live prices, Product IDs or commerce switches were changed.
 
 **Success criterion:** a reproducible, draft-only, correctly typed SKU-to-CosmeticId-to-grant handoff that Codex can safely implement without guessing. A populated table or passing static checks alone is not production release approval.
+
+## Latest platform-source corrections — 27 December 2026
+
+Before implementing the 114 repeatable SKUs and exchange, read [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]. In particular: one deliberate receipt-processing architecture (legacy ProcessReceipt or newer BindReceiptHandler), same-PurchaseId concurrent cross-server delivery and no timed ProcessReceipt retry guarantee, bounded per-key DataStore queues/unknown outcomes, session-fenced profile updates, server-side PolicyService checks for both trade users, Managed Pricing price-level refresh, and non-authoritative MemoryStore/MessagingService notifications. The updated [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]] contains the implementation and verification requirements.
