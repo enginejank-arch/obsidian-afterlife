@@ -80,3 +80,10 @@ Re-evaluate the B3/ F3 dependency graph in this order:
 - Humanoid WalkSpeed caveat: https://create.roblox.com/docs/reference/engine/classes/Humanoid
 - RunService heartbeat/runtime context: https://create.roblox.com/docs/reference/engine/classes/RunService
 - Server authority model: https://create.roblox.com/docs/projects/server-authority
+
+
+## 7. Follow-on implementation status — 2026-12-27
+
+Draft PR [#58](https://github.com/enginejank-arch/Afterlife/pull/58) now consumes `MovementValidator:IsTrusted(player)` before resource collection. It also validates server-derived match/map context, health, anchored live map marker identity/generation, range, line of sight, role/tool policy and injected rate limiting. This is a source-level trust propagation slice only; the services are not yet constructed by MatchPlaceBootstrap, and no approved movement policy is injected.
+
+PR #58 is a child of PR #57, which is a child of PR #54. Neither child is merged. The ResourceService requires a normalized approved production resource manifest, live node model resolver, item catalog, inventory rules and idempotent event consumer. The existing five-map YAML/compiler/greybox artifacts do not yet supply those runtime values; yields, respawn and node tuning remain TBD. See Research/105.
