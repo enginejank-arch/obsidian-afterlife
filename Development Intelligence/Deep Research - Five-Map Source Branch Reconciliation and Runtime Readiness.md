@@ -270,3 +270,12 @@ A dated implementation-log section in the vault refers to 2026-12-28, which is l
 - [[Architecture/Map Manifest and Objective Graph Design]]
 - [[Architecture/2026-12-26 P1 Map Threat Combat Survivor and Escape Design Reconciliation]]
 - [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]]
+
+
+## Follow-on manifest/template conformance pass — 27 December 2026
+
+The field-level audit is now recorded in [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]].
+
+Additional source-state distinction: the inspected `implementation/five-map-greybox-authoring` MatchPlaceBootstrap still starts the old arrival/profile/monetization path only; it does not construct or start MapLoader, ObjectiveService, MatchService, RoleService, the controller services or MatchRuntimeService. The separate `implementation/five-map-runtime-registration` bootstrap contains the fuller gameplay composition. This reinforces that the two feature branches are not interchangeable and must be reconciled before integration.
+
+The new audit also identifies hard field mismatches between generated objective/extraction markers and adapter requirements, incomplete ability/effect mappings, a non-accepted ObjectiveType default in MapManifestCatalog, two optional objective dependency divergences, item requirement/fallback paths absent from the current objective adapter, and conflicting template folder names. Do not promote any map or merge a branch on the basis of the generator/validator existing.
