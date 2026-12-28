@@ -181,3 +181,8 @@ New evidence-backed work has been linked in [[Games/Project 001 - Ruined Season/
 **Still not proven:** Studio generator run, final geometry, physical traversal, UI/controller deck, Luau test execution, full MatchPlace composition, runtime readiness or published assets.
 
 - [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current draft PR lineage, loader/compiler/ObjectiveService source corrections, controller modes and remaining integration gaps.
+
+
+## Disaster Controller client experience handoff
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — shared command-deck UX and server contract for Tempest/Wildfire, including current source gap and acceptance tests.
