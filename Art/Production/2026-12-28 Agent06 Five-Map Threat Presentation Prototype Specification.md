@@ -9,7 +9,7 @@
 
 The five Threat Art Bibles were reviewed before authoring these visual studies. They establish three embodied Monster hunters and two environmental Disaster Controllers. This prototype translates only their silhouette and environmental identity requirements into static, non-interactive greybox presentation. It does not author mechanics, ability timing, hitboxes, hazard boundaries, controller UI or final anatomy.
 
-The studies are intentionally simple and disposable: 40 static Parts across five map-specific assemblies (8 Warden, 8 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire). All geometry is anchored, non-collidable, non-touchable, non-queryable and tagged PrototypeOnly. No Humanoid, scripts, prompts, sounds, particles, dynamic lights or runtime dependencies are created.
+The studies are intentionally simple and disposable: 42 static Parts across five map-specific assemblies (8 Warden, 10 Bellman, 10 Breaker, 7 Tempest and 7 Wildfire). All geometry is anchored, non-collidable, non-touchable, non-queryable and tagged PrototypeOnly. No Humanoid, scripts, prompts, sounds, particles, dynamic lights or runtime dependencies are created.
 
 ## 2. Embodied hunter studies
 
