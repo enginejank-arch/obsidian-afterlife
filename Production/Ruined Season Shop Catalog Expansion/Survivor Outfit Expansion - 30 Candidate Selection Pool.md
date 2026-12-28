@@ -31,8 +31,13 @@
 | RS-SURV-003 | Weatherproof Salvage Kit | REVISE |
 | RS-SURV-004 | Junction Night Shift | REVISE |
 | RS-SURV-005 | Surveyor's Layer | REVISE |
+| RS-SURV-006 | Foundry Shift Gear | REVISE |
+| RS-SURV-007 | Fairground Groundskeeper | REVISE |
+| RS-SURV-008 | Forest Ranger Remnant | REVISE |
+| RS-SURV-009 | Valley Relay Technician | REVISE |
+| RS-SURV-010 | Ridge Firewatch Coat | REVISE |
 
-**Interpretation:** These five concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
+**Interpretation:** These ten concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
 
 ## Original 15 candidates
 
@@ -43,11 +48,11 @@
 | RS-SURV-003 | Weatherproof Salvage Kit | Rain-ready outerwear and scavenged field equipment styling. | REVISE |
 | RS-SURV-004 | Junction Night Shift | Dark workwear with muted teal identification accents. | REVISE |
 | RS-SURV-005 | Surveyor's Layer | Field coat, map-pocket details and worn survey accessories. | REVISE |
-| RS-SURV-006 | Foundry Shift Gear | Heat-marked industrial workwear; no protective gameplay benefit. | UNDECIDED |
-| RS-SURV-007 | Fairground Groundskeeper | Practical maintenance clothing with faded fairground insignia. | UNDECIDED |
-| RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | UNDECIDED |
-| RS-SURV-009 | Valley Relay Technician | Utility jacket and radio-technician visual language; no communication advantage. | UNDECIDED |
-| RS-SURV-010 | Ridge Firewatch Coat | Soot-marked field coat with restrained ember-orange details. | UNDECIDED |
+| RS-SURV-006 | Foundry Shift Gear | Heat-marked industrial workwear; no protective gameplay benefit. | REVISE |
+| RS-SURV-007 | Fairground Groundskeeper | Practical maintenance clothing with faded fairground insignia. | REVISE |
+| RS-SURV-008 | Forest Ranger Remnant | Weathered outdoor layers with subdued forest-green fabric. | REVISE |
+| RS-SURV-009 | Valley Relay Technician | Utility jacket and radio-technician visual language; no communication advantage. | REVISE |
+| RS-SURV-010 | Ridge Firewatch Coat | Soot-marked field coat with restrained ember-orange details. | REVISE |
 | RS-SURV-011 | Floodline Wader Set | Rolled waterproof layers and visual waterline wear; no movement benefit. | UNDECIDED |
 | RS-SURV-012 | Salvage Depot Coveralls | Patched mechanic coveralls with tool-loop detailing. | UNDECIDED |
 | RS-SURV-013 | Dispatch Officer's Coat | Long practical coat with archive tags and subdued dispatch markings. | UNDECIDED |
@@ -76,8 +81,8 @@
 
 ## Current review progress
 
-- RS-SURV-001–005: REVISE (5)
-- RS-SURV-006–030: UNDECIDED (25)
+- RS-SURV-001–010: REVISE (10)
+- RS-SURV-011–030: UNDECIDED (20)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
