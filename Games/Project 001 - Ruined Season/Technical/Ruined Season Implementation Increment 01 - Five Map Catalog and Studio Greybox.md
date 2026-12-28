@@ -33,15 +33,16 @@ All five map catalog entries remain `RuntimeReady = false` and each projection m
 ## Static inspection performed
 
 - Confirmed all five map IDs and their intended threat/controller pairings in the canonical registry.
-- Checked all 26 Lua files under the current Project 001 `src/` tree (24 service modules and 2 bootstrap scripts) for direct sibling `script.Parent` imports and stale two-map allowlists; the inspected imports resolve to tracked modules and no hard-coded two-map gate remains in the runtime source. The new objective adapter adds no sibling-module imports.
+- Checked the runtime source for direct sibling `script.Parent` imports and stale two-map allowlists; the inspected imports resolve to tracked modules and no hard-coded two-map gate remains. Current main additionally contains MatchmakingQueueService and one test script; the test project had 11 nonexistent mappings, which this branch removes.
 - Rechecked map vote generation, map tally construction, map loader controller-mode branching and the map readiness gate after implementation.
 - No Luau parser was available in the execution environment.
-- No automated test suite was added or run, consistent with the current project development directive.
+- Current main contains `test.project.json` and one `MatchmakingQueueServiceTest.server.lua`; the 11 nonexistent test mappings were removed. No test runner was available or executed.
 - No Roblox Studio session, live DataStore/TeleportService test, multiplayer run, publish, deployment or playtest occurred.
 
 ## Remaining P0/P1 blockers
 
 - MatchPlaceBootstrap still does not compose MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService and RewardService into a complete admission-to-gameplay graph.
+- MatchmakingQueueService exists on main but is not wired into WaitingRoomBootstrap and depends on missing QueueRepository, PartyService, MatchmakingAllocator, MatchmakingPolicy and composite MatchBackend/MatchCoordinator/MatchRecordRepository APIs.
 - RewardPolicy and DisconnectPolicy are not available as approved runtime implementations.
 - Durable immutable match results, reward plans, grant delivery and return transfer are not integrated.
 - Profile lease token/generation fencing and per-user serialized mutation remain incomplete.
