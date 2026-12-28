@@ -206,3 +206,24 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Studio AI model and animation generation — constrained candidate workflow
+
+Codex may use Roblox Studio Assistant / Studio MCP generation tools for controlled candidate authoring only after the exact target Studio session and development place are verified.
+
+For model/outfit work:
+- Use one text prompt or one reference image per generate_mesh request; do not assume both inputs can be combined.
+- A selected Part can serve as a temporary size/location bounding box. The generated mesh's actual pivot, scale, attachment locations, collision proxy and silhouette still require validation.
+- The 10,000 triangle default is a generation default only, not the AFTERLIFE polycount target.
+- Generated segmentation supports up to eight parts. Keep segments semantically useful; they must not change hitbox, collision, reach, role recognition or gameplay geometry.
+- Procedural models have a quota of 50 per rolling 24-hour window; track generation operation, generator parameters and GeneratedFolder output separately from the final approved asset.
+- One proof asset must pass rig/collision/LOD/permissions/Studio load before batch production.
+
+For animation work:
+- Current Studio generate_animation is standard R15 humanoid only, up to 10 seconds, and remains a Beta feature. Confirm Animation Generation is enabled.
+- It cannot directly generate Advanced R15/custom/non-humanoid motion. R6 conversion creates R15 output and leaves the original R6 source intact.
+- Review actual clips for knee/elbow artifacts, skinned-mesh stretching, body proportions, loop seams, interruption and emote pose safety.
+- Save to Roblox after review; record actual cloud asset ID, group Creator, moderation, permission and version. A local generated preview is not a published animation.
+- Do not treat generated animation or any marker as gameplay authority.
+
+Asset publishing rules: AssetService:CreatePlatformContentAsync can create nested assets but is non-atomic and does not update source DataModel references. Follow the asset-ledger §9 protocol to reconcile partial child uploads before retrying; no blind re-publish.
