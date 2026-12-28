@@ -502,3 +502,12 @@ See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts a
 - Do not use IgnoreGuiInset as a global responsive-layout switch. Roblox documents that this can change the effective ScreenInsets behavior from CoreUISafeInsets to DeviceSafeInsets.
 - Do not add custom rapid player-to-player text in trade notes, radios, phones or direct-message panels through ordinary remotes. Conversation under 60 seconds must use TextChatService. Player-editable text displayed to others that is not chat still requires filtering and server-side one-minute rate limits.
 - See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] and the UI state/acceptance contracts for detailed test cases.
+
+## Performance, loading and May 2027 communications update — 27 December 2026
+
+- Every screen, HUD and world-interaction implementation must use the current Roblox performance contract: consistent frame times, not average FPS alone. Profile CPU/GPU/frame spikes using MicroProfiler and expensive Luau calls using Script Profiler in both Client and Server contexts.
+- Do not preload the entire Workspace or all five maps. Use ContentProvider:PreloadAsync selectively for loading-screen UI, essential common UI and the selected starting region/role assets. Distant, optional and unselected map assets remain streamed/on-demand. Loading screens need bounded wait/fallback behavior.
+- Treat the first 60 seconds as a critical join/asset-loading window. Keep optional friend list, detailed catalog, social and analytics calls out of the blocking join path; do not remove required profile or policy checks.
+- Test UI with extreme text scale, longest item names, empty and maximum inventories/offers, and all target aspect ratios. AutomaticSize, layouts, AutomaticCanvasSize and UISizeConstraint must not create overflow or unstable parent sizing.
+- World-space pings are non-chat. If a later communication design adds preset phrases, review Roblox Quick Words requirements; if it adds conversation, use TextChatService/platform-integrated chat. Roblox's current guidance schedules platform-integrated chat and Quick Words changes for May 2027, so re-check the official docs before release.
+- Full source links and acceptance scenarios: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §16.
