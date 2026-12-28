@@ -95,3 +95,8 @@ This is only the first source foundation increment. It does not create map geome
 - **Evidence boundary:** this value is owner-supplied and recorded; the guards have only been source-reviewed. No Roblox Studio execution or runtime verification is claimed.
 
 Roblox defines `DataModel.GameId` as the ID of the experience the current place belongs to, while `DataModel.PlaceId` identifies the individual place. See https://create.roblox.com/docs/reference/engine/classes/DataModel.
+
+
+## Local derived-source comparison — 28 December 2026
+
+The separate `enginejank-arch/Afterlife` checkout was inspected read-only at local branch `main`, commit `3a6a7ddd7a6d0a0c025257cad0cb183d429671e1`. It contains a larger runtime graph than this vault snapshot, but it is not byte-identical: 20 same-name service files differ by SHA-256, and its 61-module MatchPlace composition has 54 dependencies missing from this canonical runtime tree. Its MatchPlace bootstrap also omits two required services from the startup coordinator's service table. These facts block treating that checkout as a drop-in export. Remote refs were unavailable, and no branch/PR/CI refresh or runtime verification is claimed. See [[Architecture/Ruin Season Autonomous Execution Ledger]] for exact findings and migration sequence.

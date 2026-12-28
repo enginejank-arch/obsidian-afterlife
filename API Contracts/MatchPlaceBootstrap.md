@@ -492,3 +492,12 @@ The target composition order must subscribe both consumers before arrival starts
 7. Keep arrivals non-interactive until roster/profile/map/service readiness commits for the same MatchId and context revision.
 
 This is a target design, not an implementation claim. The current source still has no complete gameplay graph or production client/shared layer. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Derived-checkout compatibility review — 2026-12-28
+
+The current local canonical vault snapshot and the separate local `enginejank-arch/Afterlife` derived checkout are different source trees. The derived checkout is locally `main` at `3a6a7ddd7a6d0a0c025257cad0cb183d429671e1`; remote refs could not be refreshed. Its `MatchPlaceCompositionFactory` requires 61 modules, of which only seven are present by filename in the canonical runtime tree. All 20 same-name service files compared have different SHA-256 hashes. See [[Architecture/Ruin Season Autonomous Execution Ledger]] for the inventory and public API comparison.
+
+Static review of the derived bootstrap found that its startup coordinator requires `MatchThreatControllers` and `ReturnTransferBackend`, and the factory returns both names, but the bootstrap omits both from the coordinator's `Services` table. `MatchPlaceStartupCoordinator:Start()` rejects any missing required service, so the derived composition cannot pass its preflight in this source snapshot. This finding is static only; no test or runtime reproduction was run.
+
+The derived public contracts also diverge: RoleService accepts OD-070 role-eligibility input; MapLoader adds manifest/readiness and player-spawn behavior; ObjectiveService adds pause and escape state; MatchService requires a substantially larger gameplay/result/return graph; RewardService uses durable result-ledger delivery rather than the vault's RewardPolicy API; and MatchRuntimeService requires GameplayRuntimeService and a retry scheduler. Do not transplant the derived factory into this contract's current canonical runtime. A staged source migration and contract version reconciliation are required first. PlaceId and map readiness remain fail-closed.
