@@ -115,3 +115,8 @@ No Studio, device, multiplayer or deployment success is claimed. GitHub vault re
 A full tree comparison found that PR #65's head omitted 14 files present on PR #62's head, despite the branch relationship label: MatchClientSettings, MatchRemoteProvisioner, SurvivorClientPublicationBridge, SurvivorClientSnapshotProviders, SurvivorObjectiveSnapshotProvider, SurvivorShelterSnapshotProvider, two design contracts and six associated tests. These files are restored on the Agent 4 continuation branch. The test project now registers 35 unique tests (29 previously retained plus the six omitted client/provider tests) and maps MatchClientSettings into ReplicatedStorage.
 
 The restored SurvivorClientPublicationBridge expects Publisher.PublishAll(player) and Publisher.PublishDomain(player, domainType), but current MatchSnapshotPublisher exposes PublishAll() and PublishPlayer(player) and has no PublishDomain method. Agent 1 was notified on PR #69. This is a blocking server/client interface reconciliation; Agent 4 did not create a competing publication protocol.
+
+
+## Latest static validation — 2026-12-28
+
+GitHub Actions run [#53](https://github.com/enginejank-arch/Afterlife/actions/runs/52270358261) completed successfully on the latest Agent 4 branch head. It built all three Rojo projects, compiled 106 Luau source/test files with pinned Luau CLI 0.751, and validated 35 unique registered test paths. Registered Roblox tests were not executed; this is not Studio/device/multiplayer/live-service validation.
