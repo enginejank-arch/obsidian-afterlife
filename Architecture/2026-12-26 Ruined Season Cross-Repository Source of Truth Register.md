@@ -317,3 +317,10 @@ This branch is based on the existing OD-065/OD-067 integration branch, which sup
 ### Queue invalidation follow-up — 28 December 2026
 
 Draft PR #15 advanced to commit `32033b0b318d4dc09e9501929f74ed13479e33fa`. PartyService now publishes group identity/status for party and solo invalidations; MatchmakingQueueAdmissionService removes stale unreserved durable tickets and protects reserved groups for unlock recovery. An in-flight admission fence prevents a late queue write from resurrecting a group invalidated during the write. Eleven tests are authored/registered, not executed. This remains a draft stacked PR; no live Roblox verification is claimed.
+
+
+## MatchPlace readiness source update — 28 December 2026
+
+Project source branch `codex/rs-matchplace-runtime-composition` advanced to `43bd6df364fbd3cd6c415cf5f6babaa3ac1a53a8`, draft stacked PR [#17](https://github.com/enginejank-arch/Afterlife/pull/17), based on party queue PR #15. It adds a structural startup gate, explicit not-ready map inventory, MatchBackend transfer gating, MatchArrivalService pre-admission map gating and MapLoader pre-template gating. MatchPlaceBootstrap now fails closed before runtime construction/admission if required modules or a runtime-ready map are absent.
+
+The current MapCatalog has zero runtime-ready maps and the readiness gate still reports missing gameplay, policy, durable result/reward/return and shutdown modules. Seven tests are authored/registered, not executed. This increment is a safety gate, not a completed MatchPlace composition or live multiplayer verification. The 23 previous passing tests remain deterministic contract/source checks only.
