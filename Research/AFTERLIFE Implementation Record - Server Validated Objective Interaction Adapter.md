@@ -103,13 +103,15 @@ The implementation follows and narrows the existing project contract:
 - [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): validate all client-triggered actions on the server; verify context, permissions, values, and instance structure; ProximityPrompt is not a trust boundary.
 - [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote): RemoteEvents are communication primitives, not authorization; server must remain authoritative.
 - [Server authority model](https://create.roblox.com/docs/projects/server-authority): server is the source of truth for gameplay state.
-- [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.\n- [Network ownership, movement validation, and physics](https://create.roblox.com/docs/scripting/security/network-ownership): client network ownership can allow a player to manipulate character physics/position; the adapter's position checks must be paired with a movement-integrity policy.
+- [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.
+- [Network ownership, movement validation, and physics](https://create.roblox.com/docs/scripting/security/network-ownership): client network ownership can allow a player to manipulate character physics/position; the adapter's position checks must be paired with a movement-integrity policy.
 
 ## 6. Integration and verification status
 
 | Gate | Status | Evidence / remaining work |
 |---|---|---|
-| Objective interaction adapter authored | Complete | Feature-branch file exists |\n| Match-local inventory service authored | Complete | Feature-branch file exists |
+| Objective interaction adapter authored | Complete | Feature-branch file exists |
+| Match-local inventory service authored | Complete | Feature-branch file exists |
 | Existing ObjectiveService API matched | Static match | Calls existing `UpdateProgress(player, objectiveId, amount, interactionId, matchId)` |
 | MatchService API matched | Static match | Uses `PhaseChanged` and `GetMatchSnapshot()` |
 | MapLoader API matched | Static match | Uses `GetLoadedMap(matchId)` |
@@ -118,7 +120,8 @@ The implementation follows and narrows the existing project contract:
 | Required-item interactions | Blocked | InventoryService source exists, but approved item catalog, service composition and resource/crafting flows remain incomplete |
 | Individual escape | Not implemented | Requires EscapeCoordinator and SurvivorStateService |
 | Luau typecheck / runtime tests | Not run | No Roblox Studio MCP session was available in this implementation pass |
-| Movement-integrity validation | Missing | Character network ownership means server-observed position is not automatically cheat-proof; define and implement movement validation or approved server authority before release |\n| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
+| Movement-integrity validation | Missing | Character network ownership means server-observed position is not automatically cheat-proof; define and implement movement validation or approved server authority before release |
+| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
 
 Do not describe this module as an integrated feature or playable gameplay loop yet. It is the first source implementation slice and a dependency for later map interaction work.
 
