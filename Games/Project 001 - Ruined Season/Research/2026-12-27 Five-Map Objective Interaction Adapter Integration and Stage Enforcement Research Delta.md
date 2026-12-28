@@ -275,3 +275,19 @@ The inspected `DestroyMatch(matchId, reason)` clears `_registry` and sets `_init
 
 ### Source contract compatibility
 The vault's legacy trusted-interaction transaction design describes an InteractionInstance/ClientRequestId style entry point, while this draft module uses a bounded RequestEnvelope with RequestId, TargetStableId and IntentType. Treat the module source as a newer candidate API shape, not as proof that the existing API contract has been amended. Version the protocol and reconcile API Contracts/RemoteProtocol/MatchService before client implementation.
+
+
+## 10. Legacy prompt adapter MapVersion and cooldown scope
+
+A focused source reread of `ObjectiveInteractionAdapter.lua` (blob `76403bda3230095917898774fe95d6148379a895`) highlights two additional compatibility issues:
+
+- Its Initialize context uses MatchId and MapId and reads `mapData.Model` / `mapData.ObjectiveDefinitions`; it does not explicitly pin or compare MapVersion / ObjectiveGraphVersion when binding target prompts. The new compiler/loader branch pins MapVersion in MapData, but the legacy adapter does not prove that the prompt registry matches that version.
+- Its cooldown key is `UserId + ObjectiveId`, not InteractionId/TargetStableId/StageId. All stations under one objective share the cooldown. A legitimate next stage at a different station may be blocked by the previous stage's cooldown. Conversely, once the cooldown expires, the same prior stage can contribute progress again if ObjectiveService still accepts the objective and no stage-state owner rejects it.
+
+**Required design correction**
+- Cooldown key and rate policy should be scoped to the discrete InteractionId/TargetStableId/StageId and server participant, with any objective-wide budget separately explicit.
+- The stage state owner is the primary guard against repeat/out-of-order progress; cooldown is abuse protection, not stage authorization.
+- The compiled interaction registry must be pinned to MatchId + MapVersion + InteractionGraphVersion. Adapter initialization must receive and compare these versions to MapData.
+- Prompt/marker callbacks must resolve to that exact pinned registry entry; stale target/prompt references after map reload or stream-out cannot commit.
+
+Do not lengthen the objective-level cooldown merely to hide the stage-order defect. Define a correct stage transition policy.
