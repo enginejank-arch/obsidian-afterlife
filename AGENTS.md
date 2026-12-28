@@ -40,7 +40,7 @@ Before changing a subsystem, read its contract, implementation, tests, owning wo
 - Source snapshot: `Games/Project 001 - Ruined Season/Source Code/`.
 - Contracts: `API Contracts/`; architecture and decisions: `Architecture/`.
 - V1 launch integration gate: GitHub issue [#105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105).
-- Harness status and execution order: [PROJECT_STATUS.md](PROJECT_STATUS.md), [PLANS.md](PLANS.md), [SYSTEM_MAP.md](SYSTEM_MAP.md).
+- Harness status and execution order: [PROJECT_STATUS.md](PROJECT_STATUS.md), [PLANS.md](PLANS.md), [SYSTEM_MAP.md](SYSTEM_MAP.md), [IMPLEMENTATION_INVENTORY.md](IMPLEMENTATION_INVENTORY.md).
 - Work ownership and shared interfaces: [WORKSTREAMS.md](WORKSTREAMS.md), [INTERFACE_REGISTRY.md](INTERFACE_REGISTRY.md).
 - Validation currently available in-repository: `python tools/validate_project.py`, `python tools/validate_manifests.py`, `python tools/validate_harness.py`. These are structural checks, not Roblox runtime tests.
 - Roblox Studio/TestService, Luau analysis and multiplayer checks require their documented external toolchain. Do not invent substitute commands.

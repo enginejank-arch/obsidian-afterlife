@@ -10,11 +10,12 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = (
     "AGENTS.md", "GOALS.md", "PLANS.md", "SYSTEM_MAP.md",
     "PROJECT_STATUS.md", "WORKSTREAMS.md", "INTERFACE_REGISTRY.md",
-    "RELEASE_ACCEPTANCE.md",
+    "RELEASE_ACCEPTANCE.md", "IMPLEMENTATION_INVENTORY.md",
 )
 SKILLS = (
     "project-discovery", "service-implementation", "contract-validation",
-    "studio-verification", "agent-handoff",
+    "studio-verification", "agent-handoff", "pr-stack-reconciliation",
+    "parallel-workstream-orchestration",
 )
 
 
