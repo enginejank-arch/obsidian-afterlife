@@ -219,14 +219,15 @@ The commercial proposition is identity, expression and collectability—not comp
 - Enable Managed Pricing only when Creator Hub eligibility and dynamic-price checks are satisfied.
 
 ### Phase D — Expansion
-- Add more of the 105 candidates based on preview interest, equip rate, purchase conversion, retention and qualitative feedback.
+- Expand from the 105 owner-selected candidates based on preview interest, equip rate, purchase conversion, retention and qualitative feedback.
+- Evaluate the nine separately drafted SKU extensions only after the owner records a KEEP/REVISE/REMOVE decision; they are not included in the 105-candidate selection count.
 - Retire weak listings without revoking already-owned cosmetics.
 - Maintain a stable low-price entry tier and a restrained premium tier.
 - Revisit bundles only after individual SKU demand and ownership-overlap behavior are understood.
 
 ## 9. Owner-supplied placeholder reconciliation contract
 
-When the current list is uploaded, create a row-level crosswalk with these columns:
+The owner inventory has now been received and a 114-row crosswalk created. Preserve these fields for each row and keep unresolved evidence explicit:
 
 | Field | Handling |
 |---|---|
@@ -243,7 +244,7 @@ When the current list is uploaded, create a row-level crosswalk with these colum
 | Catalog status | Draft / QA / Active / Retired / RecoveryOnly |
 | Evidence / unresolved issue | Record all missing proof and conflicts |
 
-If the same Product ID appears against different names or grant payloads, stop that row for manual reconciliation. Do not infer a mapping from name similarity alone. If an ID is missing, leave it missing. If the supplied list includes a product that is not one of the 105 selected concepts, preserve it and flag it as an out-of-pool SKU rather than silently deleting it.
+If the same Product ID appears against different names or grant payloads, stop that row for manual reconciliation. Do not infer a mapping from name similarity alone. If a key is missing, leave it missing. The 14-ID extension was provisionally assigned to five previously unmapped retained banners plus nine new creative concepts. Those nine are assistant-drafted ideas, not owner-supplied names, not part of the 105 selected concepts and not approved for production or sale. Keep their source identity, display-name proposal and approval status as separate fields.
 
 ## 10. Release gates
 
@@ -275,7 +276,7 @@ Until then, retain `CommerceEnabled = false`, empty active product maps and all 
 
 ---
 
-**Current disposition:** pricing research and initial price architecture documented; exact placeholder-to-SKU reconciliation and price changes pending owner upload. No live Roblox catalog changes, Product ID changes, or commerce activation are claimed.
+**Current disposition:** pricing research, initial price architecture and a 114-row proposed placeholder-to-SKU/price crosswalk are documented. The 100 original row mappings are preserved; 14 new IDs have provisional assignments. Creator Hub listing identity, product type and experience ownership remain unverified. No live Roblox catalog prices, Product IDs or game catalog entries were changed; commerce remains disabled.
 
 
 ## Owner placeholder pricing and SKU mapping — 27 December 2026
