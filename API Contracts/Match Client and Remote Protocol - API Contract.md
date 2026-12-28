@@ -88,3 +88,12 @@ See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and 
 - Stable IDs, not client-held Workspace Instance references, identify objectives, hazards and interactables across streaming.
 - Replicate only sanitized client-safe fields. Hidden Threat state, server logic, private profile/transfer records and tokens remain server-only.
 - Existing WaitingRoom LobbyRequest/LobbyNotification compatibility remains until a separately approved protocol migration.
+
+
+## Event delivery and presentation projection — proposed revision 1.3
+
+See [[Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+MatchSnapshot remains persistent state truth. MatchNotification is only a transient, sanitized per-recipient presentation projection. DomainEvent is server-only and created by the owning service after commit. RequestId, OperationId, EffectId, EventId, CueId, AssetId, DomainRevision, PhaseRevision and MapVersion are distinct identities.
+
+MatchNotification consumers use one non-yielding intake callback and a FIFO reducer. Reject stale MatchId/MapVersion/PhaseRevision/DomainRevision, deduplicate EventId, and recover from current snapshots/status APIs after reconnect. Never assume Workspace instance/property replication precedes its remote notification. The reviewed main source still has no production MatchNotification remote/client subscriber.
