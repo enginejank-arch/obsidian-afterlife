@@ -348,3 +348,17 @@ Additional binding requirements:
 - Death-loss presentation follows authoritative reservation resolution; disconnect or unresolved result is not death.
 
 See the research report for current official API references, AI-assisted failure-mode register and R1–R10 implementation gates.
+
+
+## 13. Studio automation and persistence QA addendum — 27 December 2026
+
+Read [[Research/2026-12-27 Ruined Season Studio Automation Persistence and Adversarial QA Research]] alongside the UI reliability report before implementation.
+
+New acceptance requirements:
+- TestService suites cover view-model/state transitions and integration behavior in Studio playtests; do not present TestService as live-server monitoring.
+- StudioTestService multi-client scenarios verify passive invitations, Later/pending state, same-offer mutual confirmation, server-deadline countdown, cancellation, disconnect and recovery.
+- StudioDeviceSimulatorService and VirtualInput automate orientation, device profile and input regression; physical device tests remain mandatory.
+- UI interaction openers must be backed by server-resolved targets and server-side distance/LOS/phase checks; client prompt events or physics are not proof.
+- Unknown persistence outcomes display RecoveryPending, never false failure or success. UI refreshes only from durable reconciled snapshots.
+- Keep profile mutations serialized; MemoryStore is ephemeral coordination only, never inventory/receipt/transfer authority.
+- Add R11–R16 from the research report to the Codex acceptance checklist.
