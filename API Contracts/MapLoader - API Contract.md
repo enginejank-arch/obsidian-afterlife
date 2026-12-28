@@ -422,3 +422,10 @@ The five-map contract uses exactly two internal runtime values:
 YAML's `environment-controller` value must be normalized explicitly to `EnvironmentController`. Do not use `EnvironmentalSystem` in one code branch while other runtime services expect `EnvironmentController`.
 
 The inspected greybox-authoring MapLoader currently requires ThreatSpawn for every map and unconditionally places a physical Threat. It is incompatible with the two environmental maps and cannot be the integrated five-map loader as-is. The separate runtime-registration branch has the mode-aware loader and is the starting point for reconciliation, but its current version comparison still checks only MapVersion. Both mode handling and full nine-field version-bundle comparison are required.
+
+
+## Environment controller presentation and map marker integrity
+
+The current mode-aware loader validates ControllerAnchor for EnvironmentController maps but does not move the Threat player to it; the inspected DisasterControllerService only validates/stores the anchor, and the current ThreatController client panel does not consume it. ControllerAnchor therefore has no completed presentation/staging semantics in the inspected implementation. Treat the player camera, staging, character visibility, role HUD and result/rejoin flow as outstanding until an owner-approved policy is implemented. Do not use a physical ThreatSpawn or invisible Threat rig for environmental maps.
+
+Fixed ObjectivePoint and ExtractionPoint BaseParts must be anchored in production templates, or protected by an equally strong server-owned movement policy. The TrustedInteractionAdapter must verify the prompt remains under its expected server map marker, check the server-side ProximityPrompt.Enabled value, and enforce server-side range/LOS and attempt rate limiting. Roblox documents that client exploiters can trigger prompts while server-disabled and can move unanchored prompt parents via network ownership.
