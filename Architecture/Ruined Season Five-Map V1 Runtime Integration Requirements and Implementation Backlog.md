@@ -222,3 +222,17 @@ Add the following to the implementation backlog and its exit evidence:
 - streaming minimum-radius stress tests, low-end mobile MicroProfiler/memory evidence, and stream-out/revisit traversal tests.
 
 This research changes design and validation requirements; it does not mean those systems have been implemented or tested. The live Creator Hub documentation and current source contracts must be rechecked at implementation time.
+
+
+## Draft PR-stack source correction — 27 December 2026
+
+This backlog's original source audit is a dated static snapshot and should not be read as the only current branch state. A newer multi-PR draft stack now exists in [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
+
+On the newer PR #35 compiler-integration branch:
+- MapCatalog already registers all five IDs and the intended `EmbodiedHunter` / `EnvironmentController` modes.
+- MapLoader requires eleven distinct Survivor spawn markers, validates the complete version bundle, requires ThreatSpawn only for embodied maps, requires ControllerAnchor only for environment maps and calls the typed compiler before load.
+- ObjectiveService already has per-user EscapedUserIds and EscapeOperationIds with idempotent MarkEscaped.
+- MapManifestCompiler and MapManifestCatalog exist as typed Luau source.
+- All map/version readiness flags remain false; no production map is loadable.
+
+These fixes exist on draft PR branches, not as a verified merged production runtime. The outstanding work has therefore shifted from "design a fix for the old two-map whitelist" to "select and reconcile the intended draft branch stack, resolve content/catalog parity, compose the full services and prove runtime behavior." Preserve this historical snapshot, but use the linked PR-stack audit for current source reconciliation.
