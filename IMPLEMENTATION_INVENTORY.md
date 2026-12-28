@@ -22,10 +22,12 @@
 | [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) | `codex/ruined-season-project-harness` | current main `4708b13` | 21 | Clean; CI passed | Codex harness, project docs, eight skills, structural validation | Review/merge independently when ready |
 | [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) | `docs/ruined-season-party-threat-eligibility` | current main `4708b13` | 1 | Clean; documentation-only, no runtime checks | OD-070 owner clarification | Review/merge decision record before dependent role/party changes |
 | [#108](https://github.com/enginejank-arch/obsidian-afterlife/pull/108) | `docs/od070-party-role-contract-reconciliation` | #91 head `f3d399c` | 4 | Open; mergeability pending | PartyService, party matchmaking and continuity contracts | Preserve #91 stack; clarifies initial role selection vs active Survivor-only backfill |
-| [#109](https://github.com/enginejank-arch/obsidian-afterlife/pull/109) | `codex/rs-od070-party-role-runtime` | #102 head `ab4cd3f` | 9 | Clean; draft child | PartyService, MatchmakingPolicy, MatchService, RoleService and tests | Preserve #102 stack; review role candidate and five-map mapping tests; Studio run pending |
+| [#109](https://github.com/enginejank-arch/obsidian-afterlife/pull/109) | `codex/rs-od070-party-role-runtime` | #102 head `ab4cd3f` | 10 | Clean; draft child | PartyService, MatchmakingPolicy, MatchService, RoleService, tests and policy contract | Preserve #102 stack; #115 completes remaining queue/backend gates; Studio run pending |
 | [#111](https://github.com/enginejank-arch/obsidian-afterlife/pull/111) | `docs/od060-v1-lobby-map-bootstrap-contracts` | #107 head `ac5218e` | 4 | Clean; draft child | LobbyService, MatchPlaceBootstrap, MapLoader and MapVoteService contracts | Preserve #107 stack; review exact MapId propagation and underfilled start boundary |
 | [#112](https://github.com/enginejank-arch/obsidian-afterlife/pull/112) | `docs/od070-five-map-portfolio-approval-reconciliation` | #99 head `6c7dc6d` | 2 | Clean; draft child | Five-map portfolio and matchmaking architecture | Preserve #99 stack; names/pairings approved, detailed content and RuntimeReady remain gated |
 | [#114](https://github.com/enginejank-arch/obsidian-afterlife/pull/114) | `docs/od060-matchmaking-fill-config-reconciliation` | #90 head `5731129` | 2 | Draft child; mergeability pending | MultiplayerConfig and LobbyPolicy API contracts | Records OD-060 12/30 fill values; schema integration remains issue #113 |
+| [#115](https://github.com/enginejank-arch/obsidian-afterlife/pull/115) | `codex/rs-config-schema-and-party-admission` | #109 head `b418f0c` | 16 | Draft child; mergeability pending | Config schema, queue repository, MatchBackend, service consumers and tests | Align #102 with #90 schema; closes Party role filters; Studio run pending |
+| [#116](https://github.com/enginejank-arch/obsidian-afterlife/pull/116) | `codex/rs-od060-fill-config` | #90 head `5731129` | 1 | Draft child; mergeability pending | MultiplayerConfig source | Adds preferred 12 and 30-second fill validation; integrate with #115 |
 
 ### Canonical branch observations
 
@@ -90,7 +92,7 @@ All listed derived PRs are open drafts at the inspected snapshot. #1 and #6 are 
 
 ## Cross-branch contract blocker
 
-PR #90 and PR #102 use incompatible MultiplayerConfig field names for the same owner-approved lobby/match bounds. See issue [#113](https://github.com/enginejank-arch/obsidian-afterlife/issues/113). The recommended unified schema is documented there as a proposal; do not merge the branches independently or add aliases without equality validation and a migration plan.
+PR #90 and PR #102 use incompatible MultiplayerConfig field names for the same owner-approved lobby/match bounds. PR #115 aligns the #102 consumers to the #90 explicit field names; PR #116 adds the preferred-12/30-second fill fields to #90. Issue [#113](https://github.com/enginejank-arch/obsidian-afterlife/issues/113) remains open until both stacks are integrated and all consumers/tests pass. Do not merge the branches independently or add aliases without equality validation and a migration plan.
 
 ## Ownership and integration rules
 
