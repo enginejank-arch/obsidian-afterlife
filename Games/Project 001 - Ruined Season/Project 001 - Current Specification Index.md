@@ -95,3 +95,15 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
 
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
+
+
+## Agent 06 visual production and asset reconciliation — 28 December 2026
+
+- [[Art/Production/2026-12-28 Agent06 Visual Asset Reconciliation and Production Backlog]] — evidence, production priorities, lifecycle truth and current implementation status.
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Visual Production Specification]] — five-map landmark families, threat silhouette separation and disaster VFX semantics.
+- [[Art/Production/2026-12-28 Agent06 Five-Map Threat Presentation Prototype Specification]] — static Warden/Bellman/Breaker and Tempest/Wildfire presentation studies.
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]] — stable design IDs and catalog mapping.
+- [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] — source hashes, lifecycle, dependencies and acceptance gates.
+- [[Art/Production/2026-12-28 Agent06 Animation SVG Concept Source Technical Audit]] and [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] — 38 source SVGs and pack-note mapping.
+
+All Agent 06 landmark/Threat models remain Proposed / PrototypeOnly. The Studio utilities have not been executed, and no map is RuntimeReady.
