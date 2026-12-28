@@ -154,3 +154,19 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Dist
 | Navigation streaming | Stream region out/in then revisit routes and objective markers | No stale route/marker, blocked-path desync or interaction reset |
 
 The generator's eleven spawn offsets are provisional layout, not evidence of spacing or safe egress. Test the full group in Studio on each map. No measurements are considered passing until recorded against MapVersion, geometry revision, input, platform and roster.
+
+
+## 6. Roblox physical topology and hardware test protocol
+
+Reference [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+For every map:
+1. Enable Studio Navigation Mesh and Pathfinding Modifier overlays; use an agent configuration matching the Survivor rig.
+2. Record unwalkable gaps, unexpected jump links, broken floors, missing ramp/stair connections and regions that are walkable only due to a navmesh approximation.
+3. Test route graph edges physically with the actual Survivor rig and input methods.
+4. For moving/temporary route blockers, test before/during/after state and assert physical collision agrees with server route state.
+5. If any NPC/AI pathing is later added, handle Path.Blocked and recompute when an obstruction is ahead; do not stop for obstructions behind the agent.
+6. Repeat key traversals after streaming regions out and revisiting them.
+7. Treat Studio emulation as layout/input preflight. Final performance validation uses physical low-end mobile devices and desktop baseline.
+
+Measure spawn-to-first-action, physical traversal, route selection, interaction exposure, blocked-route recovery, full-roster congestion, frame-time distribution, memory, load time, input latency and thermal degradation. No numeric pass threshold is assumed here; approve after baseline evidence is collected.
