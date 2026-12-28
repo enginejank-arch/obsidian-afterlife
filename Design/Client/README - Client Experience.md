@@ -58,3 +58,8 @@ The following ten direct-child files are compatibility stubs, not additional act
 | `AFTERLIFE UI Design System and Screen Concepts` | [[Design/Client/Ruined Season UI Design System and Screen Concepts]] |
 
 Do not delete these aliases until inbound links, embeds, external references and live-vault dependencies are checked. Edit the Ruined Season destination records, not the stubs.
+
+
+## Current research and production handoff
+
+- [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] — current Roblox platform/API research, source reconciliation, AI-assisted failure-mode register and mandatory R1–R10 gates.
