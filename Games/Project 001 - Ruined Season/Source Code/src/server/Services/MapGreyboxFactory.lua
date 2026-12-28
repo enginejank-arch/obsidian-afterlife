@@ -164,6 +164,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 	for index, node in ipairs(manifest.RequiredObjectives) do
 		local position = Vector3.new(-150 + (index - 1) * 60, 3, 35 + (index % 2) * 48)
 		local station = marker(interactionMarkers, node.ObjectiveId, position, Vector3.new(7, 1, 7), Color3.fromRGB(95, 205, 170))
+		station.CanQuery = true
 		station:SetAttribute("ObjectiveId", node.ObjectiveId)
 		station:SetAttribute("GreyboxOnly", true)
 	end
