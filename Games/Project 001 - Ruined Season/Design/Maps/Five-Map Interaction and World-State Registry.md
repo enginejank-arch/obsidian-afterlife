@@ -233,3 +233,19 @@ New hard requirements:
 - real-device mobile test is required for final frame-time, memory, latency, input and thermal sign-off.
 
 Current code PR stacks remain draft and split; the source reconciliation audit is the current crosswalk for their status.
+
+
+## 12. Point/interaction identity and source-mapping migration
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]].
+
+The current game YAML uses `pointId` and `interactionId` nearly interchangeably; the detailed vault interaction registry often defines multiple actions at one physical station. Extend the manifest/compiler schema through versioned migration to separate:
+- InteractionPointId and TargetMarkerId (world-space authored point/target);
+- InteractionId (one server request/action);
+- ObjectiveId (progress owner);
+- RegionId;
+- StageId/ordered stage sequence;
+- required tool vs consumed inputs;
+- server progress/commit/cancel/idempotency rules.
+
+Add field-level validator tests for all `pointId → ObjectiveId → RegionId` mappings. The current YAML is wrong for all Rookery/Ashglass/Cinderline point entries and must not be projected into runtime as-is. Use the audit's corrected intended targets and record unresolved sublocation decisions before generation.
