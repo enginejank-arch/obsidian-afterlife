@@ -354,3 +354,12 @@ OD-070/OD-071 remain draft PR claims not present in the current canonical owner 
 The current project instruction describes `enginejank-arch/Afterlife` as the game source repository and `enginejank-arch/obsidian-afterlife` as the knowledge vault. The canonical vault's master rules, project README and source README state that the Obsidian vault contains the canonical executable source and that Afterlife is a derived export/provenance repository. These descriptions are not fully aligned. Until the owner explicitly reconciles the authority direction, keep Afterlife implementation work on reviewable draft branches and do not claim a source change is canonical or sync it into vault main as an approved implementation.
 
 **Override status:** one-time discretionary override remains unused. No master rule was changed.
+
+
+## Latest QA completion — 2026-12-28 10:43 UTC
+
+Workflow #52278323908 completed on current Agent 1 integration head 1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a with the same overall result: 36/79 passed, 20 failed, 23 blocked. Luau compilation, Rojo builds, project mapping/test registration and advisory diagnostics passed; Lune failed. Artifact ID 18043192073.
+
+The two Agent 1-owned tests remain passing after the GameplayRuntimeService return-value correction and GameplayRuntimeFactory trusted Model IsA guard. Agent 2's recent ThreatAbilityRuntime/ThreatService changes are now present in the integration head, but the ThreatServiceTest and ThreatFiveMapOrchestrationTest now fail with ThreatRuntimeMissing:DestroyMatch (replacing the earlier ThreatRuntimeMapReadinessValidationMissing). Threat ability reservation tests still return Rejected. This is a constructor/lifecycle contract issue requiring Agent 2 reconciliation, not a reason to add a no-op cleanup method.
+
+The remaining failed/blocked inventory is unchanged in count and remains a NO-GO. Preserve the artifact and per-script logs; do not mark this run as a pass because the compile/build jobs succeeded.
