@@ -335,3 +335,18 @@ The next integration branch must explicitly combine:
 5. PR #54 marker validation and InventoryService transaction capabilities, after schema/ownership reconciliation.
 
 No single inspected PR currently contains this complete combined stack.
+
+
+## 14. PR #54 interaction controls and item-cost boundary
+
+The PR #54 source snapshot demonstrates a better fail-closed ProximityPrompt adapter pattern than the older ObjectiveInteractionAdapter:
+- checks server-side `prompt.Enabled`;
+- verifies the target marker remains in the active map model and the prompt remains below that marker;
+- requires Anchored=true and CanQuery=true;
+- checks allowed match phase, living character, server-observed distance and raycast LOS;
+- enforces per-marker cooldown and per-player token-bucket rate limiting;
+- uses unique marker/action identity and server-authored progress amount.
+
+Its marker schema is PR-specific (`AfterlifeObjectiveId`, `AfterlifeMarkerId`, `AfterlifeActionId`, `AfterlifeProgress`, `AfterlifeAllowedPhases`, `AfterlifeInteractionRadius`, `AfterlifeCooldownSeconds`). It is not automatically compatible with PR #35 compiler/template fields. Migrate schema deliberately and generate/validate it from the canonical manifest.
+
+PR #54's adapter explicitly rejects required-item markers with `RequiredItemAdapterNotIntegrated`. The adjacent InventoryService exposes atomic input/output transactions with revision preconditions and idempotent per-player OperationId fingerprints, but the adapter does not depend on it and still calls ObjectiveService.UpdateProgress separately. Preserve the fail-closed rejection until one transaction coordinator atomically couples inventory consumption and objective progress; do not replace it with a standalone HasItem test or a sequence of separate mutation calls.
