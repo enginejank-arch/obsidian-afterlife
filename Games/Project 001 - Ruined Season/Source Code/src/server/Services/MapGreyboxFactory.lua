@@ -200,7 +200,7 @@ function MapGreyboxFactory.EnsureTemplates(serverStorage: Instance): (boolean, s
 		root.Parent = serverStorage
 	end
 	if not root:IsA("Folder") then return false, "InvalidTemplateRoot" end
-	for _, mapId in ipairs(MapCatalog.GetIds()) do
+	for _, mapId in ipairs(MapCatalog.GetIds(true)) do
 		local definition = MapCatalog.Get(mapId)
 		if root:FindFirstChild(definition.TemplateName) == nil then
 			local template, reason = MapGreyboxFactory.Build(mapId)
