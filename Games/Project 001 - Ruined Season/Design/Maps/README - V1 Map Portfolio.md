@@ -206,3 +206,6 @@ See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Defic
 ## 2026-12-28 — hazard region volume contract
 
 MapLoader now requires the HazardZones folder to contain exactly one region folder for every compiled RegionId. Each folder's Name and RegionId attribute must match, and it must contain an anchored positive-size RegionVolume BasePart. This establishes spatial references for MapHazardService; it does not implement the hazard effect lifecycle. HazardWarnings/HazardEffects assets and wildfire FuelLoad/SpreadDelaySeconds/ConnectedRegions remain open. See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
+
+
+Static source comparison on 2026-12-28 confirms that BuildFiveMapGreyboxes.lua region tuples exactly match MapManifestCatalog.Regions for all five maps (7, 7, 8, 8 and 8 regions). MapLoader now validates the same region set against HazardZones folders and RegionVolume parts. This does not replace Studio inspection of the actual generated bounds.
