@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `5c7940212b1daf94286d5bd53e017e2c2426297c`  
+Current implementation head: `156827146cc7b4c5eec27133205d742eb5b1066c`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,8 +78,8 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub currently reports it mergeable to its declared #37 parent branch; this is only a branch-level mergeability result, not evidence of test or runtime correctness.
-- GitHub compare at the latest inspected head reports 158 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
-- No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft and GitHub reports it non-mergeable against its parent stack.
+- GitHub compare at the latest inspected head reports 170 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
 - The remote/publisher modules and self-only Survivor/Combat/optional Inventory providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, registers the providers, and implements a safe initial/reconnect status recovery path.
@@ -104,8 +104,8 @@ The latest pass corrected three transport/state issues:
 
 Additional safety:
 - CombatService now rejects effects/revives while SurvivorState and Combat phase revisions are temporarily inconsistent. Self combat snapshots already fail closed on the same drift.
-- Combat snapshot providers validate finite health bounds, known participation states, and active status presentation shape before projection.
-- The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients.
+- Combat snapshot providers validate finite health bounds, known role/participation states, and active status presentation shape before projection. MatchRemoteProvisioner also rejects duplicate names for approved remotes, not just wrong classes.
+- The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients. Combat health/status is rendered only when its ParticipantStateRevision matches the self SurvivorState StateRevision and both domain phase revisions match the Match HUD. Cached snapshot/notification payloads are recursively frozen.
 - Inventory's initial empty snapshot remains a known contract gap: Revision=0 conflicts with the current positive DomainRevision rule. Agent 4 requested an owner decision on PR #54; no shared inventory schema was changed.
 
 ## Immediate blockers
@@ -115,3 +115,10 @@ Additional safety:
 - Inventory owner must reconcile initial Revision=0 with positive DomainRevision.
 - Objective/resource/crafting/shelter/hazard/escape/results/reward safe projections and domain revisions remain service-owner gates.
 - No Luau test runner or Studio environment is available in this execution; authored/registered tests remain unexecuted.
+
+
+Latest client integrity additions:
+- Domain payloads are recursively frozen in the client cache; response/notification metadata is frozen as well.
+- Combat presentation waits for matching self participant and phase revisions across the SurvivorState and Combat snapshots, avoiding mixed-revision health/status display.
+- Remote provisioner fails closed on duplicate approved remote names before creating any missing remotes.
+- Numeric MapVersion notification acceptance and notification→snapshot same-revision reconciliation are covered by registered tests.
