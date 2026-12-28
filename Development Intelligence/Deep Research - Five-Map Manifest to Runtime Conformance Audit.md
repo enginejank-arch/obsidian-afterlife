@@ -320,3 +320,24 @@ The correct next technical artifact is not a manually expanded fifth copy of the
 This compilation contract is the prerequisite for safe Codex-driven batch generation across all five maps.
 
 - [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]]
+
+
+## 13. Follow-on deterministic compiler and version-gate research
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]] for the proposed implementation and verification contract.
+
+New source findings:
+- The inspected source branch contains no manifest compiler/schema, no Generated directory under Services and no `.github/workflows` directory.
+- MapCatalog readiness requires nine values: MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and AccessibilityProfileVersion.
+- MapLoader currently reads only the template's MapVersion attribute. It does not compare the other eight template version attributes against MapCatalog.GetVersionBundle. A same-MapVersion template with stale/mismatched content catalogs is therefore not rejected by this specific comparison. Add a full bundle check before clone/admission.
+- Existing PR #14 and PR #16 are still open/draft and based on different branches. They overlap in six map-authoring/runtime files: GreyboxReviewChecklist, MapTemplateAuthoringContract, MapLoader, BuildFiveMapGreyboxes, studio README and ValidateFiveMapGreyboxes. GitHub's mergeable metadata is not proof of compatible integration or tests.
+- The greybox generator keeps provisional region coordinates/landmark categories/route links embedded in Lua, while final coordinates remain unresolved in YAML. Move provisional layout into per-map GreyboxLayoutProfiles; do not silently treat blockout coordinates as approved gameplay geometry.
+- Current MapManifestCatalog root table is shallow-frozen only; generated nested catalogs need recursive deep freezing or defensive copies.
+- Existing Research/89 specifies earlier manifest compilation fields but is based on the older two-map MapLoader contract. Preserve it for transaction/interaction semantics; use the newer five-map template contract for EmbodiedHunter versus EnvironmentController.
+
+Build decision:
+- Implement one host-side deterministic compiler with Prototype and Production modes.
+- Prototype mode preserves TBDs and emits Workspace-only greybox inputs with all production/runtime locks closed.
+- Production mode rejects unresolved required values and emits version-pinned production data only after approval; compiler success must never set RuntimeReady itself.
+- Generate server-only Luau data, Studio authoring data, validator expectations and a source/normalized hash lock from the same typed IR.
+- Add GitHub Actions validation only after reconciling the README's "no automated test suite" policy statement with the existing test.project.json and test scripts.
