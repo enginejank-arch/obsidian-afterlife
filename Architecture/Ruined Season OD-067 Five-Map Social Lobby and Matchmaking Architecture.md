@@ -430,3 +430,6 @@ Current source branch: 85 registered deterministic service-double cases across t
 **Still not implemented end-to-end:** no worker currently invokes the Forming-match selector/repository methods; the source-side MessagingService adapter is authored but not composed, and durable worker polling/restart recovery are missing; the composite MatchId record repository and MatchBackend V2 subset-roster transfer facade are missing; dispatch outbox is not consumed; production client queue controls and MatchPlace runtime composition remain incomplete. All five map catalog entries remain RuntimeReady=false.
 
 This source increment is a partial implementation of OD-069, not approval to enable public matchmaking or a claim that live queueing is operational. See [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
+
+
+**Cross-branch authority warning:** source PR #32 claims OD-070 party-member Threat eligibility, but OD-070 is absent from the canonical owner-decision register and conflicts with OD-067's Survivor-only premade-party rule. This implementation branch follows canonical OD-067 until the Project Owner records/resolves OD-070. OD-069's prohibition on player role choice is independent and remains binding.
