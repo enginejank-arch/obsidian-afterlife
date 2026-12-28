@@ -2,18 +2,25 @@
 
 You are implementing the Ruined Season shop in the actual Roblox experience through the connected Roblox Studio MCP. This prompt is an execution entry point, not permission to guess or bypass approval gates.
 
-## Read before editing
+## Context loading — progressive disclosure
+
+Do not load the entire vault for every task. Keep the repository's short root instructions and source-of-truth map in view, then load the references needed for the active phase.
+
+**Initial shop orientation and reconciliation:**
 1. [[114-SKU Item Implementation Bible and Codex Manifest]]
 2. [[Roblox SKU Placeholder Reconciliation and Proposed Prices]]
 3. [[Shop Extension Concepts — Nine Proposed Items]]
-4. [[Ruined Season UI Design System and Screen Concepts]]
-5. [[Ruined Season Shop Experience Design]]
-6. [[Ruined Season Shop and Monetization Architecture]]
-7. [[Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
-8. [[Friend Trade and Gift UX State Machine]]
-9. [[AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
-10. [[Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]]
-11. Every linked family design brief, modeling pack and Codex asset prompt pack referenced by the Item Bible.
+4. [[Codex Misinterpretation Research and Reliability Protocol - Ruined Season Shop]]
+5. [[Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]]
+
+**Load when the phase touches that system:**
+- UI/screens/HUD: [[Ruined Season UI Design System and Screen Concepts]] and [[Ruined Season Shop Experience Design]].
+- Catalog/monetization: [[Ruined Season Shop and Monetization Architecture]].
+- Inventory/death-loss/gifting/trading: [[Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] and [[Friend Trade and Gift UX State Machine]].
+- A specific cosmetic/emote/banner: that candidate's canonical entry plus only its matching family design brief, modeling pack and Codex asset prompt pack.
+- Match/maps/Threats: the relevant map, Threat, objective and match-runtime contracts for the current implementation slice.
+
+Before editing, state which references were loaded and why. Do not omit a hard invariant when the active task touches its domain.
 
 ## Mandatory first phase — no code edits
 - Inspect connected Studio instances and retain the correct current studio_id; reacquire it after closing/reopening a place.
@@ -66,6 +73,11 @@ Begin with reconnaissance and the 114-row reconciliation report. Do not modify p
 
 Before any asset batch, demonstrate a vertical slice and independent review for all five asset families. No bulk generation based only on item names. Treat every unknown numeric spec, rig, UI breakpoint, API or asset ID as a discovery task or blocker, never a guess.
 
+
+## Current Codex context strategy
+- Follow progressive disclosure: keep standing instructions concise, load only phase-relevant references, and avoid duplicating the same requirements in prompts and AGENTS.md.
+- Revisit instruction files when Codex/model/tool behavior changes. Remove stale or contradictory scaffolding without weakening hard project invariants.
+- Define completion for each phase and require runtime inspection/fixes when the task includes implementation; do not stop at a first patch if validation remains incomplete.
 
 ## Additional mandatory platform research
 - Follow [[Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]] for exact MCP target verification, DataStore/MemoryStore boundaries, receipt API choice, remote concurrency, safe-area/UI constraints, TeleportAsync, and measurable performance evidence.
