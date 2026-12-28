@@ -77,3 +77,18 @@ The matrix requires a data-model distinction between permanent account entitleme
 ## Five-map source reconciliation cross-reference
 
 See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
+
+
+## Newer source stack and manifest integrity — mandatory preflight
+
+Read these two documents before wiring ability or objective audio:
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+
+Use the newer 21-ability ThreatAbilityCatalog/ThreatService contract only after explicitly reconciling its branch stack with the map manifests and MatchPlace manifest compiler. Do not copy IDs or effect mappings from the older PR #14 controller/effect catalog into PR #40. The current Threat AudioProfileIds and EffectDefinitionId are placeholders; AbilityRuntime is injected but not implemented in that PR. No production sound should be wired until every AudioProfileId is approved and the actual effect owner emits confirmed state transitions.
+
+Treat ThreatService EffectCommitted as commit-start / uncertain, not success. Emit impact/completion audio only after confirmed CommitEffect Succeeded/AlreadyApplied or an explicit event from the owning domain service. Add per-request RequestRevision and EventId; use a sanitized recipient-aware server event bridge.
+
+Block audio/interaction work on any manifest ObjectivePoint whose ObjectiveId or region differs from its matching InteractionDefinition and canonical objective region. PR21 has repeated wrong point mappings in Rookery, Ashglass and Cinderline; see the defect register and require a failing compiler test until repaired.
+
+Never connect audio by point name, UI label, string substring or guessed effect owner. Resolve a canonical compiled map manifest, exact ObjectiveId, exact AbilityId, approved owner, EventId/Revision and approved AudioKey before playback.
