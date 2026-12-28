@@ -522,3 +522,20 @@ The five-map authoring stack is not directly compatible with the runtime API:
 No direct conversion or balance guess is permitted. A compiler/resource adapter must emit the versioned enriched production node manifest, with explicit owner-approved quantities and map identity. ResourceService fails closed unless manifest status/readiness/numeric tuning/purpose/version bundle are production-approved.
 
 Next unblocked forward slice: CraftingService over InventoryService's atomic transaction, with BeginCraft as a non-mutating preview and CommitCraft as one stable-ID transaction. Timed reservations remain deferred until expiry, cancellation and recovery semantics are approved. Continue B3 trust propagation, F2 MatchPlace composition, B0 lifecycle and B2 client acceptance in parallel. See Research/105.
+
+
+## 26. CraftingService implementation and competing integration stack — 2026-12-27
+
+Draft PR [#60](https://github.com/enginejank-arch/Afterlife/pull/60) adds a read-only InventoryService transaction preview and V1 CraftingService. BeginCraft previews; CommitCraft revalidates and performs one stable-ID atomic input/output transaction; status reconciliation is same-ID, pre-commit cancellation consumes nothing, and committed craft events use the same idempotency key. Eighteen authored tests are not registered or executed. The branch fails closed until the recipe catalog, item rules, station definitions and policies are production-approved.
+
+Source review corrections: GetCraftStatus on a Ready preview is read-only and cannot start a craft; duplicate ClientRequestId is rechecked after potential yields; Initialize handles the readiness tuple correctly.
+
+PR #59 provides a parallel GameplayCatalog/MapResourceDefinitionCompiler and a second ResourceService/ObjectiveInteractionAdapter implementation on another MatchPlace composition stack. It is not directly compatible:
+- recipe compiler emits a keyed dictionary and lacks the required role/station/operation-schema policy;
+- MapVersion is string on that stack, integer in InventoryService/CraftingService branch;
+- ResourceService initialization and node-marker/output contracts differ materially;
+- GameplayCatalog remains OwnerReviewRequired/RuntimeReady=false.
+
+Do not overlay same-name modules or merge the stacks in arbitrary order. The next integration task is a reviewed canonical service contract and version migration that combines map compiler IDs and ItemCatalog normalization with stable operation idempotency, explicit MovementValidator trust, and the MatchPlace composition root. See Research/105 and Research/106.
+
+Next backward/fwd workorder: ShelterService server-owned CanPlace → ReservePlacement → CommitPlacement with stable PlacementRequestId, one BuildableKit consumption, idempotent structure creation and a linked compensation obligation only after definitive failure. Keep unresolved writes pending; never compensate a Pending/Unavailable operation. Continue B0/B2 acceptance and full MatchPlace composition.
