@@ -379,3 +379,21 @@ Trade countdown audio is server-owned: both parties ready, exact offer revision 
 ## Five-map source reconciliation cross-reference
 
 See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] before implementing map-specific audio. It records the verified distinction between the game's two-map default-branch MapLoader and the separate five-map implementation branch, the MapCatalog RuntimeReady/version blockers, exact objective/hazard internal event contracts, and unresolved AbilityId-to-EffectDefinitionId mappings. Do not infer runtime readiness from registry entries or a feature-branch static source review.
+
+### Asset privacy correction and permanent experience permission — 27 December 2026
+
+Roblox Asset Privacy is not an audio permission toggle. Its default-setting behavior applies only to newly created Images, Decals and Meshes. Audio assets have their own privacy/permission workflow; private audio must be explicitly permitted for the target experience before runtime playback. The same applies to animation/model/mesh-part/package assets through their respective permission workflows.
+
+For each AudioKey, record:
+- Audio asset ID, exact owner/creator, source file hash/path, rights/license evidence and upload/moderation status;
+- privacy/access mode and explicit permitted UniverseId(s);
+- all playback places/experience contexts, AudioPlayer/Emitter wiring and runtime load evidence;
+- permission failure/output diagnostic and silent/caption/visual fallback.
+
+If Waiting Room and MatchPlace are places in one universe, verify the exact experience-level permission for that universe. Do not assume separate universes share grants. A collaborator's ability to insert or hear private audio in Studio is not proof that the published game has audio permission.
+
+Important: a game-level Restricted-asset grant is permanent and cannot be revoked. Use an isolated development universe first. Production UniverseId permission is a separate owner-approved release action, not a routine Studio MCP step. Never change an asset to Open Use just to avoid configuring the target game's permission.
+
+Creator Hub import conditions are necessary but not sufficient: legal rights, file format/size/duration/sample/channel constraints, successful transcode, moderation and exact experience permission must all pass. A private upload that has not been granted to the experience can still fail at runtime even though its ID exists.
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
