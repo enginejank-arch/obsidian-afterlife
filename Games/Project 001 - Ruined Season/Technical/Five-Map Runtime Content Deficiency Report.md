@@ -26,6 +26,7 @@ The highest remaining world-system blockers are:
 - Each map has exactly eleven canonical Survivor spawn names, one Threat/controller start identity, six objective interactions, and one extraction marker identity.
 - Each map has two stable ProtectedVolumes IDs. Their current geometry is prototype-only and GameplayProtectionImplemented=false.
 - MapLoader validates that HazardZones contains the exact manifest Regions set, with one anchored positive-size RegionVolume per region folder.
+- Static source parity confirms the generator's region tuple lists exactly match MapManifestCatalog for all five maps (7, 7, 8, 8 and 8 regions respectively).
 - MapManifestCompiler emits a frozen objective Interactions dictionary and supports Objective, Resource, Craft/CraftBegin/CraftCommit, ShelterPlace/ShelterCommit/ShelterRepair intent schemas. Only objective interactions are currently authored in the five maps.
 - RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset. Production compilation rejects missing tuning.
 - ResourceNodeIds are now explicit in MapManifestCatalog and compiled manifests. Greybox ResourceSpawns carry NodeInstanceId equal to ManifestNodeId, tagged CanonicalDesignIdentityOnly. ResourceId and Quantity remain absent.
