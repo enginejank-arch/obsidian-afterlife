@@ -104,8 +104,13 @@ function Repository:_serialize(userId: number, operation: () -> (any, any?, any?
 		table.insert(queue.Waiters, event)
 		event.Event:Wait()
 		event:Destroy()
-		self._queues[userId].Busy = true
+		local active = self._queues[userId]
+		if self._destroyed or active == nil then
+			return "Unavailable", nil, "ServiceUnavailable"
+		end
+		active.Busy = true
 	end
+	if self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
 	local ok, status, value, reason = pcall(operation)
 	local active = self._queues[userId]
 	if active ~= nil then
@@ -301,6 +306,13 @@ end
 function Repository:Destroy()
 	if self._destroyed then return true end
 	self._destroyed = true
+	-- Wake queued callers so shutdown cannot strand a coroutine waiting on a
+	-- per-UserId FIFO event. Any in-flight DataStore outcome remains idempotent.
+	for _, queue in pairs(self._queues) do
+		for _, event in ipairs(queue.Waiters) do
+			pcall(function() event:Fire() end)
+		end
+	end
 	table.clear(self._queues)
 	return true
 end
