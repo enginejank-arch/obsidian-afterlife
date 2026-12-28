@@ -366,3 +366,20 @@ Binding additions:
 
 **Implementation boundary:** OD-070/OD-071 approve the product and UX policies. They do not activate commerce or constitute source/runtime verification. Keep CommerceEnabled false until creator listing verification, migration, assets, transaction recovery, Studio QA and explicit release approval pass.
 
+
+
+## UI and transaction reliability research update — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]].
+
+This research adds a critical implementation clarification to the approved copy-based Developer Product model:
+- A purchase prompt closing is not proof of purchase. The single server-side receipt owner processes receipts; each distinct PurchaseId grants one copy, replay grants nothing, and a new PurchaseId for the same ProductId grants another copy.
+- Receipt processing can overlap across servers and arrive out of order. Copy grant, receipt ledger and profile lease/fencing must be durable and idempotent before acknowledging the receipt.
+- UI copy counts update only from authoritative inventory snapshots after durable grant.
+- Paid-item trade eligibility is per player via PolicyService.IsPaidItemTradingAllowed. Both users must pass; failures or policy errors fail closed.
+- Two-sided exchange cannot be represented as two independent profile writes. Use reservation/escrow, immutable offer fingerprint/revision, TransferId coordinator, idempotent commit and recovery.
+- The five-second countdown is a server-issued deadline after both confirmations; the client timer cannot commit.
+- UI stays pending until both inventory snapshots reconcile.
+- The UI implementation must use semantic cross-platform actions, PreferredInput, focus navigation, safe areas and measured mobile performance.
+
+No commerce activation or source migration is implied. The existing empty product catalog remains the correct fail-closed state until Creator Hub IDs, grants, schema migration, transaction recovery, tests and owner release approval are complete.
