@@ -3,6 +3,8 @@
 -- Private durable writer for MatchBackend. Phase A preserves the legacy
 -- AFTERLIFE_MatchTransfers_v1 store, L_<LobbyId> key and record shape.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local MatchRecordRepository = {}
 MatchRecordRepository.__index = MatchRecordRepository
 
@@ -42,7 +44,14 @@ function MatchRecordRepository:_withLobbyQueue(lobbyId: string, callback: (strin
 	else
 		local waiter = Instance.new("BindableEvent")
 		table.insert(queue.Waiters, waiter)
-		waiter.Event:Wait()
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment("MatchRecordRepository.KeyQueueWaiters")
+			PerformanceDiagnostics.Measure("MatchRecordRepository.KeyQueueWait", function()
+				waiter.Event:Wait()
+			end)
+		else
+			waiter.Event:Wait()
+		end
 		waiter:Destroy()
 	end
 
@@ -72,9 +81,17 @@ end
 -- Private Phase A adapter API used only by MatchBackend.
 function MatchRecordRepository:Read(lobbyId: string)
 	return self:_withLobbyQueue(lobbyId, function(key)
-		local ok, result = pcall(function()
-			return self._store:GetAsync(key)
-		end)
+		local ok, result
+		if PerformanceDiagnostics.Enabled then
+			ok, result = PerformanceDiagnostics.Measure("MatchRecordRepository.GetAsync", function()
+				return pcall(function() return self._store:GetAsync(key) end)
+			end)
+		else
+			ok, result = pcall(function() return self._store:GetAsync(key) end)
+		end
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment(if ok then "MatchRecordRepository.ReadSuccesses" else "MatchRecordRepository.ReadFailures")
+		end
 		if not ok then return nil, "Pending" end
 		return result, nil
 	end)
@@ -83,9 +100,17 @@ end
 function MatchRecordRepository:Update(lobbyId: string, transform: (any) -> any)
 	if typeof(transform) ~= "function" then return nil, "InvalidTransform" end
 	return self:_withLobbyQueue(lobbyId, function(key)
-		local ok, result = pcall(function()
-			return self._store:UpdateAsync(key, transform)
-		end)
+		local ok, result
+		if PerformanceDiagnostics.Enabled then
+			ok, result = PerformanceDiagnostics.Measure("MatchRecordRepository.UpdateAsync", function()
+				return pcall(function() return self._store:UpdateAsync(key, transform) end)
+			end)
+		else
+			ok, result = pcall(function() return self._store:UpdateAsync(key, transform) end)
+		end
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment(if ok then "MatchRecordRepository.UpdateSuccesses" else "MatchRecordRepository.UpdateFailures")
+		end
 		if not ok then return nil, "Pending" end
 		return result, nil
 	end)
