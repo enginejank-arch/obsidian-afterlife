@@ -551,7 +551,7 @@ Current blocking boundaries: controller naming conflict, canonical manifest sche
 8. **Agent 01 + Agent 02:** complete the durable transfer identity boundary and MatchOutcomeCoordinator integration without inventing Phase B schema or outcome policy.
 9. **Agent 02:** close the disconnect Pending/replay path and preserve OD-070 party role continuity across result validation and requeue.
 10. **Agent 05 + Agent 06:** complete five-map objective parity, authored map templates, landmark/Threat presentation prototypes and the Studio verification path. Treat PR #144 scripts as authoring tools, not delivered production assets.
-11. **Agent 05 + Agent 08:** triage the 24 assertion/runtime/immutability failures and 21 emulator-blocked tests from run 185; rebase PR #92 onto current PR #69 and rerun the full 82-script suite. Current PR #69 QA is queued.
+11. **Agent 05 + Agent 08:** triage run 52280745405's 38 failures and two remaining emulator blocks, plus PR #94 run 52281388900's 26 failures and 18 blocks. Rebase the current OD-070 1v1 tests and the Apache-2.0 compatibility runner onto current PR #69, then rerun the full suite. Current PR #69 QA is in progress.
 12. **Agent 08:** gather real performance baselines before performance claims; reconcile PR #146 queue dependencies and preserve the branch lineage, CI evidence and superseded implementation lessons.
 
 ## 12. Preservation requirements
