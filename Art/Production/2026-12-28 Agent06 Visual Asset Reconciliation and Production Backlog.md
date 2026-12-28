@@ -354,3 +354,7 @@ All 5 maps remain RuntimeReady=false. New silhouettes remain prototypes, not own
 ### Generated Asset Packs count reconciliation
 
 The current canonical index records 99 Markdown files under Generated Asset Packs: 56 canonical pack documents (43 root-level briefs + 13 nested animation-prototype notes), 40 former-title compatibility stubs and three navigation/index documents. Earlier 54-pack / 41-root-brief / 95-Markdown figures are historical snapshots, not the current count. The 38 SVGs are concept-source studies within the animation note set, not additional pack documents or finished Roblox assets. The current Product Authority and Asset Lifecycle Map and semantic authority audit now record the corrected 56/99 count.
+
+### Model catalog identity reconciliation
+
+The prototype-to-catalog crosswalk is recorded in [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]]. The Forgotten Valley floodgate prototype now uses the existing design ID VAL_Landmark_FloodGate and maps to generated brief ENV3D-FV-001; OBJ_VAL_FloodGateControl remains a separate objective prop. Rookery, Ashglass and Cinderline landmark IDs, plus additional Forest/Valley/Threat IDs, are explicitly proposed and remain unapproved pending catalog-owner review.
