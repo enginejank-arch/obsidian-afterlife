@@ -79,6 +79,19 @@ function ShelterService:_snapshot(structure: any)
 	}
 end
 
+function ShelterService:_updatePlacementRecord(reservation: any, status: string, reason: string?)
+	local key = tostring(reservation.OwnerUserId) .. "|" .. reservation.RequestId
+	local record = self._requests[key]
+	if record ~= nil then
+		record.Status = status
+		record.State = reservation.State
+		record.Reason = reason
+		record.ReservationId = reservation.ReservationId
+		record.StructureId = reservation.StructureId
+	end
+	reservation.Reason = reason
+end
+
 function ShelterService:CanPlace(player: any, buildableId: string, placementRequest: any)
 	if not self._initialized or self._destroyed then return false, "ServiceUnavailable" end
 	local definition = self._definitions[buildableId]
@@ -133,6 +146,10 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		local structure = self._structures[reservation.StructureId]
 		return "AlreadyApplied", if structure then self:_snapshot(structure) else nil, nil
 	end
+	if reservation.State == "PendingReconciliation" or reservation.State == "CompensationRequired" then
+		return "Pending", copy(reservation), reservation.Reason or "PlacementOutcomeUncertain"
+	end
+	if reservation.State == "Rejected" then return "Rejected", copy(reservation), reservation.Reason end
 	if reservation.State ~= "Reserved" then return "Conflict", nil, "ReservationNotActive" end
 	local definition = self._definitions[reservation.BuildableId]
 	if self._crafting == nil then return "Unavailable", nil, "CraftingServiceUnavailable" end
@@ -150,17 +167,23 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 	)
 	if beginStatus ~= "Succeeded" and beginStatus ~= "AlreadyApplied" then
 		reservation.State = "Rejected"
+		self:_updatePlacementRecord(reservation, beginStatus, beginReason)
 		return beginStatus, copy(reservation), beginReason
 	end
 	local craftStatus, craftRecord, craftReason = self._crafting:CommitCraft(player, craftRequestId)
 	if craftStatus ~= "Succeeded" and craftStatus ~= "AlreadyApplied" then
 		reservation.State = if craftStatus == "Pending" or craftStatus == "Unavailable" then "PendingReconciliation" else "Rejected"
+		self:_updatePlacementRecord(reservation, craftStatus, craftReason)
 		return craftStatus, copy(reservation), craftReason
 	end
 	-- The craft recipe must output exactly one server-defined buildable token.
 	-- Shelter consumes that token before spawning; it never edits inventory internals.
 	local snapshot, snapshotReason = self._inventory:GetInventorySnapshot(player)
-	if snapshot == nil then reservation.State = "PendingReconciliation" return "Unavailable", copy(reservation), snapshotReason end
+	if snapshot == nil then
+		reservation.State = "PendingReconciliation"
+		self:_updatePlacementRecord(reservation, "Unavailable", snapshotReason)
+		return "Unavailable", copy(reservation), snapshotReason
+	end
 	local operationId = self._matchId .. ":st:" .. tostring(player.UserId) .. ":" .. reservation.RequestId
 	local consumeStatus, newSnapshot, consumeResult = self._inventory:ApplyInventoryTransaction(
 		player, operationId, snapshot.Revision,
@@ -179,7 +202,9 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 	end
 	if consumeStatus ~= "Succeeded" and consumeStatus ~= "AlreadyApplied" then
 		reservation.State = if consumeStatus == "Pending" or consumeStatus == "Unavailable" then "PendingReconciliation" else "CompensationRequired"
-		return if consumeStatus == "Rejected" then "Pending" else consumeStatus, copy(reservation), consumeResult
+		local publicStatus = if consumeStatus == "Rejected" then "Pending" else consumeStatus
+		self:_updatePlacementRecord(reservation, publicStatus, consumeResult)
+		return publicStatus, copy(reservation), consumeResult
 	end
 	if self._spawnStructure == nil then
 		reservation.State = "CompensationRequired"
@@ -190,6 +215,7 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 	if not ok or typeof(instanceOrReason) ~= "Instance" or not instanceOrReason:IsDescendantOf(self._context.Model) then
 		reservation.State = "CompensationRequired"
 		reservation.ConsumedOperationId = operationId
+		self:_updatePlacementRecord(reservation, "Pending", "StructureSpawnOutcomeUncertain")
 		return "Pending", copy(reservation), "StructureSpawnOutcomeUncertain"
 	end
 	local structure = {
@@ -209,6 +235,8 @@ function ShelterService:CommitPlacement(player: any, reservationId: string)
 		requestRecord.Status = "Succeeded"
 		requestRecord.State = "Committed"
 		requestRecord.StructureId = structureId
+		requestRecord.Reason = nil
+		reservation.Reason = nil
 	end
 	self.StructureChanged:Fire("PlacementCommitted", self:_snapshot(structure))
 	return "Succeeded", self:_snapshot(structure), nil
@@ -223,6 +251,7 @@ function ShelterService:CancelPlacement(player: any, reservationId: string, reas
 	reservation.State = "Cancelled"
 	reservation.Reason = reason
 	reservation.Revision += 1
+	self:_updatePlacementRecord(reservation, "Succeeded", nil)
 	return true, nil
 end
 
@@ -230,7 +259,7 @@ function ShelterService:GetPlacementStatus(matchId: string, userId: number, requ
 	if matchId ~= self._matchId then return "Rejected", nil, "MatchIdMismatch" end
 	local record = self._requests[tostring(userId) .. "|" .. requestId]
 	if record == nil then return "Rejected", nil, "OperationNotFound" end
-	return record.Status, copy(record), nil
+	return record.Status, copy(record), record.Reason
 end
 
 function ShelterService:ApplyDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
