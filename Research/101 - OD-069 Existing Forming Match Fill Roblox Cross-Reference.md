@@ -147,3 +147,44 @@ This implementation branch intentionally follows the canonical owner register: p
 - [ ] Published test-universe multi-server and partial-arrival tests completed.
 
 No test, Studio, multi-server or live matchmaking success is claimed by this note.
+
+
+---
+
+## Agent 8 canonical Source Code reconciliation — 28 December 2026
+
+A separate performance audit re-read the canonical vault Source Code tree and compared it with the implementation branches described above. This is a branch/source reconciliation, not a change to OD-069 policy.
+
+### Canonical Source Code status at the Agent 8 review branch
+
+The canonical Source Code tree contains `MatchmakingQueueService.lua`, but does not contain the corresponding `PartyService.lua`, durable `MatchmakingQueueRepository.lua`, source lock/unlock MessagingService adapter or `MatchmakingQueueWorker.lua`. Neither canonical `WaitingRoomBootstrap.server.lua` nor `MatchPlaceBootstrap.server.lua` constructs or starts the queue service.
+
+The earlier implementation statement that the worker, repository and messaging adapter are “composed in WaitingRoomBootstrap” describes the separate draft implementation lineage (historical PR #56), not the Source Code branch inspected here. Do not use that statement as proof of canonical runtime composition.
+
+### Newer Agent 1 integration draft
+
+The derived-repository Agent 1 draft PR #69 contains PartyService, MatchmakingQueueRepository and MatchmakingQueueAdmissionService in the WaitingRoom bootstrap. However, the admission service is injected with:
+
+```lua
+DispatchConsumerReady = function()
+    return false, "MatchmakingDispatchConsumerUnavailable"
+end
+```
+
+This is an intentional fail-closed gate because a validated consumer for the durable composite dispatch outbox / MatchId transfer path is not complete. PR #69's worker implementation exists in the draft source tree but is not started by the WaitingRoom bootstrap. Queue admission therefore must not be represented as a functioning end-to-end cross-lobby matchmaking system, and no worker should be enabled until the dispatch consumer and recovery protocol are integrated and tested.
+
+The draft worker has a two-second default poll and a maximum of 24 operations in one cycle. Its forming-match append stage may issue repeated durable queue-ledger reads within that cycle. Before activation, measure per-cycle GetAsync/UpdateAsync counts, elapsed time, queue/reservation cardinality and live StandardRead/StandardWrite budget.
+
+### Storage and delivery constraint
+
+Keep the durable queue/reservation/outbox state as authoritative. MessagingService may wake or notify workers but must not become commit truth. MemoryStore is ephemeral and may be appropriate for a future cache/coordination optimization only if the durable record remains authoritative and duplicate/visibility-timeout processing is idempotent. No storage migration or change to Q_GLOBAL key ownership is approved by this performance note.
+
+### Required next verification
+
+1. Reconcile the PR #69 worker, repository, PartyService and admission modules into the canonical Source Code folder without overwriting the vault authority.
+2. Complete the cross-lobby dispatch consumer and MatchBackend composite transfer contract. Keep admission fail-closed until then.
+3. Add worker metrics for durable reads/writes, active reservation count, pending lock/unlock/dispatch outbox count, lease acquire/renew failures, poll duration and work items per cycle.
+4. Run multiple WaitingRoom servers against an isolated test universe, inject MessagingService loss and DataStore throttling, and verify one fenced worker owns transitions while replayed hints do not duplicate group locks, reservations or dispatches.
+5. Execute the relevant QA tests and preserve raw output with pinned commit hashes.
+
+This addendum corrects the branch/source evidence boundary only; it does not supersede OD-060–OD-069 owner decisions or authorize public matchmaking.
