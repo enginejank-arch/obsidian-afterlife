@@ -948,3 +948,14 @@ MatchRuntimeService now destroys GameplayRuntimeService and MatchService after t
 **Test inventory correction:** `test.project.json` now contains **63 registered suites** and every mapped path exists. This is registration and static source verification only; tests have not been executed in Luau/TestEZ or Roblox Studio.
 
 The Agent 2 disconnect recovery question remains open: MatchService marks a user disconnected before HandleDisconnect can return Pending, and no bounded replay is visible. Agent 1 requested clarification on PR #66; Agent 2 owns the outcome policy.
+
+
+## Agent 4 client experience continuation — 2026-12-28
+
+- Client restoration and state reliability tranche committed to `enginejank-arch/Afterlife` branch `codex/agent4-client-experience-completion-2026-12-28`, stacked on PR #65.
+- Restored the rich Survivor HUD from PR #62 after PR #65 had reduced the controller to a minimal phase/role panel; connected recipient-only OwnRole; fixed notification render, DomainType feedback, initial Inventory DomainRevision=0 and unknown phase validation.
+- Aligned MatchSnapshotPublisher remote folder to `ReplicatedStorage/RuinedSeasonRemotes` to match the existing client/provisioner. Agent 1 PR #67/#69 must port this branch change during reconciliation.
+- Connected Roblox PreferredTextSize, PreferredTransparency and ReducedMotionEnabled; added viewport-height adaptation and MicroGamepad hints. Captions remain explicitly unavailable pending an approved cue provider; low-effects currently affects role-reveal animation only.
+- The complete player-journey crosswalk and research are in [[Research/2026-12-28 Agent 4 Client Experience Audit and Completion]] and [[Design/Agent4 Client Experience Crosswalk]].
+- Remaining P0: Agent 1 MatchPlace composition, status-request/reconnect protocol and provider readiness; Agent 2 ThreatController integration, safe telegraphs, extraction/results/reward/return projections; Agent 3 shelter/resource marker approval.
+- Verification boundary: tests authored/registered, CI pending; no Roblox Studio, TestEZ, real-device, multiplayer, service integration, publish or deployment verification is claimed.
