@@ -248,6 +248,20 @@ These are separate branch tips, not a single linear history. Pairwise comparison
 - codex/rs-matchmaking-matchplace-implementation and its v2, v3 and v4 aliases in Afterlife all point to the exact same commit SHA 95da12c5585d7e731df794c2332150756fac4478. They are duplicate branch refs, not four independent implementations. Preserve until an authorized branch archival pass.
 - The corresponding vault v1–v4 branches have distinct commit SHAs and must not be treated as identical merely because their names are similar.
 
+### Historical vault cleanup and reorganization branches
+
+The vault contains older unlinked cleanup and canonicalization branches. Their histories are substantially behind current main and must not be replayed blindly:
+
+- cleanup/redundancy-and-legacy-prune-2026-12-27: 6 ahead / 712 behind, 4 changed files, one deletion.
+- cleanup/redundancy-and-legacy-prune-2026-12-27-v2: 7 ahead / 702 behind, 5 changed files, one deletion.
+- cleanup/redundancy-and-legacy-prune-2026-12-27-v3: 12 ahead / 698 behind, 9 changed files, one deletion.
+- codex/full-vault-document-reorganization-2026-12-26: 2 ahead / 1,884 behind, 86 changed files, 61 deletions, 7 additions and 18 modifications.
+- codex/full-vault-domain-canonicalization-2026-12-26: 1 ahead / 1,883 behind, 9 modified files.
+- codex/whole-vault-link-repair-2026-12-26: 1 ahead / 1,877 behind, 25 modified files.
+- audit/wave-135-ledger-coverage-2026-12-27 and audit/wave-137-ledger-coverage variants are 240–264 commits behind current main and update dated inventory/disposition ledgers.
+
+The full-vault reorganization branch deletes 61 historical Lua/Luau copies across Audio, Code/Audio, Code/Client/UI and Design/Client/Implementation, while adding legacy source documents. This is historical reorganization work, not a current cleanup candidate. Current main already has a canonical Source Code folder and a separate prototype archive. Do not reapply those deletions or merge this branch onto current main. The smaller cleanup branches remove an underscore-named compatibility path and alter navigation/work-order documents; their changes should be evaluated individually, not as a bulk prune.
+
 ## 5. Matchmaking architecture comparison
 
 ### 5.1 Approved behavior
