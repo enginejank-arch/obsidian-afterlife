@@ -1,9 +1,9 @@
 # Ruined Season — PartyService API Contract
 
 **System:** Social party membership  
-**Version:** 1.0  
-**Status:** Proposed contract; runtime service not yet authored  
-**Authority:** OD-067 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
+**Version:** 1.1  
+**Status:** Proposed contract; OD-070 role-eligibility revision recorded  
+**Authority:** OD-067, OD-070 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
 
 ## Responsibility
 
@@ -17,7 +17,8 @@ PartyService owns server-authoritative friend-group membership for matchmaking. 
 - Party membership is versioned with monotonically increasing PartyRevision.
 - Membership is frozen while a placement claim is in flight.
 - Party members are queued and placed together; no silent split.
-- Party admission is Survivor-only. A Threat Controller is queued/selected separately as a solo candidate.
+- Party admission is atomic; group identity is not a role restriction for initial match formation. After the complete final roster is locked, any admitted party member may be selected as the match's sole human Threat Controller; the other party members become Survivors in the same match.
+- Active-match public backfill remains Survivor-only under OD-067. That backfill rule does not govern initial roster role assignment.
 - Leaving or disconnecting a member invalidates stale placement revisions; no connected-subset placement.
 - A party may dissolve only through explicit member/leader actions or a documented disconnect resolution policy.
 

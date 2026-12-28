@@ -1,13 +1,13 @@
 # Ruined Season — PartyMatchmakingService API Contract
 
 **System:** Cross-server public matchmaking and backfill  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Proposed contract; only the pure PartyMatchmakingPolicy kernel is authored  
-**Authority:** OD-067 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
+**Authority:** OD-067 / OD-070 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
 
 ## Responsibility
 
-PartyMatchmakingService coordinates durable solo/party queue tickets, public-match discovery, atomic candidate claims, admission placement, cancellation and recovery. It does not own party membership, lobby state, match results/rewards or return obligations.
+PartyMatchmakingService coordinates durable solo/party tickets for Survivor-only active public-match backfill, including candidate discovery, atomic claims, admission placement, cancellation and recovery. It does not own initial match roster formation, party membership, lobby state, match results/rewards or return obligations. Initial match formation applies OD-070 independently: any member of an admitted party may be selected as the sole Threat Controller after the full roster is locked.
 
 ## Required operations
 

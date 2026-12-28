@@ -28,7 +28,9 @@
 
 ### Role integrity
 
-Premade parties are admitted as Survivor groups. Their members remain together as a social unit and are not split across the Threat and Survivor sides. The one Threat Controller is selected from a separate eligible solo-controller queue or is already assigned to the public match. A party never supplies a second Threat Controller.
+**Owner-approved revision — OD-070:** Party identity is an atomic queue-admission and continuity unit, not a role-eligibility boundary. This revision supersedes the earlier Survivor-only party role rule for initial match formation. Survivor-only active-match backfill remains unchanged.
+
+Premade parties are atomic matchmaking/allocation groups, not role-locked teams. For initial match formation, RoleService receives the complete committed roster and may select any member—including a member of a premade party—as the match's single human Threat Controller. All remaining players, including other members of that party, are Survivors in the same match. GroupId is never a blanket Threat-eligibility exclusion. This does not split the party across different matches or admit only a connected subset. After a match is Active, OD-067's Survivor-only public backfill rule remains in force; backfill cannot replace or add a Threat Controller.
 
 A solo player may still queue for a Threat Controller role. The existing 1v1 floor remains possible: one solo Threat Controller plus one solo Survivor.
 
@@ -36,7 +38,7 @@ A solo player may still queue for a Threat Controller role. The existing 1v1 flo
 
 A public match may advertise open slots only while its authoritative match record has BackfillOpen=true.
 
-- Forming/Open/Preparing public matches may accept complete parties as Survivor groups.
+- Initial roster formation accepts complete parties as atomic allocation groups; final roles are assigned independently from the complete roster. Active public-match backfill remains Survivor-only.
 - Active public matches may accept Survivor-only backfill while the match's own phase policy keeps BackfillOpen=true.
 - An active match must already have exactly one Threat Controller. Backfill never replaces or adds a Threat Controller.
 - The authoritative roster count plus the incoming party must remain at or below 12.
@@ -127,7 +129,7 @@ The queue and placement layer must be cross-server and durable. In-memory lists 
 2. Three-player party joins a 9/12 public match, producing 12/12.
 3. Three-player party is rejected from a 10/12 match and remains intact in queue.
 4. Two-player party is rejected from an 11/12 match.
-5. A party never crosses the Threat/Survivor boundary.
+5. A party remains an atomic allocation unit within one MatchId, while one member may be assigned Threat and the others Survivors under OD-070.
 6. A forming match reserves one slot for its missing Threat Controller.
 7. Active backfill accepts only Survivors and only while BackfillOpen=true.
 8. Full/closed/finalizing/private matches are not offered.
@@ -143,7 +145,7 @@ The queue and placement layer must be cross-server and durable. In-memory lists 
 ## 10. Explicit non-goals / unresolved parameters
 
 - No party size above 3 is included in this owner decision.
-- No party splitting, cross-team party placement or party member forced into Threat role.
+- No party splitting across different matches. Role assignment inside one match may place one party member as Threat and the other members as Survivors; no member is forced into Threat, and selection follows the approved fair role algorithm.
 - No automatic split of a 13–24 player lobby into multiple matches.
 - No numeric skill/MMR, queue timeout, active-backfill cutoff, phase eligibility window, party invite TTL, reconnect grace or queue retry budget is invented here.
 - No automatic continuation without individual opt-in.

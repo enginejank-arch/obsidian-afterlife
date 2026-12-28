@@ -2,13 +2,13 @@
 
 **Module:** PartyMatchmakingPolicy.lua  
 **System:** Party-aware public matchmaking  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** Pure policy module authored on the OD-067 branch; service integration pending  
-**Authority:** OD-067 / OD-068 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
+**Authority:** OD-067 / OD-068 / OD-070 and [[Architecture/Ruined Season Party-Aware Matchmaking and Session Continuity]]
 
 ## 1. Responsibility
 
-Pure, side-effect-free eligibility checks for placing a complete solo/party roster into a public match. The module does not own parties, queue tickets, persistence, cross-server arbitration, role assignment, teleport, match results or player notifications.
+Pure, side-effect-free eligibility checks for placing a complete solo/party roster into an already-active public match through Survivor-only backfill. This policy does not govern initial match roster formation or Threat selection; OD-070 makes party identity irrelevant to role eligibility after an initial roster is locked. The module does not own parties, queue tickets, persistence, cross-server arbitration, role assignment, teleport, match results or player notifications.
 
 ## 2. Constants
 
@@ -55,7 +55,7 @@ PartyRequired, UserIdsRequired, InvalidUserId, DuplicateUserId, EmptyUserIds, Pa
 ## 6. Invariants
 
 - The policy never splits a party.
-- Premade parties are Survivor-only.
+- Premade parties are Survivor-only for this active-match backfill policy only. Initial match formation uses the complete committed roster and independent OD-070 role assignment.
 - A missing Threat slot is reserved before advertising party capacity.
 - No accepted placement may exceed 12 total players including the reserved Threat slot.
 - Active matches must already have exactly one Threat Controller.
