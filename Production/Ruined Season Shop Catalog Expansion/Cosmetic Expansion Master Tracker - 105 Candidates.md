@@ -82,3 +82,11 @@ These documents are written handoffs only. Actual generation, export, import, ru
 - [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]]
 
 The 105 retained concepts are not 105 approved launch listings. The current launch recommendation remains a curated 18-item target from the canonical Shop Catalog Proposal, subject to asset readiness and transaction QA. Proposed price bands are research inputs only; exact SKU prices and ID mappings await the owner's current placeholder inventory. No live product catalog or commerce setting is changed by this research.
+
+
+## Owner-supplied Roblox SKU crosswalk and pricing
+
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+The owner supplied 100 unique placeholder Product ID rows (the repeated block was deduplicated). The crosswalk assigns provisional candidate names and recommended default prices to 30 Survivor outfits, 25 Threat cosmetics, 25 emotes and 20 profile banners. Five remaining banner concepts have no supplied IDs. This is a provisional mapping pending Creator Hub listing/type verification; no live prices or IDs were modified. The full 105 concept pool remains distinct from the 100 supplied SKU rows.
