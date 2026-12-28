@@ -19,8 +19,9 @@ local totalCompleted = 0
 local totalOperations = 48
 
 for index = 1, totalOperations do
-	local lobbyId = if index % 2 == 0 then "QUEUE_B" else "QUEUE_A"
-	local key = if index % 2 == 0 then "B" else "A"
+	local operationId = index
+	local lobbyId = if operationId % 2 == 0 then "QUEUE_B" else "QUEUE_A"
+	local key = if operationId % 2 == 0 then "B" else "A"
 	task.spawn(function()
 		local result, reason = service:_withLobbyQueue(lobbyId, function(recordKey)
 			assert(recordKey == "L_" .. lobbyId, "Queue key mismatch")
@@ -31,9 +32,9 @@ for index = 1, totalOperations do
 			task.wait(0.01)
 			perKeyActive[key] -= 1
 			globalActive -= 1
-			return index, nil
+			return operationId, nil
 		end)
-		assert(result == index and reason == nil, "Queued operation result was not preserved")
+		assert(result == operationId and reason == nil, "Queued operation result was not preserved")
 		perKeyCompleted[key] += 1
 		totalCompleted += 1
 	end)
