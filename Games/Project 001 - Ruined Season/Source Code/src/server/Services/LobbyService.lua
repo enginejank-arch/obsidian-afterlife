@@ -218,9 +218,10 @@ function LobbyService:_getPublicSnapshots()
 		return false, nil, "ServiceUnavailable"
 	end
 	local snapshots = {}
+	local trackMetrics = PerformanceDiagnostics.Enabled
 	local scannedCount = 0
 	for lobbyId in pairs(self._publicLobbyIds) do
-		scannedCount += 1
+		if trackMetrics then scannedCount += 1 end
 		local lobby = self._lobbies[lobbyId]
 		if lobby ~= nil and lobby.State == "Open" and lobby.Privacy == "Public" then
 			table.insert(snapshots, copySnapshot(lobby))
@@ -236,7 +237,7 @@ function LobbyService:_getPublicSnapshots()
 	table.sort(snapshots, function(a, b)
 		return a.Id < b.Id
 	end)
-	if PerformanceDiagnostics.Enabled then
+	if trackMetrics then
 		PerformanceDiagnostics.Increment("LobbyService.PublicIndexEntriesScanned", scannedCount)
 		PerformanceDiagnostics.Increment("LobbyService.PublicSnapshotsReturned", #snapshots)
 	end
