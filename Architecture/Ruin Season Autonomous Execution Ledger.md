@@ -40,9 +40,23 @@ This checkpoint records the source state visible in the current local workspace;
 - A remote heads refresh was attempted with `git ls-remote` but failed because the environment could not connect to `github.com:443`. Therefore current remote branch heads, PR state, issues, and Actions results were not refreshed and must not be inferred from local `main` or older ledger entries.
 - The derived checkout's composition factory and exact constructor graph have not yet been reconciled against canonical vault contracts, owner decisions, or source hashes. Bulk copying it would cross the documented vault-authority boundary and could import incompatible contracts. The source decision remains blocked pending a local exact API/dependency comparison and current remote evidence when network access is available.
 
+### MatchPlace composition compatibility check
+
+The first bounded comparison confirms the current composition factory is not a drop-in integration for the vault source:
+
+| Evidence | Result | Integration meaning |
+|---|---|---|
+| Derived `MatchPlaceCompositionFactory.lua` static requires | 61 service modules | Factory construction spans gameplay, results/rewards, return, client publication, map compilation, and persistence. |
+| Required modules present by filename in canonical vault runtime | 7 of 61 | 54 required modules are absent from the canonical vault runtime tree. Same-name files are only candidates for comparison, not proof of compatible APIs. |
+| Same-name service files in the two source trees | 20 compared by SHA-256; 0 identical | All shared module paths have source drift. Generic `new(dependencies)` signatures in several modules do not establish compatible dependency fields or lifecycle behavior. |
+| Composition-specific missing canonical modules | Includes `GameplayRuntimeService`, `MatchResultsService`, `ReturnToHubCoordinator`, `MatchPlaceStartupCoordinator`, and client publication services | The documented MatchPlace contract and current vault implementation do not yet contain the full factory graph. |
+| `API Contracts/MatchPlaceBootstrap.md` | Version 1.0, marked Proposed | It documents required ownership/order but does not approve or define the factory's 61-module concrete constructor bindings. |
+
+This was a static filename, require, and content-hash comparison only. Constructor field-by-field and event-order compatibility remains unverified. No module was copied, no code test was run, and no Studio/runtime claim is made. The earlier “same local commit” observation refers to repository commit identity; it does not make the separately stored canonical project snapshot byte-identical to the root derived `src/` files.
+
 ### Next exact action
 
-Build a bounded file-by-file compatibility table for the derived composition factory's required modules against canonical vault source and the current MatchPlace API contract. For each dependency, record path, constructor signature, contract/version evidence, current source status, and whether a safe port exists. Only after this table identifies a coherent minimal slice should canonical source be changed; keep PlaceId sentinels and all map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
+Reconcile the seven same-name factory dependencies and the bootstrap/startup contracts field-by-field, then decide whether a minimal compatible composition slice can be ported or whether the canonical runtime must first receive a staged dependency migration. Preserve provenance for each imported file and keep PlaceId sentinels and all map `RuntimeReady=false` gates intact. Recheck remote heads/PR/CI when GitHub access is restored.
 
 ## Active continuation checkpoint — 2026-12-28
 
