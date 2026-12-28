@@ -376,3 +376,17 @@ The five canonical map ShelterZones records are now reconciled across MapManifes
 CandidateAllowedBuildables is design metadata only. It is not a gameplay permission. MapManifestCompiler copies the candidate list, requires ShelterPlace.TargetStableId to match a canonical ZoneId, requires Placement.ZoneId to match the target and verifies BuildableId belongs to the zone's candidate list during Authoring. Production requires a separately approved AllowedBuildables list and PlacementValidationImplemented=true.
 
 MapLoader validates exact physical ShelterZones markers (Name/ZoneId, RegionId, candidate list, approved list when present). MapInteractionManifestResolver resolves ShelterPlace by ZoneId and checks the same region/buildable constraints. The physical marker stores CandidateAllowedBuildables; the Approved AllowedBuildables attribute must remain absent until owner approval.
+
+
+## Shelter active-clone reference and placement-bound contract — 2026-12-28
+
+MapLoader now retains ShelterZones in the active map clone, hides the marker parts, disables collision/touch and keeps CanQuery enabled. mapData.ShelterZones points to the active clone so ShelterPlace targets satisfy active-map ancestry validation. ResourceSpawns and ProtectedVolumes remain server-only template references.
+
+MapManifestCompiler requires:
+- non-empty CandidateAllowedBuildables;
+- any Approved AllowedBuildables list to be non-empty and a subset of the candidate list;
+- a boolean PlacementValidationImplemented flag;
+- for Production, approved AllowedBuildables, PlacementValidationImplemented=true, PlacementBounds={CFrame=CFrame, Size=Vector3 with positive finite components}, and StructureLimit as a positive integer;
+- ShelterPlace target ZoneId and Placement.ZoneId equality, and interaction RegionId equality with the zone.
+
+MapInteractionManifestResolver independently checks Placement.ZoneId against the canonical ZoneId. CandidateAllowedBuildables remains design metadata and does not grant placement permission. No current map has an authored ShelterPlace intent or production-approved footprint bounds/limits.
