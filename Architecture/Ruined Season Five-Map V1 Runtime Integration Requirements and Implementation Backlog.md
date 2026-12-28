@@ -374,3 +374,20 @@ The current PR stack has three non-equivalent map representations: PR #21 author
 - All server template markers exactly match compiled IDs, regions and approved runtime attributes.
 - 1v1 objective/extraction tests pass in Studio Play/Run, followed by physical traversal, accessibility and device review.
 - No map changes RuntimeReady until the full readiness contract passes.
+
+
+## P0 — Runtime interaction and extraction marker parity
+
+See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]].
+
+The inspected ObjectiveInteractionAdapter requires ObjectiveId, approved finite ProgressAmount, non-negative InteractionCooldownSeconds and ProximityPrompt, and requires at least one point per non-final objective. It validates match phase, Survivor role, living character, distance, line of sight and cooldown before progress. It does not consume InteractionId or RegionId, compare points with InteractionDefinitions, validate the exact MapVersion, or explicitly validate anchored/server-owned point state.
+
+EscapeCoordinator requires ExtractionMarkerId, InteractionCooldownSeconds and ProximityPrompt and independently checks match/role/phase/readiness, marker ID, distance, line of sight and cooldown. It does not validate ExtractionRegionId against the map contract. PR #21's current generated extraction marker uses ExtractionId and omits cooldown, so it is incompatible with this runtime adapter contract.
+
+Extend the P0 exit gate to require:
+- Complete compiler point-to-interaction-to-objective-to-region crosswalk; adapter attribute checks alone are insufficient.
+- Exact MapId/MapVersion binding for every point and extraction marker.
+- Exact ExtractionMarkerId and ExtractionRegionId parity with the compiled map manifest.
+- Server-owned/anchored world markers and independent state/range/LOS/phase/cooldown/rate checks.
+- No use of ProximityPrompt.Enabled as the only authorization rule; Creator Hub documents that prompt events can be fired while server Enabled is false.
+- Approved runtime progress/cooldown values only; no synthetic values added to clear initialization.
