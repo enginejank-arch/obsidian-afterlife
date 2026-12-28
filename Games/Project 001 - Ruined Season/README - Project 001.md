@@ -69,3 +69,8 @@ Ruined Season may contribute lessons to [[Development Intelligence/Transferabili
 - [[Art/Ruined Season Art Direction Bible]] — governing Ruined Season visual identity and art-production constraints (OD-061, approved 27 December 2026).
 - [[Art/Ruined Season Material Palette and Damage-State Mapping]] — five-map material and surface mapping.
 - [[Shared Systems/Material Surface and Damage-State Standards]] — reusable portfolio-wide material standards.
+
+
+## Persistence and cross-place reliability audit — 27 December 2026
+
+- [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]] — canonical source re-audit of profile lease fencing, per-UserId queue ordering, reward fingerprints, TeleportInitFailed attempt correlation, arrival/failure monotonicity, LaunchUnknown recovery, repository ownership, shutdown ordering and external repository drift.
