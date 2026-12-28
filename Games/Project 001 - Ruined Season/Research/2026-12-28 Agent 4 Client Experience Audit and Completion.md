@@ -208,4 +208,15 @@ Threat presentation currently includes server-projected ability/resource/cooldow
 
 Threat HUD now switches to a compact MATCH STATUS panel during Results, Returning and Closed, hiding in-play objective/hazard/resource/target/ability controls and cancelling active target selection. Survivor Results separates `RESULTS · PENDING` from `REWARD STATUS UNAVAILABLE`; Returning separates `RETURNING · PENDING` from `WAITING FOR HUB HANDOFF`. No result, reward grant or teleport completion is inferred.
 
-Latest static validation after the terminal presentation and test cleanup: GitHub Actions run [#292](https://github.com/enginejank-arch/Afterlife/actions/runs/52274669249) passed all three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. This does not execute TestEZ or verify Studio/device/multiplayer behavior.
+Latest static validation after the terminal presentation and test cleanup: GitHub Actions run [#321](https://github.com/enginejank-arch/Afterlife/actions/runs/52275378975) passed all three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. This does not execute TestEZ or verify Studio/device/multiplayer behavior.
+
+
+## Notification and recovery client contract audit — 2026-12-28
+
+MatchClientState now validates notification EventType, table Payload, optional OperationId, EventId, DomainRevision, phase transition and ServerTimestamp. LastNotification retains EventType/OperationId/projected Payload/ServerTimestamp through a defensive view copy; tests reject missing event metadata and verify view mutation cannot change internal state.
+
+The latest PR #69 publisher includes Phase and ServerTimestamp, but none of the current domain providers implements ProjectSafeNotification. MatchSnapshotPublisher.PublishNotification therefore fails closed with NotificationProjectionUnavailable until each service owner supplies an approved safe projector. Agent 1 has been notified.
+
+The client listens for MatchStatusResponse but does not send MatchStatusRequest; the remote provisioner creates both channels, but the request schema and server handler are not composed in PR #69. Reconnect/status recovery remains incomplete until Agent 1 defines and wires that contract. The client must not send speculative request payloads.
+
+Latest static validation: GitHub Actions run [#321](https://github.com/enginejank-arch/Afterlife/actions/runs/52275378975) passed all three Rojo builds, compiled 109 Luau files and validated 36 unique registered test paths. No TestEZ/Studio/device/multiplayer/live-service verification is claimed.
