@@ -59,3 +59,8 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Keep first-60-second join API calls lean without bypassing required profile/policy gates.
 - Test AutomaticSize/layout constraints with long content, large text and all target devices.
 - Pings are not chat. For future preset chat phrases, use Roblox Quick Words; for conversation, use TextChatService/platform-integrated chat. Re-check May 2027 requirements before release.
+
+- For matchmaking, treat MemoryStoreQueue as duplicate-capable and expiry-bound; use QueueEntryId + QueueGeneration and reconcile canonical lobby membership.
+- For group teleport, handle TeleportInitFailed once per failed Player with its fifth retry-ready TeleportOptions. Preserve reserved match routing and never relaunch successful arrivals.
+- For NPC Threat animation, server-create Animator and server-play tracks; cache LoadAnimation results. Marker events are presentation only.
+- Inspect Workspace streaming properties in Studio; they are not Luau runtime configuration. Atomic does not guarantee late-added descendants arrive atomically.
