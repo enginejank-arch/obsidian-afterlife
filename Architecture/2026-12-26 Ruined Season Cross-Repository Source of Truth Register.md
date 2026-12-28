@@ -492,3 +492,17 @@ See [[Production/Ruined Season Model and Animation Production/Research Addendum 
 The v5 prototype's source config sets a 5-second worker poll, 30-second lease and two legacy queue IDs. Every Waiting Room server starts a worker and attempts lease acquisition for both IDs each cycle. No randomized initial poll delay/jitter was found. Model source-server count against DataStore request and per-key throughput budgets before adopting this scheduling design.
 
 The same v5 config sets LobbyPlaceId/MatchPlaceId to zero sentinels; Config.Validate rejects them. Its green CI workflow verifies compilation, deterministic contracts and Rojo builds, not successful live bootstrap. Keep real PlaceIds, map readiness and live service access as separate gates. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
+
+
+---
+
+## OD-067 composite queue candidate found — newest worker implementation is not release-ready — 27 December 2026
+
+The source register must now distinguish three implementation stages:
+- v5: older worker/dispatch prototype with whole-lobby ticket semantics;
+- party/schema-v2 branch: PartyService group semantics and durable lock/ack primitives;
+- `codex/rs-od067-composite-matchmaking-worker-v1`: newer composed party-aware MatchmakingQueueService + composite MatchBackend + full MatchPlace runtime consumer.
+
+The newest branch is the most complete candidate but has P0 source defects: Party members marked SurvivorOnly are omitted from RoleService assignments; any lobby server can claim a global dispatch outbox before SourceJobId validation; failed per-player teleport attempts are recorded but not retried; and Dispatched reservations can be compacted after 24 hours while their composite transfer is still partial/unknown. P1 gaps include uncertain queue enqueue rollback, lack of exact PartyService lock revalidation before transfer and VersionBundle not enforced by MatchService/MapLoader.
+
+No Actions run or associated PR was found for the exact candidate head. It is static source only. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Composite Queue Service Cross Server Dispatch Role Assignment Partial Arrival and Map Version Gates]].
