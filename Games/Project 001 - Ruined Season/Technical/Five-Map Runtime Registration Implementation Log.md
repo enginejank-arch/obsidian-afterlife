@@ -772,3 +772,12 @@ A deterministic capacity calculation found the earlier 72-point perimeter ring c
 The allocator now caches bounds-clear candidates from a fixed 8×7 grid (56 positions) across each 78×68-stud region floor. X offsets are `-35,-25,-15,-5,5,15,25,35`; Z offsets are `-30,-20,-10,0,10,20,30`. Each 8×6×8-stud query volume remains inside the floor footprint; grid centers are at least 10 studs apart. The allocator still selects the candidate with greatest clearance from reserved markers and fails closed if no free position remains.
 
 **Static geometry arithmetic:** 56 grid centers, minimum separation 10 studs, query half-extents 4 studs, maximum X query extent 39 studs inside the 39-stud floor half-width, maximum Z query extent 34 studs inside the 34-stud floor half-depth. Actual map geometry may reject candidates; this was not run in Studio.
+
+
+## Implementation wave 14 — capacity diagnostics and target-contract checks
+
+The generator now reports ClearCandidates and Reserved counts in a marker-allocation failure, allowing Studio operators to see whether a region lacks geometry-clear cells or exhausts its capacity after prior allocations.
+
+The validator now checks that the opening objective ID is exactly the first objective in that map expected objective graph and that its opening target region belongs to the map canonical region list. This protects the spawn-facing rule from drift between the builder per-map manifest mapping and the validator expected map contract.
+
+These are diagnostic/static contract checks. No actual candidate-clearance count has been observed in Studio.
