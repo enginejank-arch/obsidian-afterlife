@@ -432,3 +432,33 @@ When a task touches maps, load:
 - [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]
 - The one map's YAML manifest/specification, corresponding controller bible, MapLoader contract, and relevant source adapter.
 Do not load all shop cosmetics or unrelated asset packs for a map-only code task.
+
+### F38 — Smoothness measured by average FPS instead of frame-time spikes
+**Cause:** Agent uses a single FPS number or desktop screenshot as proof of performance.  
+**Symptom:** Periodic stutters from scripts, physics, animation, rendering or loading remain invisible in the report.  
+**Control:** Record MicroProfiler frame-time distribution/spikes and Script Profiler data in Client and Server contexts on representative devices and full-concurrency scenarios.  
+**Proof:** Repeatable profiler capture during map effects, match transition, UI scroll and high-player load; compare against explicit frame-time budget.
+
+### F39 — PreloadAsync called on the entire game
+**Cause:** Agent preloads Workspace or all five maps to remove visible pop-in.  
+**Symptom:** Long join, high memory use, blocked loading screen and worsened low-end device experience.  
+**Control:** Tiered preload only for boot-critical, starting-area and selected role/map assets; stream or load optional/distant assets as required. Add maximum loading timeout and asset-failure fallback.  
+**Proof:** Join-time API/asset telemetry and memory/frame-time comparison on low-end devices.
+
+### F40 — Custom preset chat ignores May 2027 platform requirements
+**Cause:** Agent creates a custom radio/quick-phrase system instead of Roblox Quick Words/platform-integrated chat.  
+**Symptom:** Communication surface needs rework or becomes non-compliant after platform requirements change.  
+**Control:** World-space pings remain non-chat. For preset phrases, re-check Quick Words rules; for conversation, use TextChatService/platform-integrated chat. Recheck current May 2027 requirements before release.  
+**Proof:** Communication-surface inventory and current policy review before publication.
+
+### F41 — AutomaticSize/layout constraints produce fragile responsive UI
+**Cause:** Agent uses deep AutomaticSize nesting, ignores UISizeConstraint interaction with layout, or tests one viewport only.  
+**Symptom:** Text clipping, layout growth loops, scrolling mismatch, or unusable trade/shop panels at larger text scale.  
+**Control:** Bound size, design long/short content states, use correct AutomaticCanvasSize, UISizeConstraint and layout ownership, test actual viewport/safe areas and large text.  
+**Proof:** Device matrix with long names, maximum offers, empty lists and large text.
+
+### F42 — Join sequence blocked by noncritical service calls
+**Cause:** Agent eagerly loads friends, full inventory/shop, price/policy, analytics and all map assets before showing a responsive lobby.  
+**Symptom:** Delayed first interaction and more non-asset API calls than asset delivery in first-minute analytics.  
+**Control:** Gate only on required profile/security/admission; defer noncritical details and load only selected map/role assets. Do not weaken mandatory policy gates.  
+**Proof:** First-60-second API call distribution, join-ready latency and asset load timing.
