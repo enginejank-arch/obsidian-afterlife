@@ -149,3 +149,20 @@ Append this to the existing minimum-roster validation matrix. It does not replac
 | Peak performance | Run largest hazard/effect state on low-end mobile and desktop baseline | Record frame-time distribution, client memory, server time, replication and streaming behavior; no unsupported pass claim |
 
 A test must record exact device/profile, streaming properties, MapVersion/content revision and evidence. This extension is proposed and unexecuted.
+
+
+## 8. Latest platform research cross-reference — 27 December 2026
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] has been cross-linked into the Codex prompt, shared build standard, interaction registry, asset inventory, per-map blueprints/specifications, greybox test plan, API compiler contract and runtime integration backlog.
+
+New requirements now explicitly include:
+- streaming-aware local prompt lifecycle with stable server InteractionIds;
+- ProximityPrompt and remote server validation beyond UI properties;
+- collision/physics ownership for gameplay-relevant props;
+- reliable authoritative state revisions/snapshots and recoverable transient effects;
+- Roblox preferred text/transparency/reduced motion integration and independent audio groups;
+- minimum-radius streaming traversal, stream-out/revisit, spoofing and physics ownership tests;
+- MicroProfiler and low-end device evidence;
+- 1v1 route/sightline/chokepoint/reprieve/spawn-pair evidence.
+
+These are design and QA requirements only. No map templates, code implementation, Studio session, performance profile or playtest is newly claimed by this research update.
