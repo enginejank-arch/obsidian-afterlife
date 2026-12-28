@@ -14,9 +14,9 @@
 5. Added VoteId generation and expected-VoteId checking to MapVoteService. WaitingRoomServer passes the captured VoteId to its delayed finalizer, preventing an old timer from finalizing a newer vote for the same lobby.
 6. Reworked MapLoader to validate embodied monster spawn markers separately from environmental controller anchors. It returns ControllerMode, ThreatRole, ThreatSpawn and ControllerAnchor in MapContext.
 7. Restricted non-runtime-ready greybox loading and voting to Roblox Studio. Production map selection returns no runtime-ready map until a map receives an explicit readiness grant.
-8. Extended MapLoader's MapContext with validated protected volumes, extraction markers and environmental hazard-region references; it cross-checks controller marker IDs between the two registries.
 8. Updated MatchPlaceBootstrap to generate missing greybox templates in Studio only.
-9. Added server-authored objective interaction markers and a Studio-only ObjectiveInteractionService. MatchService binds/unbinds it with the match/map lifecycle; prompts are phase/objective-state aware and validate player identity, Survivor role, living character, range, line of sight, marker ownership and server-generated interaction nonce.
+9. Extended MapLoader's MapContext with validated protected volumes, extraction markers and environmental hazard-region references; it cross-checks controller marker IDs between the two registries.
+10. Added server-authored objective interaction markers and a Studio-only ObjectiveInteractionService. MatchService binds/unbinds it with the match/map lifecycle; prompts are phase/objective-state aware and validate player identity, Survivor role, living character, range, line of sight, marker ownership and server-generated interaction nonce.
 
 ## Important readiness boundary
 
