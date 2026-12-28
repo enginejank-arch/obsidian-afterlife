@@ -100,3 +100,8 @@ A separate open implementation PR, [#59](https://github.com/enginejank-arch/Afte
 
 Therefore PR #60 remains stacked on PR #58 and does not import PR #59's catalog/compiler source. Before a single integration PR is made, reconcile one canonical InventoryService, ResourceService, ObjectiveInteractionAdapter and MapVersion schema; then add an explicit `GameplayCatalog` → `RecipeManifest` adapter which requires owner-approved role and station policy. The parallel compiler branch is valuable research and code, but its catalog is not production-ready or directly plug-compatible today.
 
+
+
+## 9. Shelter dependency follow-through
+
+PR #61 now uses CraftingService.GetCraftStatus as the proof that one BuildableKit was committed before ShelterService consumes it for a placement reservation. ShelterService also consumes RepairTokenItemId under its own stable repair transaction; it does not make the CraftingService refund or reverse an already committed kit/craft. All buildable recipes and token quantities remain gated by the owner-approved catalog.
