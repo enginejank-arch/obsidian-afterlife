@@ -242,7 +242,7 @@ New P0 blockers:
 - Generated ability definitions omit effect mapping, cooldown, warning/active duration, allowed phases and allowed regions required by controller services.
 - MapManifestCatalog's default `ObjectiveType="RequiredObjective"` is not accepted by ObjectiveService's enum.
 - Current objective adapter does not enforce/consume the YAML itemRequirements or fallbackPaths.
-- RF_RESTORE_PUBLIC_LIGHTS and AF_RESTORE_SAFETY_LIGHTS dependencies differ between canonical YAML and generator/validator tables.
+- Rookery RF_RESTORE_PUBLIC_LIGHTS has a current PR #21 YAML dependency that the generator/validator drop. Ashglass AF_RESTORE_SAFETY_LIGHTS is empty in current PR #21 YAML/generator/validator but still has an AF_LOCATE_CONTROL_STATION dependency in the vault-canonical manifest; resolve as an owner-approved migration, not an assumed PR #21 internal mismatch.
 - AbilityId-to-EffectDefinitionId and Warden intel ID aliases are not fully mapped.
 - The YAML, MapManifestCatalog, generator and validator are parallel manually maintained content lists; validator expectations must be compiled from the canonical manifest.
 
@@ -401,7 +401,7 @@ PR #21's draft Cinderline manifest binds all six ObjectivePoints to the pump obj
 **PR #21 defect scope:** the manifest point-binding audit found 15/30 ObjectivePoints misbound across RookeryFairgrounds, AshglassFoundry and CinderlineRidge; HollowForest and ForgottenValley match. Fix all affected point tables and add a single exact tuple validator generated from the canonical manifest. Do not close this as a Cinderline-only defect.
 
 
-**PR #21 graph follow-up:** fix generator/validator dependency drift for RF_RESTORE_PUBLIC_LIGHTS (must depend on RF_RESTORE_FAIR_POWER) and AF_RESTORE_SAFETY_LIGHTS (must depend on AF_LOCATE_CONTROL_STATION). Both PR #21 manifests contain the intended dependencies; generator and validator both drop them. Also normalize RequiredPlayers=1 for every required objective across the five map manifests; RequiredProgress remains TBD. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+**PR #21 graph follow-up:** fix RF_RESTORE_PUBLIC_LIGHTS in generator/validator to preserve its current PR #21 YAML prerequisite RF_RESTORE_FAIR_POWER. Separately resolve the cross-authority AF_RESTORE_SAFETY_LIGHTS decision: vault-canonical YAML requires AF_LOCATE_CONTROL_STATION, while current PR #21 YAML/generator/validator all use no prerequisite. Also normalize RequiredPlayers=1 for every required objective; RequiredProgress remains TBD. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
 
 
 ## P0 — Branch reconciliation and MatchPlace runtime composition
