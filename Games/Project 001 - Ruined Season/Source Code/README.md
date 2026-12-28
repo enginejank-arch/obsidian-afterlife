@@ -43,7 +43,7 @@ These are persistent storage identifiers, not the current game title. Do not ren
 The map loader now prefers `RuinedSeasonMaps` and retains a temporary fallback to `AfterlifeMaps` for old Studio-place assets. Migrate any existing map template folder before removing that fallback.
 
 ## Verification boundary
-The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, automated test suite, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration.
+The imported and renamed source has been statically inspected. JSON project mappings and prototype catalog are validated. No Luau parser, test runner, Roblox Studio session, live place, multiplayer test, publish or runtime verification was run in this migration. Current main later added a test project and one matchmaking service test.
 
 
 ## Current source audit
@@ -64,7 +64,7 @@ This change has not been parsed, tested, run in Roblox Studio or validated in a 
 
 A new runtime module, `src/server/Services/MatchRecordRepository.lua`, has been added. It is injected into MatchBackend by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer opens the transfer DataStore or performs direct GetAsync/UpdateAsync calls. The existing store name, key prefix and record schema remain unchanged.
 
-Current source inventory on this branch: 62 Lua/Luau files total (26 runtime files: 24 service modules and 2 bootstrap scripts; 36 prototypes), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
+Current source inventory on this branch: 64 Lua/Luau files total (27 runtime files: 25 service modules and 2 bootstrap scripts; 36 prototypes; 1 test script), plus 3 JSON metadata files. The 57-file original import baseline remains immutable provenance; the repository module is a later canonical addition.
 
 The extraction is partial: MatchBackend still defines transform callbacks, and ordered retry, revision checks, unknown-write recovery and exact teleport-attempt correlation remain open. No tests, Luau parser, Studio or live platform verification was run.
 
@@ -86,7 +86,7 @@ This increment adds a canonical five-map registry and Studio-only greybox projec
 
 All five map definitions remain `RuntimeReady = false` and every projected manifest is `DesignOnly`. A production map requires an approved manifest status plus all nine version pins (MapVersion, ContentRevision, ObjectiveGraphVersion, ItemCatalogVersion, ResourceNodeSetVersion, RecipeCatalogVersion, ShelterRegionSetVersion, ThreatAbilityCatalogVersion and MatchConfigVersion), the readiness flag and an approved production template. MapLoader carries those pins into MapContext. The greybox catalog is not a production manifest compiler and does not resolve the authored manifests' TBD versions, balance, item requirements, asset rights or final presentation. Greybox generation and selection are restricted to Roblox Studio. Generated templates carry `GreyboxOnly`; MapLoader rejects greybox and unapproved templates in production even if a readiness flag is accidentally changed. Production map voting remains closed until a map is explicitly approved and verified as runtime-ready.
 
-The increment does not complete MatchPlace gameplay composition, the production item-aware trusted interaction system, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser, automated test, Roblox Studio execution, teleport/DataStore integration test or playtest was run.
+The increment does not complete MatchPlace gameplay composition, the production item-aware trusted interaction system, individual escape, durable results/rewards/return, profile lease fencing, inventory/crafting/shelters, threat ability runtimes, production client UI, or release verification. No Luau parser or automated test was run; no Roblox Studio execution, teleport/DataStore integration test or playtest occurred. Mainline includes one matchmaking service test, but it was not executed.
 
 ## Studio objective interaction prototype — 27 December 2026
 
