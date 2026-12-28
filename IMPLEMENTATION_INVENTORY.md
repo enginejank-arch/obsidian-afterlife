@@ -4,7 +4,7 @@
 **Canonical baseline inspected:** `main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`; current main head `378a8efbd5e32c89534a02089c48b630fc64d221` is a revert-only commit with the same tree
 **Integrated release gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105)
 **Derived executable repository:** `enginejank-arch/Afterlife`; subordinate to the canonical vault.
-**Evidence rule:** all PRs below were open and draft at the inspected snapshot. Mergeability is a GitHub snapshot, not proof of semantic correctness or successful tests.
+**Evidence rule:** all PRs below were open at the inspected snapshot; draft status and mergeability are recorded individually where known. GitHub mergeability is not proof of semantic correctness or successful tests.
 
 ## Active launch issue register
 
