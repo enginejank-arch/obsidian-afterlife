@@ -7,7 +7,7 @@
 ## Current implementation
 
 Game repository: `enginejank-arch/Afterlife`
-Current implementation head: `9b28f1a7a709a524899881bd2b5cc22f715d8d80`  
+Current implementation head: `651904e3453f90a09bd688bdd671346078f2e965`  
 Branch: `codex/rs-survivor-client-experience`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
@@ -16,7 +16,7 @@ The increment adds:
 
 1. `src/match/client/MatchClientState.lua`: a client-side state reducer for the OD-071 snapshot, notification and response envelope baseline.
 2. `src/match/client/MatchClientController.client.lua`: a responsive map/phase status HUD and discovery of server-created MatchSnapshot, MatchNotification and MatchStatusResponse RemoteEvents.
-3. `tests/MatchClientStateTest.server.lua`: contract tests for initial snapshots, stale phase/domain revisions, same-revision phase conflicts, map identity mismatch, notification deduplication and response status validation.
+3. `tests/MatchClientStateTest.server.lua`: contract tests for initial snapshots, stale phase/domain revisions, same-revision phase conflicts, cross-match/protocol drift, map identity mismatch, notification deduplication and response status validation.
 4. Rojo mappings in `match.project.json` and `test.project.json`.
 
 ## Authority and safety boundaries
@@ -38,7 +38,7 @@ The increment adds:
 ## Verification status
 
 - GitHub reports PR #62 as open draft, based on the exact #37 head SHA.
-- GitHub compare reports 14 commits ahead, 0 behind, with five changed files (the branch includes the #36/#37 parent stack).
+- GitHub compare reports 15 commits ahead, 0 behind, with five changed files (the branch includes the #36/#37 parent stack).
 - GitHub combined commit status returned no status entries, and no GitHub Actions workflow runs were returned for the PR head.
 - No Luau test execution, Rojo build, Roblox Studio run, multiplayer session or human playtest has been performed. Test source registration is not evidence of passing tests.
 - PR #62 is reported non-mergeable at creation; it remains stacked on open draft PR #37 and is not ready to merge independently.
