@@ -16,7 +16,9 @@ Sources:
 - Roblox Studio MCP: https://create.roblox.com/docs/studio/mcp
 - Roblox Data Stores: https://create.roblox.com/docs/cloud-services/data-stores
 - Roblox player data and purchasing: https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing
-- Roblox client-server security: https://create.roblox.com/docs/scripting/security/client-server-security
+- Roblox client-server boundary security: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- Roblox MarketplaceService reference: https://create.roblox.com/docs/reference/engine/classes/MarketplaceService
+- Roblox Studio MCP, DataStore/MemoryStore, remotes, UI constraints, safe areas and performance: [[Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]]
 
 Research conclusion: Codex reliability depends on relevant context, bounded tasks, explicit observable outcomes, repository-level instructions, staged plans, real tool feedback and independent verification. One enormous prompt or giant AGENTS.md is not a substitute for a navigable source of truth. A valid patch can implement the wrong behavior when user-visible semantics are ambiguous. MCP is an execution interface, not evidence that the correct place, scripts, assets or live state were inspected.
 
@@ -55,7 +57,7 @@ Research conclusion: Codex reliability depends on relevant context, bounded task
 ### F06 — Receipt acknowledgment before durable grant
 **Cause:** Prompt-finished callback used as grant authority or receipt marker and inventory credit split unsafely.
 **Symptom:** Paid purchase without item or duplicate grants after retries.
-**Control:** One server-owned ProcessReceipt owner; idempotent PurchaseId; durable grant protocol; acknowledge only after durable outcome.
+**Control:** One authoritative receipt-processing architecture. Inspect current engine support and source before choosing legacy ProcessReceipt or BindReceiptHandler; understand filtered-handler precedence and fallback. Idempotent PurchaseId; durable grant protocol; acknowledge only after durable outcome.
 **Proof:** Replay, concurrency, leave, throttle, crash, ambiguous write, profile-not-loaded and cross-server retry tests.
 
 ### F07 — Non-atomic cross-profile transfer
@@ -222,3 +224,60 @@ Stop and report, do not guess, when:
 ## 8. Completion reporting
 
 Report separate counts for catalog rows validated /114, Creator Hub IDs verified /114, selected concepts /105, extension concepts approved /9, source assets, exports, uploaded IDs, Studio visual QA, gameplay parity, receipt/copy/death/trade tests, production accepted and sale approved. Never compress these into one done percentage.
+
+
+## 9. Additional researched failure modes and controls
+
+The detailed platform findings and implementation checklists are maintained in [[Roblox Studio MCP, Persistence, UI and Performance Implementation Addendum]]. The following failure modes are added to the project risk model.
+
+### F19 — Studio MCP edits the wrong place or exceeds intended authority
+**Cause:** Agent trusts a display name, stale studio_id, or assumes the open place is the intended test place. Studio MCP can access other places the connected user can open.
+**Symptom:** A valid edit lands in the wrong place, a production DataModel is modified during exploration, or a stale Studio identifier targets a different session.
+**Control:** Record studio_id, universe/place identity, source repo/branch/commit, source-sync mapping, and environment before writes. Reacquire studio_id after closing/reopening. Use isolated test places and separate approval for publishing/production mutation.
+**Proof:** Pre/post target identity in the phase evidence packet and exact changed DataModel paths.
+
+### F20 — Receipt API is oversimplified or double-registered
+**Cause:** Agent assumes ProcessReceipt is the only available API or adds BindReceiptHandler without understanding filtering and fallback.
+**Symptom:** ProductIds are handled by overlapping callbacks, a filtered handler unexpectedly takes precedence, or receipts fall through to an incomplete legacy handler.
+**Control:** Choose one authoritative receipt architecture after inspecting current engine support and source. Document ProductId coverage, filtered/catch-all precedence, fallback behavior, idempotency and one grant owner per ProductId.
+**Proof:** Exhaustive catalog-to-handler coverage test; duplicate registration test; replay/concurrency/failure tests.
+
+### F21 — MemoryStore is treated as durable inventory or escrow
+**Cause:** Temporary coordination storage is used as the only record of ownership, receipt history, transfer commit, or death-loss recovery.
+**Symptom:** Expiration or service interruption erases the only evidence needed to recover a paid item.
+**Control:** DataStore-backed durable profile/transaction records own inventory and recovery obligations. MemoryStore may accelerate temporary coordination only.
+**Proof:** Expire or remove temporary keys while a transfer is pending; durable recovery must still complete without loss or duplication.
+
+### F22 — Remote delivery order is mistaken for serialized transaction execution
+**Cause:** Agent assumes reliable ordered RemoteEvents serialize handler completion.
+**Symptom:** Two yielding handlers overlap and mutate the same offer/profile out of order; stale client requests overwrite newer state.
+**Control:** Server-side state machine, request IDs, offer revision, idempotent transitions, validation and rate limits. Do not use UnreliableRemoteEvents for ownership or critical state.
+**Proof:** Delayed/yielding handler race tests, duplicate requests, out-of-order revisions and disconnect tests.
+
+### F23 — Responsive UI is reduced to UIScale or desktop-only screenshots
+**Cause:** Agent scales a fixed layout without safe-area, constraint, preferred text size, focus or input-mode handling.
+**Symptom:** Mobile controls are obscured, text becomes unreadable, cards distort, or gamepad users lose focus.
+**Control:** CoreUISafeInsets for important interactive UI; layout plus UISizeConstraint/UIAspectRatioConstraint/UITextSizeConstraint; honor PreferredTextSize; explicit keyboard/gamepad focus; device/orientation matrix.
+**Proof:** Screenshot and interaction evidence across touch, keyboard/mouse, gamepad, safe-area variants and text-size settings.
+
+### F24 — Smoothness is judged by average FPS or unprofiled visual impression
+**Cause:** Agent optimizes by intuition or a single desktop screenshot.
+**Symptom:** Frame spikes, replicated server-side visual tweens, oversized remote payloads, memory leaks or mobile-only stalls remain undetected.
+**Control:** Profile frame-time consistency with MicroProfiler; capture network data for replication issues; use client-side visual interpolation when server authority is unnecessary; measure actual target devices and sustained lifecycle.
+**Proof:** Before/after profiler captures, device matrix, repeated session open/close and round-transition tests, and recorded budgets grounded in measured baselines.
+
+### F25 — Teleport data or client-side travel is treated as authority
+**Cause:** Client chooses destination or destination server trusts unvalidated teleport payload.
+**Symptom:** Invalid place transition, spoofed arrival, or incorrect match assignment.
+**Control:** Server calls TeleportAsync, validates configured destination IDs, and destination server checks arrival against durable backend state. Keep zero PlaceId sentinels blocked until verified IDs exist.
+**Proof:** Valid/invalid arrival, failed teleport, reconnect and cross-place recovery scenarios.
+
+## 10. Updated Codex verification requirements
+
+- Treat Studio MCP as privileged access. Verify exact target and environment before mutation.
+- Use DataStore for durable ownership, receipt, escrow and recovery state; MemoryStore only for expiring coordination.
+- Inspect current receipt API support; do not assume ProcessReceipt-only or register overlapping grant owners.
+- Test RemoteEvent handler overlap under yields; use revisions and idempotency rather than message ordering as transaction control.
+- Verify CoreUISafeInsets, constraints, PreferredTextSize, and keyboard/gamepad focus.
+- Profile consistent frame time and network replication on representative devices; do not invent universal budgets.
+- Use server-side TeleportAsync and destination-side validation.
