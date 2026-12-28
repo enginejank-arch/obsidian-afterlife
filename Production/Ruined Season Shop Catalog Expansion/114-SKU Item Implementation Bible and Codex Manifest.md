@@ -1638,3 +1638,9 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Studio AI generation and AssetService publication handoff — 27 December 2026
+
+For any model, avatar, mesh, animation, image or other asset candidate, Codex must use the current Studio generation and publication rules in [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 and record evidence in [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §§9–10.
+
+Do not infer integration or approval from a generation preview. AssetService model publication may leave nested assets behind when a root upload fails; a retry can duplicate child assets. Record the publish operation, reconcile child references and warnings, preserve version-pinned Content and update source references separately. Standard R15 generation cannot be assumed to fit nonstandard rigs or environmental Threats. Sale approval remains separate from technical asset publication.
