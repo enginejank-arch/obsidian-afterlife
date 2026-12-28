@@ -70,6 +70,9 @@ Every file below was individually fetched and confirmed to contain an SVG root a
 37. AF_V_ANIM_Warden_Listening_AlertStillness.svg
 38. AF_V_ANIM_Warden_LocomotionIdentity.svg
 
+
+All 13 animation pack notes were also fetched and their AF_V_ANIM references extracted. The 38 unique references map one-to-one to the 38 indexed SVG files; Pack 004 contains two studies and the other twelve notes contain three each. The machine-readable CSV includes the source pack-note mapping for every file.
+
 ## 3. Structural observations
 
 - Source dimensions vary. Do not assume a single fixed canvas or rig coordinate system.
