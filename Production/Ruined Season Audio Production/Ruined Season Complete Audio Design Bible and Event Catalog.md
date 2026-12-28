@@ -286,3 +286,75 @@ Exact asset IDs/durations/rights, music stems/BPM/key, Threat ability names and 
 - Roblox dark soundscape case study: https://create.roblox.com/docs/resources/the-mystery-of-duvall-drive/design-dark-soundscapes
 
 **Status:** specification only. No audio assets imported, IDs assigned, Studio edits made, sound system playtested or accepted.
+
+
+## 19. Research update — Roblox audio API verification and implementation traps (27 December 2026)
+
+This section records platform-specific details checked against current Creator Hub API documentation. Codex must re-check the live API at implementation time; documentation and engine behavior can change.
+
+### 19.1 AudioPlayer lifecycle and property correctness
+
+- Use the current AudioPlayer.Asset content property in new code. AudioPlayer.AssetId is marked deprecated in the current API reference; do not copy old tutorials that still assign AssetId without checking.
+- AutoLoad=true loads after Asset is assigned; AutoLoad=false defers loading until first play attempt. IsReady is read-only and not replicated. It can become false again under extreme memory pressure. Treat readiness as a local client observation, not a replicated server guarantee.
+- Play() and Stop() replicate server-to-client. For a local-only UI/ambience player, construct and own it locally. For synchronized world events, decide deliberately whether the server should replicate a shared player or clients should react to an authoritative replicated event; do not accidentally do both.
+- Ended fires only when playback completes naturally. It does not fire for looping players or when playback is stopped early. Every managed loop and cancellable one-shot therefore needs explicit stop/cleanup paths and must not rely solely on Ended.
+- LoopRegion is constrained by PlaybackRegion; validate ranges against measured TimeLength. PlaybackSpeed changes pitch and playback duration. Do not use random pitch variation on gameplay tells if it changes perceived urgency, identity or timing.
+- AudioPlayer.Volume is a multiplier with a documented 0–10 range; never assume Sound.Volume semantics or reuse legacy values blindly.
+- AudioPlayer can feed multiple AudioEmitters through separate Wires. Reuse a source only where simultaneous playback/time-position coupling is intended. If two emitters need independent playback positions, use separate players.
+
+### 19.2 Listener, emitter and spatialization traps
+
+- A 3D emitter is audible only when parented to a supported spatial parent (Attachment, Camera or PVInstance); a generic Folder/Model container is not a valid positional anchor by itself. Attach the emitter to the actual source attachment/part.
+- Listener setup is a project-level decision. SoundService.ListenerLocation can automatically create listener/output plumbing for Camera or Character. Inspect this before creating a manual listener/output; duplicate graphs can cause silent routing or doubled sound.
+- A custom AudioListener uses an AudioDeviceOutput and Wire. Validate SourceInstance, TargetInstance and pin names, then inspect GetConnectedWires() and WiringChanged; do not infer success from Instances existing in Explorer.
+- Emitter and listener distance/angle attenuation curves multiply together. A curve on both ends can unintentionally attenuate twice. Author one clear ownership policy and measure audibility from representative positions.
+- AudioListener.AudioInteractionGroup filters which emitters it can hear. Use this for deliberate routing/isolation only after a design review; do not use it as an improvised substitute for gameplay permissions.
+- AudioListener:GetAudibilityFor(emitter) reports a 0–1 calculated audibility estimate after attenuation. It may support non-authoritative client presentation such as a proximity indicator, but must never determine hit registration, detection, stealth, damage, Threat AI, fairness or server gameplay state.
+- Acoustic simulation (occlusion, diffraction, reverberation) only applies when SoundService.AcousticSimulationEnabled, AudioEmitter.AcousticSimulationEnabled and AudioListener.AcousticSimulationEnabled are all enabled. Verify platform/performance and actual geometry before relying on it. If unavailable or too expensive, use authored region effects; do not claim physical occlusion.
+- Roblox Studio audio viewport visualizations can reveal active/inactive sources, positions, hearing ranges and output levels. Include a visual-audit pass in map QA.
+
+### 19.3 Asset import, rights and permission
+
+Current Creator Hub guidance states custom imports must be audio the uploader has legal rights to and comply with platform rules. Supported import formats are MP3, OGG, WAV and FLAC; current stated limits are under 20 MB, under 7 minutes, sample rate at or below 48 kHz, and mono/stereo 2.0/3.0/5.1 channel configurations. The current documented monthly free import quota differs by ID verification status (2,000 verified; 100 unverified). These are platform limits, not a reason to fill the catalog indiscriminately.
+
+- Track the source file hash, creator, rights evidence, import date, Roblox asset ID, moderation state and experience permission for each imported asset.
+- Asset privacy/permission must be verified for the actual published experience. A visible asset ID or successful Studio preview is not proof that every player/server context can load it.
+- Creator Store discovery is not a blanket license for external redistribution or source-file extraction. Use assets according to the platform's actual permission terms.
+- Test loading in a published private test experience owned by the correct creator/group, not only in the uploader's Studio session.
+- Do not batch-import unreviewed sounds. Curate the library, avoid duplicate near-identical files and keep a deliberate silence/fallback option.
+
+### 19.4 Loading and preload policy refinement
+
+- AudioPlayer.IsReady is the local ready/buffered signal, but can later revert under memory pressure. The director must tolerate unload/reload and failed play attempts after initial success.
+- Preload only a small, phase-critical set (initial UI confirmations, spawn/first region, current Threat telegraph set) and warm the next region opportunistically. Do not preload every map and cosmetic variant.
+- Inspect per-asset fetch status from ContentProvider:PreloadAsync() callbacks. Completion of the function is not proof every asset loaded successfully.
+- Avoid retry storms: bounded retry with backoff, a single in-flight load per asset key, failure counters and fallback/silence.
+- Loading and failure paths must never hold match transitions, spawn, objective progress or extraction.
+
+### 19.5 Audio system test additions
+
+Add these cases to the Studio matrix:
+1. AudioPlayer.Asset is used; deprecated AssetId is absent from new code unless a documented compatibility adapter requires it.
+2. IsReady false → true → false memory-pressure simulation or controlled mock; playback gracefully recovers or falls silent.
+3. Natural Ended, manual Stop, cancellation and looping each clean up correctly.
+4. A single AudioPlayer wired to multiple emitters is tested for shared playhead behavior; independent emitters use independent players where needed.
+5. ListenerLocation automatic plumbing and manual listener plumbing are never duplicated.
+6. Emitter parent validity and wire pin/connection state are asserted.
+7. Attenuation is checked at front/back, near/far and across interior walls; avoid double attenuation.
+8. AudioInteractionGroup isolation is verified where used.
+9. Acoustic simulation is tested with all three required flags enabled and with simulation disabled fallback.
+10. Studio audio viewport screenshots are captured for all five maps.
+11. Correct creator/group experience permissions are validated in a published private test.
+12. Asset import quotas/format limits are checked before production batch imports.
+
+### 19.6 Corrected source references
+
+- Audio overview: https://create.roblox.com/docs/audio
+- Audio objects and 3D wiring: https://create.roblox.com/docs/audio/objects
+- AudioPlayer lifecycle/properties: https://create.roblox.com/docs/reference/engine/classes/AudioPlayer
+- AudioEmitter parent and attenuation: https://create.roblox.com/docs/reference/engine/classes/AudioEmitter
+- AudioListener groups, attenuation and acoustic simulation: https://create.roblox.com/docs/reference/engine/classes/AudioListener
+- Audio asset import/permissions/quotas: https://create.roblox.com/docs/audio/assets
+- ContentProvider and preload status: https://create.roblox.com/docs/reference/engine/classes/ContentProvider
+
+**Research status:** API/documentation review only. No Studio runtime measurements, asset permission tests, audio recordings or performance profiles have been performed.
