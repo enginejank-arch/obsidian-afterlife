@@ -253,3 +253,81 @@ The code PR's compiler consumes a Luau `MapManifestCatalog` projection, not the 
 - [PR #50 — MatchPlace composition contract](https://github.com/enginejank-arch/Afterlife/pull/50)
 
 **Limitations:** no Studio-generated map was inspected, no Luau tests were run, no live multiplayer or physical map traversal was performed, and no performance profile was collected. The code branch/PR descriptions and source files demonstrate draft implementation work only. Map sizes, route-time targets, safe-distance thresholds, cooldowns, objective duration and ability power remain unapproved.
+
+
+## 11. Current Roblox pathfinding and hardware-testing guidance — additional verification
+
+**Accessed:** 27 December 2026. Official Creator Hub sources were rechecked for this update.
+
+### 11.1 Studio Navigation Mesh is a preflight visualization, not proof of player traversal
+
+Roblox Studio can render Navigation Mesh and Pathfinding Modifier labels from the Visualization Options widget. The colored navmesh indicates areas where a character may walk or swim; arrows show areas where the engine may attempt jumps. This is useful for spotting disconnected floors, unwalkable gaps, bad slopes, missing connectors and unexpected jump links.
+
+Pathfinding remains an agent calculation, not a universal statement that all player rigs, sizes, movement abilities and device inputs can traverse the space. Codex must set the test agent radius/height/jump capability to match the relevant actual rig and compare the navmesh with live character movement.
+
+Official source: [Roblox Creator Hub — Pathfinding](https://create.roblox.com/docs/characters/pathfinding).
+
+### 11.2 Dynamic routes need blocked-path recovery tests
+
+Roblox notes that dynamic parts moving/falling and floors collapsing can block a previously computed path. `Path.Blocked` can be connected to recompute around a blocked waypoint. A blockage behind the agent should not automatically stop forward movement; only a blockage ahead should trigger a recompute.
+
+**Ruined Season consequence:** test route availability before, during and after:
+- Rookery ride/route reversal and perimeter gate state;
+- Ashglass freight clearing, gate travel and any falling/shifted industrial prop;
+- Forgotten Valley flood channel and structural debris state;
+- Cinderline falling timber, fireline and smoke/route state;
+- Hollow Forest doors, traps and any server-authored barrier or fallen-tree prop.
+
+A graph edge cannot remain marked Open while its physical route is blocked. A dynamic prop cannot silently close both mandatory routes. If any AI movement or automated NPC/Threat movement is later introduced, route recovery and blocked-path recomputation are additional requirements; it is not a substitute for player traversal validation.
+
+Official source: [Roblox Creator Hub — Pathfinding](https://create.roblox.com/docs/characters/pathfinding).
+
+### 11.3 Streaming can change route availability
+
+Roblox states that StreamingEnabled can block or unblock a client-computed path as geometry streams in and out. A tree streaming in ahead of a character, for example, may obstruct a previously calculated path. Server-side scripts see the full world; client path queries can fail if the target is not streamed in.
+
+**Ruined Season consequence:**
+- Server-owned region/route state must be authoritative.
+- Client-side path preview or a local raycast must never be the source of objective reachability or hazard safety truth.
+- Re-test routes after stream-out/revisit and recompute client navigation paths when streaming changes a path.
+- Avoid persistent models as a workaround for all map geometry; use streaming-safe scripts and stable world IDs.
+
+Official source: [Roblox Creator Hub — Pathfinding](https://create.roblox.com/docs/characters/pathfinding).
+
+### 11.4 PathfindingModifier can encode traversal cost, but does not replace design measurement
+
+Roblox PathfindingModifier labels can annotate areas and PathfindingService's CreatePath parameters can assign traversal costs. PathfindingService calculates shortest path by default; modifiers can encourage smarter route selection across materials/regions/obstacles.
+
+**Ruined Season consequence:** if a future NPC/AI navigation system is authored, use explicit costs for hazardous/slow regions and keep those costs separate from the Survivor's authored route UI. For map design, use modifiers to inspect whether an AI agent considers a flooded corridor, fireline or industrial hazard expensive, but do not treat the AI's chosen path as proof of player-facing fairness. Human route trade-offs still require timed runs and exposure observations.
+
+Official sources:
+- [Roblox Creator Hub — PathfindingService](https://create.roblox.com/docs/reference/engine/classes/PathfindingService).
+- [Roblox Creator Hub — PathfindingModifier](https://create.roblox.com/docs/reference/engine/classes/PathfindingModifier).
+
+### 11.5 Studio device emulation is not real hardware validation
+
+Roblox explains that Studio emulation cannot reproduce physical device memory pressure, thermal throttling, actual frame rates and input latency. It recommends real device testing, including long enough mobile sessions to expose thermal performance degradation. MicroProfiler and Developer Console are available on physical clients.
+
+**Ruined Season consequence:**
+- Retain Studio viewport/device emulation for layout and safe-area preflight.
+- Before performance sign-off, run each map with peak hazard/effect state on a real low-end baseline phone/tablet and a desktop baseline.
+- Capture client frame-time distribution, memory, load time, network latency and input responsiveness; include a sustained 10–15 minute mobile encounter/profile to expose thermal throttling.
+- Test real touch target size, gestures, readability, device speaker output and input switching; desktop emulation alone is insufficient.
+
+Official sources:
+- [Roblox Creator Hub — Test on hardware](https://create.roblox.com/docs/performance-optimization/test-on-hardware).
+- [Roblox Creator Hub — MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler).
+
+### 11.6 Cross-reference update
+
+The above platform details now refine the existing test protocol:
+- abstract objective DAG pass;
+- abstract region adjacency pass;
+- Studio Navigation Mesh/pathfinding modifier preflight;
+- dynamic Path.Blocked/recompute tests where AI navigation exists;
+- actual Survivor/Threat physical traversal;
+- stream-out/revisit traversal;
+- 1v1 and 1v11 roster spawn validation;
+- real device performance/input/accessibility evidence.
+
+Pathfinding is an engineering diagnostic only. Ruined Season's route selection, hazard response and encounter fairness must remain readable to human players, and production gameplay state remains server-authoritative.
