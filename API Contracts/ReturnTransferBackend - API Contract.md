@@ -133,3 +133,14 @@ The adapter requires TeleportService, Players, HttpService, Clock, Logger and an
 ReturnToHubCoordinator consumes GetAttemptStatus and writes classified failures only through MatchResultsRepository.RecordReturnFailure. TeleportRequested is not arrival. LaunchUnknown, process-restart NotFound and unclassified failures remain unresolved; they are not treated as safe-to-relaunch. This avoids duplicate transport but means cross-process transport recovery still needs an approved reconciliation/lease/grace policy.
 
 Seven deterministic service-double tests are authored/registered but not executed. The adapter is not constructed by MatchPlaceBootstrap, no approved Config/factory/classifier is wired, and no live TeleportService or cross-place arrival test has been performed. OD-015–OD-017 destination/fallback, private-party continuity and retry/grace gates remain unresolved.
+
+
+## Return transport API alignment and verification checkpoint — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` advanced to commit `f9544c6df6ce63194550c3d533870239d0f76d62`; draft stacked PR #19 is open and GitHub reports it clean/mergeable against PR #18.
+
+ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchReturn(player, returnSnapshot, attemptIdentity)`, `GetAttemptStatus(returnId, returnAttemptId)`, `OnTeleportInitFailed` and `Destroy`. It requires an approved Config with LobbyPlaceId/destination allowlist, injected TeleportOptions construction and sanitized failure classification, plus Clock/Logger/HttpService. It validates the destination allowlist, keeps secret access credentials out of TeleportData, and correlates TeleportInitFailed to the exact TeleportOptions and attempt tuple. ReturnToHubCoordinator now consumes GetAttemptStatus and writes only classified failure outcomes through MatchResultsRepository. Unknown or process-restart-missing attempt state remains unresolved; it is never treated as safe to relaunch.
+
+The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
+
+The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
