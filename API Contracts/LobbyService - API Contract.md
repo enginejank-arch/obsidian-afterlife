@@ -3,7 +3,7 @@ Ruined Season — LobbyService API Contract
 Module: LobbyService.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Owner-approved OD-060/065/066/070 constraints incorporated; source/Studio verification pending
 Depends on: LobbyPolicy.lua
 
 ---
@@ -615,3 +615,35 @@ This contract addendum records the requirement and source delta; no LobbyPolicy/
 ## OD-060 owner requirement amendment — 27 December 2026
 
 Every V1 map must support an initial match composition of exactly one Survivor and one human-controlled map Threat Controller (two players). Matchmaking/lobby composition must be designed to scale up to larger player populations. The maximum population, Survivor-to-controller ratio, additional human-controller policy and exact scaling rules are not yet specified; do not infer them from legacy 8–12 constants. No AI takeover or simultaneous multi-threat requirement is implied. The source admission floor is now aligned; full contract conformance and runtime/Studio verification remain unverified.
+
+
+---
+
+## OD-060/065/066/067/068/070 — binding lobby-to-match contract — 27 December 2026
+
+This addendum supersedes earlier population-envelope statements in this contract.
+
+### Social lobby
+- A Waiting Room is a social staging area with minimum 1 and maximum 24 members.
+- A one-player lobby is valid for social use but cannot start a match.
+- A 13–24 member lobby is never transferred wholesale as one match.
+
+### Standard match
+- Match rosters contain 2–12 total participants.
+- Exactly one human Threat Controller is assigned; the other 1–11 participants are Survivors.
+- Matchmaking targets 12 valid participants over an approximately 30-second fill window.
+- If 12 valid participants are secured sooner, start immediately. At fill-window expiry, start the available valid roster if it contains at least 2 participants and valid one-Threat/remaining-Survivor composition.
+- LobbyService owns lobby membership, privacy, host and selected MapId snapshot. Queue/matchmaking owns compatible whole-group allocation, roster composition, fill timing, reservation and dispatch. Lobby capacity must never be reused as match capacity.
+
+### Party and continuation integrity
+- Queued groups remain indivisible across matches under OD-065. Approved parties remain 2–3 members under OD-067.
+- Under OD-070, party identity is not a Threat-role exclusion during initial roster formation. Any member of an admitted party may be selected as the sole Threat; other party members are Survivors in the same MatchId. The party is never split across different matches.
+- Active public-match backfill remains Survivor-only under OD-067.
+- Post-match continuation and regrouping remain individually opt-in under OD-068.
+
+### Map identity and readiness
+- The exact selected MapId must be preserved from the lobby snapshot through queue ticket, reservation, MatchRecord and MatchPlace MapLoader context. No fallback map substitution is allowed.
+- A selected map that is not runtime-ready must fail closed; the lobby must not silently replace it with another map.
+- This addendum does not approve the current AllReady readiness policy, voting tie-break behavior, numeric gameplay balance, assets, PlaceIds or publishing.
+
+**Implementation evidence:** Current canonical main LobbyPolicy/MultiplayerConfig still do not separate lobby and match capacities; draft PR #90 contains the population split. Queue fill and durable dispatch remain separate implementation work. No runtime or Studio verification is claimed.

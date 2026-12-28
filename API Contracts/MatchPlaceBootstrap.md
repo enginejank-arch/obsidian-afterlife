@@ -3,7 +3,7 @@ Ruined Season — MatchPlaceBootstrap API Contract
 Module: MatchPlaceBootstrap.server.lua
 System: MatchPlace startup and admission lifecycle
 Version: 1.0
-Status: Proposed contract — implementation pending
+Status: Owner-approved OD-060/OD-070 admission constraints incorporated; source composition and Studio verification pending
 Depends on: MatchRecordRepository.lua, MatchBackend.lua, MatchArrivalService.lua, MatchService.lua, RoleService.lua, MapLoader.lua
 
 ---
@@ -130,7 +130,7 @@ Required conditions:
 - The approved roster-completion policy has been satisfied.
 - The match configuration and selected MapId are valid.
 
-The project owner has not yet approved whether matches may begin with a reduced roster. Until that decision is recorded, the bootstrap must not assume reduced-roster start is permitted.
+OD-060 supersedes this historical note. The upstream matchmaking service may dispatch any valid 2–12 roster with exactly one human Threat Controller and 1–11 Survivors. A valid full 12-player roster starts immediately; at the approximately 30-second fill-window expiry, an available valid roster of at least 2 starts. MatchPlace validates the committed roster; it does not run a second matchmaking fill window.
 
 ---
 
@@ -361,7 +361,7 @@ On any locked-roster departure before ReadyToStart:
 2. Freeze automatic match start.
 3. Do not silently remove the player from the durable roster.
 4. Do not assign a new role or recompute rewards against a changed roster without a new durable roster revision.
-5. Enter the approved roster-loss policy: recommended conservative default is abort-to-return for the whole locked roster; a reduced-roster continuation requires an explicit repository-committed roster revision and revalidation of minimum/maximum player and role rules.
+5. Distinguish pre-dispatch underfilled matchmaking (OD-060) from post-dispatch roster loss. OD-060 permits a valid 2–12 roster to be dispatched at fill-window expiry; it does not authorize silently shrinking an already-reserved MatchRecord. After dispatch, any roster change requires an explicit repository-committed revision and revalidation of the 2–12 / exactly-one-Threat / 1–11-Survivor rules. Until an owner-approved roster-loss policy is implemented, fail closed rather than start below 2 or invent a replacement role.
 6. Preserve profile/reward/return obligations for the departed participant.
 
 The current `_rejectRoster` behavior kicks connected members after non-retryable initialization failure. The future composition should prefer an explicit ReturnToHubCoordinator or reconnectable recovery state rather than dropping players without a safe destination. Exact player messaging and fallback destination remain owner policy.
@@ -492,3 +492,16 @@ The target composition order must subscribe both consumers before arrival starts
 7. Keep arrivals non-interactive until roster/profile/map/service readiness commits for the same MatchId and context revision.
 
 This is a target design, not an implementation claim. The current source still has no complete gameplay graph or production client/shared layer. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+---
+
+## OD-060/065/066/070 — binding MatchPlace admission and roster rules — 27 December 2026
+
+- Matchmaking (not MatchPlace) targets 12 valid participants over an approximately 30-second fill window. A full valid 12 starts immediately; at expiry any available valid roster of 2–12 may dispatch.
+- MatchPlace admission accepts only the exact committed roster for the reserved MatchId. It must validate exactly one human Threat Controller and 1–11 Survivors; the valid minimum is 1 Threat + 1 Survivor.
+- The selected MapId/MapVersion/catalog revisions are immutable transfer context. MatchPlace must not substitute a default map or infer a different map from the destination place.
+- RoleService assigns roles from the complete final roster. PartyId/GroupId remains atomic admission metadata but does not exclude a party member from Threat selection (OD-070). Active-match backfill remains Survivor-only (OD-067).
+- A one-player social lobby is valid but is never a valid MatchPlace roster.
+- Pre-start disconnect after dispatch is not the same as matchmaking's underfilled start. Do not silently shrink a reserved roster; use an explicit roster revision/recovery policy or fail closed.
+- This is an owner-approved requirement addendum, not evidence that the current bootstrap composes the full gameplay graph or has passed Studio/multiplayer tests.
