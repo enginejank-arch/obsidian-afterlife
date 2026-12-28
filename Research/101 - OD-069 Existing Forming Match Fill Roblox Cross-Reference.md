@@ -1,7 +1,7 @@
 # 101 — OD-069 Existing Forming Match Fill: Roblox Platform and Source Cross-Reference
 
 **Date:** 2026-12-27  
-**Status:** Source implementation increment authored; worker and runtime integration incomplete.  
+**Status:** OD-069 policy, durable queue worker and source lock adapter are authored and composed in WaitingRoomBootstrap. Phase A transfer persistence extraction and per-player attempt/LaunchUnknown safeguards are authored in both place bootstraps. Runtime/dispatch remains incomplete; tests are unexecuted.  
 **Implementation branch:** enginejank-arch/Afterlife — codex/rs-od069-existing-forming-fill ([draft PR #56](https://github.com/enginejank-arch/Afterlife/pull/56))  
 **Stack:** PR #10 durable queue foundation → PR #15 party-aware admission → OD-069 Forming-match increment.
 
@@ -46,7 +46,7 @@ MemoryStoreQueue reads are temporarily invisible rather than deleted; items requ
 
 ### 3.2 Cross-server source locks
 
-The durable repository already records each group's SourcePlaceId and SourceJobId and exposes pending lock requests. The source-side RPC adapter is now authored at src/server/Services/MatchmakingQueueMessagingAdapter.lua. It subscribes to per-JobId lock/unlock topics, validates the source PlaceId/JobId, calls PartyService.LockQueueGroup/ReleaseQueueGroup on the owning server, and writes fenced acknowledgements to the durable repository. The repository lock-request payload now includes expected group revision and generation. The adapter is registered in the test project but is not yet composed in WaitingRoomBootstrap or invoked by a worker. The missing integration is the worker/poller that publishes requests to the exact source JobId and replays them after missed messages/restart. A worker must never mutate another server's in-memory LobbyService/PartyService state directly.
+The durable repository already records each group's SourcePlaceId and SourceJobId and exposes pending lock requests. The source-side RPC adapter is authored at src/server/Services/MatchmakingQueueMessagingAdapter.lua and is composed/started by WaitingRoomBootstrap. MatchmakingQueueWorker publishes pending lock/unlock requests to the exact source JobId, while each source server invokes PartyService.LockQueueGroup/ReleaseQueueGroup and writes worker-fenced acknowledgements to the durable repository. Requests include expected lobby/group revision and generation. The worker polls the durable ledger every cycle, so MessagingService is not the source of truth; missed notifications are replayed from pending lock/unlock state. A worker must never mutate another server's in-memory LobbyService/PartyService state directly.
 
 MessagingService is best-effort delivery (typically 1–2 seconds), with topics limited to 1–80 characters and messages to 1 KiB. The source adapter uses a short per-JobId topic and small group-lock payloads. MessagingService can be used as a wake-up/transport hint, but it cannot be the sole durable record. The repository must remain the source of truth and the worker must recover pending requests by polling after missed messages or restart. The adapter's source subscriptions are not yet composed in WaitingRoomBootstrap.
 
@@ -54,7 +54,9 @@ MessagingService is best-effort delivery (typically 1–2 seconds), with topics 
 
 TeleportService:TeleportAsync is server-side. TeleportData is client-visible and is not a secure source of role, currency, inventory, roster or match authority. The final subset roster and role eligibility must be frozen in the durable match record; MatchPlace must validate arrival against that record, the reserved server identity and the exact participant set.
 
-The existing MatchBackend is keyed around LobbyId/StartToken and the original lobby snapshot. It does not yet provide the required composite MatchId record and subset-roster transfer facade for selected party/solo groups. The dispatch outbox is persisted but not consumed. No launch should be reported complete until the composite transfer/admission path exists.
+Phase A MatchRecordRepository is ported into src/server/Services/MatchRecordRepository.lua and injected into both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend no longer constructs a DataStore or calls GetAsync/UpdateAsync directly; the repository is the sole writer of the legacy AFTERLIFE_MatchTransfers_v1 / L_<LobbyId> record. This is the approved compatibility-preserving Phase A extraction; tests are authored but not executed, so Phase A is not yet proven stable.
+
+The queue worker commits reservations and writes one dispatch outbox item per selected source group, but does not consume those dispatch items. Current MatchBackend remains LobbyId/StartToken and whole-lobby snapshot based; it cannot safely prepare multiple party/solo groups selected from shared social lobbies as one composite MatchId. OD-003 explicitly defers Phase B attempt-history shape until Phase A is stable; no composite record or concurrent MatchId pointer is fabricated before the migration/evaluation gate. No launch is reported complete until a reviewed composite transfer/admission path exists.
 
 ### 3.4 Role authority and party eligibility
 
@@ -83,8 +85,14 @@ The shared MapCatalog contains the five approved V1 identities, but all five ent
   - 13 authored deterministic cases.
 - src/server/Services/MatchmakingQueueMessagingAdapter.lua
   - source JobId-scoped lock/unlock subscriptions, outbound publication, PartyService mutation on the owning server, and repository acknowledgements fenced by worker ID/generation; the module is authored but not yet composed by WaitingRoomBootstrap.
-- tests/MatchmakingQueueMessagingAdapterTest.server.lua
-  - 5 authored/registered contract cases for exact source identity, fenced lock acknowledgements, unlock acknowledgement and teardown.
+- src/server/Services/MatchmakingQueueWorker.lua
+  - single-writer lease/poll loop, durable lock/unlock replay, Forming reservations, existing-match fill, new reservation creation and full-12 / 30-second commit gate; composed in WaitingRoomBootstrap.
+- src/server/Services/MatchRecordRepository.lua
+  - Phase A sole-writer extraction preserving legacy transfer store/key/schema; injected into both place bootstraps.
+- src/server/Services/MatchBackend.lua
+  - TeleportInitFailed fifth-argument TeleportOptions/GetTeleportData correlation, durable per-user attempt IDs, LaunchUnknown and one-player retry to same ReservedServerId.
+- tests/MatchmakingQueueMessagingAdapterTest.server.lua, MatchmakingQueueWorkerTest.server.lua, MatchRecordRepositoryTest.server.lua and MatchBackendTransferAttemptTest.server.lua
+  - 6, 3, 7 and 8 authored/registered cases respectively; none executed.
 - tests/MatchmakingQueueRepositoryV2Test.server.lua
   - 10 authored deterministic cases, including Forming append and reserved controller slot.
 - tests/MatchmakingQueueMessagingAdapterTest.server.lua
@@ -100,13 +108,12 @@ This implementation branch intentionally follows the canonical owner register: p
 
 ## 6. Remaining blockers before public matchmaking
 
-1. Implement and compose a durable MatchmakingQueueWorker that invokes the policy selector and repository lifecycle.
-2. Compose the source MessagingService adapter, then add worker publication, durable polling, missed-message replay and restart recovery.
-3. Implement a composite MatchId record repository and MatchBackend V2 subset-roster transfer facade while preserving legacy L_<LobbyId> records.
-4. Consume dispatch outbox with per-player transfer attempt IDs, LaunchUnknown recovery, partial-arrival reconciliation and source completion.
-5. Complete production client queue controls/status/recovery UI.
-6. Complete MatchPlace composition and verify RoleService, map runtime, objectives, rewards and arrival readiness.
-7. Execute Luau parsing/type analysis, registered Studio contract tests, multi-server race/restart/fault injection, TeleportService tests in a published test universe, and human playtests only after prior readiness gates.
+1. Published PlaceIds remain zero sentinels and all five maps remain RuntimeReady=false; production matchmaking is fail-closed.
+2. The worker commits group reservations and persists per-source-group dispatch outboxes, but it does not consume dispatches or prepare composite MatchId transfers.
+3. MatchBackend remains the legacy LobbyId/StartToken whole-lobby API. Composite MatchId storage and subset-roster transfer remain gated by OD-003 Phase B until Phase A is verified stable.
+4. Production client queue status/cancel/recovery UI is unfinished.
+5. Full MatchPlace gameplay composition, map runtime and arrival verification remain incomplete.
+6. Run Luau parsing/type analysis and the 58 registered service-double cases, followed by Roblox Studio, multi-server, restart/fault-injection and published test-universe TeleportService tests. None are complete.
 
 ## 7. Official Roblox Creator Hub references
 
@@ -127,11 +134,14 @@ This implementation branch intentionally follows the canonical owner register: p
 - [x] OD-069 policy and repository code authored.
 - [x] Forming-match policy tests authored (13 cases).
 - [x] Forming reservation repository tests authored (10 cases).
-- [x] Source lock/unlock adapter tests authored and registered (5 cases; not executed).
+- [x] Source lock/unlock adapter tests authored and registered (6 cases; not executed).
+- [x] Durable matchmaking worker authored, tested and composed (3 cases; not executed).
+- [x] Phase A MatchRecordRepository extracted, injected into both place bootstraps and tested (7 cases; not executed).
+- [x] MatchBackend transfer attempt correlation, LaunchUnknown and one-player retry safeguards authored (8 cases; not executed).
 - [x] Source lock/unlock MessagingService adapter and 5 contract tests authored/registered (adapter not yet composed).
 - [x] Source implementation status and README reconciled.
 - [ ] Luau parser/type analysis executed.
-- [ ] Tests executed in Roblox Studio.
+- [ ] All 58 registered deterministic service-double cases executed in Roblox Studio.
 - [ ] Cross-server MessagingService and reservation worker executed.
 - [ ] Composite transfer and MatchPlace runtime verified.
 - [ ] Published test-universe multi-server and partial-arrival tests completed.
