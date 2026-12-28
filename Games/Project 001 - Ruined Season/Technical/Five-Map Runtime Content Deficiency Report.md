@@ -226,3 +226,21 @@ All three are source artifacts only. Their execution evidence remains pending.
 ## Cross-agent runtime interaction contract
 
 - Exact active clone/server-only interaction resolver semantics and the ShelterPlace schema are documented in [MapInteractionManifestContract.md](MapInteractionManifestContract.md).
+
+
+## Obsidian map-manifest parity audit — 2026-12-28
+
+The five Obsidian map manifests were re-fetched and reconciled against the current MapManifestCatalog and repository design YAML while preserving their existing route, objective, fallback and resource-group design detail.
+
+Verified parity for all five:
+- Correct map-specific MapId in each Obsidian map specification.
+- Eleven exact Survivor spawn candidate identities.
+- Exact ResourceNodeIds (7/8/7/7/8 by map); per-node item/region definitions are retained and each ResourceGroupId remains TBD pending owner crosswalk.
+- Exact ShelterZoneId/RegionId/CandidateAllowedBuildables sets (2/3/2/2/2 zones).
+- Exact HazardId/RegionId/HazardType sets (2/3/2/2/3 hazards).
+- Six exact objective InteractionIds and six objective point IDs with objective/region bindings.
+- Exact Threat ability identities and region lists.
+
+The vault compatibility flags now reflect source implementation: MapLoader recognizes all five IDs and pins MapVersion/version bundle; ObjectiveInteractionAdapter supports trusted objective interactions; EscapeCoordinator commits individual escapes; MapManifestCompiler exists for the Lua catalog. The authored YAML remains a design source and is not directly consumed by MapManifestCompiler (`yamlManifestConsumedByCompiler=false`).
+
+All five vault manifests continue to state MapVersion=TBD and RuntimeReady=false. No resource group crosswalk, quantity/yield/respawn, shelter approval/bounds/limits, hazard numeric tuning, or physical Studio verification is inferred from this parity audit.
