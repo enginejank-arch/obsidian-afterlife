@@ -204,3 +204,5 @@ undefined
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — controller-only client experience and network protocol for the two disaster maps.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] — three-source YAML/Luau/vault catalog parity, eleven-spawn mismatch and item/kit/buildable/recipe crosswalk.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] — current Studio prototype generator limitations and confirmed placement defects that must be corrected before meaningful review.
