@@ -284,3 +284,73 @@ The downloaded PR #78 workflow artifact's machine-readable summary confirms:
 - 3 Lune scheduler/yield blocks.
 
 This is 25 failed and 20 blocked, not 45 product defects and not 45 emulator limitations. The failed categories require source/contract triage. The blocked categories require a sound emulator capability or Studio engine evidence. The latest observed QA run is not a release pass.
+
+
+## Latest implementation and QA checkpoint — 2026-12-28 10:43 UTC
+
+### QA tooling integration and Agent 1 corrections
+
+- Agent 5 QA tooling PR #78 was ported without overlapping source paths onto the current Agent 1 integration branch through Agent 01 PR #83. The original Agent 5 branch was preserved. PR #83 was then fast-forwarded into the Agent 1 branch and GitHub reports PR #83 merged/closed. The QA toolchain is now present on the integration branch; this is not a QA pass.
+- Agent 1 corrected two return-value assertions in `GameplayRuntimeServiceTest.server.lua`: `InitializeMatch` returns `(started, readiness, reason)`, and the test now captures the third return value for the reason in both reserved-server reuse checks.
+- Agent 1 corrected `GameplayRuntimeFactory.lua` template validation to call the trusted MapLoader result's `IsA("Model")` contract inside a protected call rather than relying on `typeof(fakeInstance) == "Instance"`. The MapLoader is a server-owned dependency; nil/non-Model values still fail closed. This preserves the production class requirement while allowing the pinned LuneTest fake Model, which is represented as a Lua table in its [fake Instance implementation](https://github.com/pigxity-games/lune-test/blob/main/src/fake/Instance.lua), to exercise the path.
+
+### Latest completed integrated QA evidence
+
+Workflow **#52278143040** on Agent 1 head `131bcfacba6d0bbe4562fb13cadc534210227ce4` completed with:
+- Luau parser/bytecode compilation: pass.
+- Rojo builds for Junction, MatchPlace and test projects: pass.
+- Rojo mapping and registered-test inventory: pass.
+- Advisory lint/format/type diagnostics: pass (advisory baseline only).
+- Lune: **36/79 passed, 20 failed, 23 blocked** — overall NO-GO.
+
+The 20 failures classify as 2 table-freeze/immutability, 11 assertion/contract and 7 runtime. The 23 blocked classify as 19 unsupported fake Instance classes and 4 scheduler/yield emulation. Both Agent 1-owned gameplay runtime tests now pass. The downloaded artifact is run #52278143040, artifact ID 18041868199. This result supersedes the earlier 35/79 integrated run but does not supersede the older runs as historical evidence.
+
+### Newer source movement and active QA
+
+After that completed run, the Agent 1 PR #69 branch advanced to `1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a` (2026-12-28 10:43:29 UTC). The four-file delta from the tested head is limited to ThreatAbilityRuntime, ThreatService and their two test files. A fresh QA workflow **#52278323908** is in progress on this newer head. Do not reuse the 36/79 result as proof for the newer commit; update this record when that workflow completes.
+
+### Remaining source/test failures after Agent 1 fixes
+
+The last completed artifact still reports:
+- Agent 2: SurvivorStateService/Combat and RewardPolicy table-freeze errors; MatchOutcomeCoordinator readiness false; MatchResultSnapshotBuilder identity mismatch; MatchResultsService FinalizationIntentStoreRequired; RewardService RecoveryRequired; Threat ability reservations rejected; Threat/Survivor initialization failures.
+- Agent 3: GameplayCatalog recipe count mismatch; MapInteractionManifestResolver identity mismatch; MapLoader readiness fixture order/InvalidMatchId; MapManifestCompiler drops supported Resource/CraftBegin/ShelterPlace interaction intents; MapResourceDefinitionCompiler context failure.
+- Agent 4: MatchSnapshotPublisher safe immutable spatial value-types failure; publication/provider tests blocked by BindableEvent/StringValue.
+- Agent 7: MatchBackend per-player failed-teleport retry-to-same-reserved-server assertion still fails; repository/return tests include unsupported fake DataStoreGetOptions/BindableEvent cases.
+- Emulator blockers: 19 unsupported fake Instance class cases and 4 scheduler/yield cases. These are blocked, not passes.
+
+The detailed machine-readable summary and per-script logs remain in artifact 18041868199. Owning specialists were notified on PRs #66, #71, #78, #79 and #80. Do not blanket-classify all failures as product defects or all as emulator limitations.
+
+### Current branch dependency evidence
+
+The latest comparisons against Agent 1 PR #69 head show:
+- Agent 3 #79: 76 ahead / 105 behind; shared map/compiler files overlap.
+- Agent 6 #81: 32 ahead / 44 behind; shared factory/readiness/security files overlap; GitHub still reports non-mergeable.
+- Agent 5 #78: 3 ahead / 32 behind; its QA tooling has already been ported into #69 via merged PR #83; original branch remains evidence.
+- Agent 4 #71: 123 ahead / 412 behind; client/publisher files overlap.
+- Agent 2 #66: 442 ahead / 451 behind; extensive Threat/results/service overlap.
+- Agent 7 #80: 51 ahead / 578 behind; MatchBackend, MatchRecordRepository, MatchResults, PlayerData, Return and Reward modules overlap.
+- Agent 8 #73: 32 ahead / 831 behind; EscapeCoordinator, MapLoader, ObjectiveService, Return and lobby modules overlap. No CI run was returned for #73; its PR body states Studio stress tests and MicroProfiler traces have not been executed.
+
+These branch tips must not be merged wholesale. Agent 1 posted owner-specific reconciliation/QA comments to the relevant PRs. Preserve original branches and selectively port reviewed modules only after contract reconciliation.
+
+### MatchPlace composition remains intentionally blocked
+
+The current Agent 1 branch's `MatchPlaceBootstrap.server.lua` still declares but does not construct MatchService, MatchRuntimeService, MatchSnapshotPublisher, MatchResultsService, RewardService, ReturnToHubCoordinator or GameplayRuntimeService. `MatchPlaceStartupCoordinator` therefore rejects the missing required composition set before starting MatchArrivalService. This is an intentional fail-closed safety boundary, documented by Research/111 and conflict C13; it is not a production-ready composition root.
+
+Do not fabricate:
+- LobbyPlaceId/MatchPlaceId;
+- MatchResults store/schema/claim lease;
+- RewardPolicy values or definition version;
+- DisconnectPolicy/SurvivorVictoryPolicy approval;
+- retry intervals/attempt ceilings;
+- return destination allowlist/continuity policy;
+- Phase B MatchRecord/MapVersionBundle/RosterRevision schema;
+- five map version bundles or RuntimeReady flags.
+
+OD-070/OD-071 remain draft PR claims not present in the current canonical owner register on vault main (OD-001–OD-069). Keep OD-067's approved Survivor-only party eligibility until the owner register is explicitly updated.
+
+### Source-authority conflict requiring owner clarification
+
+The current project instruction describes `enginejank-arch/Afterlife` as the game source repository and `enginejank-arch/obsidian-afterlife` as the knowledge vault. The canonical vault's master rules, project README and source README state that the Obsidian vault contains the canonical executable source and that Afterlife is a derived export/provenance repository. These descriptions are not fully aligned. Until the owner explicitly reconciles the authority direction, keep Afterlife implementation work on reviewable draft branches and do not claim a source change is canonical or sync it into vault main as an approved implementation.
+
+**Override status:** one-time discretionary override remains unused. No master rule was changed.
