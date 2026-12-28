@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `d307e07621ed68668d7c776de6881969d3ddebbc`  
+Current implementation head: `c14d34ab622d76b8c711a2936618800fc788acef`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 184 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 189 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -105,7 +105,7 @@ The latest pass corrected three transport/state issues:
 Additional safety:
 - CombatService now rejects effects/revives while SurvivorState and Combat phase revisions are temporarily inconsistent. Self combat snapshots already fail closed on the same drift.
 - Combat snapshot providers validate finite health bounds, known role/participation states, and active status presentation shape before projection. MatchRemoteProvisioner also rejects duplicate names for approved remotes, not just wrong classes.
-- The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients. Combat health/status is rendered only when its ParticipantStateRevision matches the self SurvivorState StateRevision and both domain phase revisions match the Match HUD. Cached snapshot/notification payloads are recursively frozen.
+- The client shows the invoking player's server-assigned role and hides Survivor-only condition/inventory panels for Threat-role clients. A dedicated read-only Inventory screen lists ItemId/Quantity stacks and carry weight; no equip/use/drop mutations are exposed. Combat health/status is rendered only when its ParticipantStateRevision matches the self SurvivorState StateRevision and both domain phase revisions match the Match HUD. Cached snapshot/notification payloads are recursively frozen.
 - Inventory's initial empty snapshot is now supported at DomainRevision=0 without changing InventoryService. The optional Inventory provider may be registered when its owning service is ready.
 
 ## Immediate blockers
@@ -136,3 +136,10 @@ Zero-based initial revision clarification:
 - MatchNotification DomainRevision remains positive because notifications represent committed domain events.
 - This resolves InventoryService's initial empty snapshot without changing its revision or transaction semantics.
 - Regression tests cover state reducer acceptance, publisher delivery and the self-inventory provider at revision 0.
+
+
+Read-only Inventory screen addition:
+- The HUD inventory summary is now an accessible activation target that opens a dedicated inventory panel.
+- The panel lists all server-projected ItemId/Quantity stacks in a scrolling view, shows carry weight/capacity, and labels the screen read-only.
+- Touch-sized close control, keyboard/gamepad activation and text-scale/high-contrast styling are included.
+- Equip, unequip, use and drop actions remain disabled until their owning transaction contracts are approved.
