@@ -463,3 +463,45 @@ The existing Studio generator and visual dressing scripts are greybox/prototype 
 - Keep every map and the MatchPlace five-map gate fail-closed until all production requirements genuinely pass.
 
 **Evidence classification:** Branch created; source changes committed; tests authored/updated; tests not executed; production maps not delivered; Studio evidence none; human playtest evidence none; no map marked RuntimeReady.
+
+
+## Agent 3 follow-up — authoring artifacts and validation report
+
+**Source branch head at this update:** `agent3/five-map-production-content`  
+**Validation report:** `Design/FiveMapProductionContentValidationReport.md` in the Afterlife repository.  
+**Evidence state remains:** source authored/committed; no Studio execution, production map delivery, runtime pass or human playtest.
+
+### Carried-forward authoring artifacts
+
+The Agent 3 branch now carries the five latest PR #21 design-only YAML manifests, the map template authoring contract, the greybox review checklist, and the existing Studio greybox generator, semantic validator, visual pass and README. The YAML files are not runtime-loaded by the current MatchPlace compiler; they remain authoring source documents and must be reconciled with the active runtime catalog projection.
+
+The authoring contract prose was corrected to list the eleven canonical spawn IDs per map rather than the two stale example candidates. Its server template hierarchy uses `ServerStorage/AfterlifeMaps`.
+
+### Additional validation improvement
+
+The Studio greybox validator now checks the exact canonical spawn-name set for every map, not merely eleven unique BaseParts. It reports noncanonical, duplicate, or missing spawn markers. This validator has been authored but has not been executed in Roblox Studio.
+
+### Updated source commit history
+
+In addition to the four source-contract commits listed above:
+- `db11ece21c256cc11e61172db0e33c3e1c0f8b6a` — carry forward the latest Hollow Forest manifest.
+- `c535f7f3fb6b9b001847e1a10bfef9550d373856` — carry forward the latest Forgotten Valley manifest.
+- `215520762e29d7f7215cad6658dfee579d098624` — add the latest Rookery Fairgrounds manifest.
+- `67044dfb93c89fb987203dfcc5e62ca7eca07858` — add the latest Ashglass Foundry manifest.
+- `cf9a3e56d714a4dd235e1d82beb79e53e4771ef9` — add the latest Cinderline Ridge manifest.
+- `66d92903af7af3d8c89502463c98bb0653adedd2` — carry forward and correct the map authoring contract.
+- `0f88348d0d46257f281a39964efc6b9af5f3e11e` — carry forward the greybox review checklist.
+- `16823a1d1514940c4d6d344e1c51ef682b1ad23f` — carry forward the greybox generator.
+- `ec10eafab1233d8612fed507f9fb5c187ab03fd3` — carry forward the semantic validator.
+- `29bb484ecea04949ca32007f28c2f7f217ca951e` — carry forward the visual dressing pass.
+- `b87d32e9fcebf0e0ab7b18ad9faa4335d75cb331` — carry forward the Studio workflow README.
+- `d5ab44d18e00b1e4902d092ae9c784bc29c1836a` — add exact canonical spawn-name validation to the Studio validator.
+- `9d6a702fb7697c5b37f72f83ae5719548bca607a` — add the source validation report and explicit blocker register.
+
+### Asset evidence clarification
+
+The refreshed Obsidian repository tree contains no binary model, texture, image, or audio assets (`.rbxm`, `.rbxmx`, `.fbx`, `.obj`, `.blend`, `.glb`, `.gltf`, image or audio files). The named generated asset-pack records are documentation/specifications, not delivered Studio assets. No production model pack can currently be imported from the inspected repositories.
+
+### Remaining owner actions
+
+The next implementation tranche is actual Studio geometry and gameplay binding, followed by in-Studio physical traversal and 1v1/full-roster validation. Geometry, objective values, resource recovery, shelter placement, hazard envelopes, audio/visual assets and version bundles remain unapproved or unresolved. Keep every map fail-closed until Studio evidence and the relevant shared-service owners' approvals are recorded.
