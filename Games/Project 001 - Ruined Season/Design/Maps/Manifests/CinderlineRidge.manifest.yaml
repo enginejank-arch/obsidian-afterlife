@@ -195,12 +195,20 @@ shelterZones:
   - zoneId: CR_SHELTER_CAMPGROUND
     regionId: CR_CAMPGROUND_SHELTER
     candidateAllowedBuildables: [KIT_SMOKE_FILTER, KIT_WATER_HOSE, KIT_REINFORCED_SHELTER]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_SMOKE_FILTER, KIT_WATER_HOSE, KIT_REINFORCED_SHELTER, KIT_EMERGENCY_BEACON]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
   - zoneId: CR_SHELTER_RANGER
     regionId: CR_RANGER_STATION
     candidateAllowedBuildables: [KIT_SMOKE_FILTER, KIT_EMERGENCY_BEACON]
+    candidateBuildableCatalogStatus: UnresolvedCandidateIds
+    candidateBuildableCatalogComplete: false
+    unresolvedCandidateBuildables: [KIT_SMOKE_FILTER, KIT_WATER_HOSE, KIT_REINFORCED_SHELTER, KIT_EMERGENCY_BEACON]
+    gameplayCatalogStatus: OwnerReviewRequired
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
