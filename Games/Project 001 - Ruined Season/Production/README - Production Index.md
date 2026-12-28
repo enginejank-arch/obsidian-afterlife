@@ -73,3 +73,7 @@ These are production handoffs, not evidence that binary assets, rigs, clips, upl
 
 ## Global matchmaking and MatchPlace client integration research
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] — current source-to-vault reconciliation for durable queue admission, missing queue worker/dispatch path, role/map gates, MatchPlace handoff, client project mapping and remote/HUD state contract.
+
+
+## Queue worker and dispatch branch reconciliation
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] — detailed branch/version truth for the existing v5 worker prototype versus the newer party-aware schema-v2 implementation, verified CI evidence, transfer completion/retry risks and the correct v2 implementation target.
