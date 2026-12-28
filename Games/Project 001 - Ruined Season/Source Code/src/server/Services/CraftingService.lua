@@ -356,7 +356,8 @@ function CraftingService:GetReadiness(matchId: string)
 	end
 	local count = 0
 	for _ in pairs(self._catalog) do count += 1 end
-	return { Ready = true, MatchId = self._matchId, MapId = self._context.MapId, RecipeCount = count }
+	return { Ready = count > 0, MatchId = self._matchId, MapId = self._context.MapId, RecipeCount = count,
+		Reason = if count > 0 then nil else "RecipeCatalogEmpty" }
 end
 
 function CraftingService:DestroyMatch(matchId: string, reason: string)

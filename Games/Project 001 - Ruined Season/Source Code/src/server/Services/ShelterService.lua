@@ -372,11 +372,10 @@ function ShelterService:GetReadiness(matchId: string)
 	if not self._initialized or self._destroyed or matchId ~= self._matchId then
 		return { Ready = false, Reason = "NotInitialized" }
 	end
-	return { Ready = true, MatchId = self._matchId, BuildableCount = (function()
-		local count = 0
-		for _ in pairs(self._definitions) do count += 1 end
-		return count
-	end)() }
+	local count = 0
+	for _ in pairs(self._definitions) do count += 1 end
+	return { Ready = count > 0, MatchId = self._matchId, BuildableCount = count,
+		Reason = if count > 0 then nil else "BuildableCatalogEmpty" }
 end
 
 function ShelterService:DestroyMatch(matchId: string, reason: string)

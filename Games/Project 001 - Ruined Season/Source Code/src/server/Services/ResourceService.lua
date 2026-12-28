@@ -51,22 +51,31 @@ function ResourceService:Initialize(matchContext: any, mapContext: any, definiti
 	if typeof(matchContext) ~= "table" or matchContext.MatchId ~= self._matchId
 		or typeof(matchContext.MapId) ~= "string" or typeof(matchContext.MapVersion) ~= "string"
 		or typeof(mapContext) ~= "table" or typeof(mapContext.Model) ~= "Instance"
-		or typeof(definitions) ~= "table" then
+		or typeof(mapContext.ResourceSpawns) ~= "Instance" or typeof(definitions) ~= "table" then
 		return false, nil, "InvalidResourceContext"
 	end
 	local nodes = {}
+	local activeFolder = mapContext.Model:FindFirstChild("ResourceNodes")
+	if activeFolder == nil then
+		activeFolder = Instance.new("Folder")
+		activeFolder.Name = "ResourceNodes"
+		activeFolder.Parent = mapContext.Model
+	end
+	if not activeFolder:IsA("Folder") then return false, nil, "ResourceNodesFolderInvalid" end
 	for _, definition in ipairs(definitions) do
 		if typeof(definition) ~= "table" or not validId(definition.NodeInstanceId)
 			or typeof(definition.ItemId) ~= "string" or not isPositiveInteger(definition.Quantity)
 			or typeof(definition.Instance) ~= "Instance"
 			or not definition.Instance:IsA("BasePart")
-			or not definition.Instance:IsDescendantOf(mapContext.Model)
+			or not definition.Instance:IsDescendantOf(mapContext.ResourceSpawns)
 			or nodes[definition.NodeInstanceId] ~= nil then
 			return false, nil, "InvalidResourceNodeDefinition"
 		end
+		local activeInstance = definition.Instance:Clone()
+		activeInstance.Parent = activeFolder
 		nodes[definition.NodeInstanceId] = {
 			NodeInstanceId = definition.NodeInstanceId, ItemId = definition.ItemId,
-			Quantity = definition.Quantity, Instance = definition.Instance,
+			Quantity = definition.Quantity, Instance = activeInstance,
 			RequiredTool = definition.RequiredTool, RespawnPolicy = definition.RespawnPolicy or "Never",
 			RespawnDelaySeconds = definition.RespawnDelaySeconds,
 			Generation = 1, Revision = 0, State = if definition.Enabled == false then "Disabled" else "Available",
@@ -121,6 +130,9 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 	end
 	local node = self._nodes[nodeInstanceId]
 	if node == nil then return "Rejected", nil, "ResourceNodeNotFound" end
+	if node.Instance.Parent == nil or not node.Instance:IsDescendantOf(self._context.Model) then
+		return "Rejected", self:_snapshot(node), "ResourceNodeInstanceUnavailable"
+	end
 	if node.State ~= "Available" then return "Rejected", self:_snapshot(node), "ResourceNodeUnavailable" end
 	if self._validateCollector ~= nil then
 		local ok, reason = self._validateCollector(player, node)
@@ -235,7 +247,8 @@ function ResourceService:GetReadiness(matchId: string)
 	end
 	local count = 0
 	for _ in pairs(self._nodes) do count += 1 end
-	return { Ready = true, MatchId = self._matchId, MapId = self._context.MapId, NodeCount = count }
+	return { Ready = count > 0, MatchId = self._matchId, MapId = self._context.MapId, NodeCount = count,
+		Reason = if count > 0 then nil else "ResourceCatalogEmpty" }
 end
 
 function ResourceService:DestroyMatch(matchId: string, reason: string)

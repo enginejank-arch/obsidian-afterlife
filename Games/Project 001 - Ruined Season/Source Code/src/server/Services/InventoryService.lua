@@ -427,6 +427,27 @@ function InventoryService:UseItem(player: any, uniqueId: string)
 	return false, safeSnapshot(inventory), "UseEffectHandlerUnavailable"
 end
 
+function InventoryService:TransferItem(fromPlayer: any, toPlayer: any, itemId: string, quantity: number)
+	-- OD-028 keeps player-to-player transfers disabled until a separately approved
+	-- transfer policy and complete two-inventory commit contract are integrated.
+	return false, nil, "ItemTransferDisabledByOD028"
+end
+
+function InventoryService:GetReadiness(matchId: string)
+	if self._destroyed or matchId ~= self._matchId then return { Ready = false, Reason = "ServiceUnavailable" } end
+	local count = 0
+	for _ in pairs(self._definitions) do count += 1 end
+	return { Ready = count > 0, MatchId = self._matchId, ItemDefinitionCount = count,
+		Reason = if count > 0 then nil else "ItemCatalogEmpty" }
+end
+
+function InventoryService:DestroyMatch(matchId: string, reason: string)
+	if matchId ~= self._matchId then return false, "MatchIdMismatch" end
+	table.clear(self._inventories)
+	table.clear(self._ledgers)
+	return true, nil
+end
+
 function InventoryService:Destroy()
 	if self._destroyed then return true end
 	self._destroyed = true
