@@ -2,7 +2,7 @@
 
 **Document ID:** RS-MON-RESEARCH-001  
 **Date:** 2026-12-27  
-**Status:** Research-backed pricing proposal and 114-row owner-inventory crosswalk completed; exact SKU mapping and prices remain subject to Creator Hub verification and owner release approval  
+**Status:** Research-backed 114-row price proposal and OD-070/OD-071 repeatable-copy/trade model documented; Creator Hub verification, source migration and release gates remain open  
 **Authority:** Obsidian vault is canonical. This document supplements the Shop Catalog Proposal, Shop Experience Design, Shop and Monetization Architecture, and 105-Candidate Cosmetic Expansion Tracker.
 
 > **Truth boundary:** This is a pricing and monetization recommendation, not approval to activate commerce. It does not change Product IDs, grant definitions, catalog activation, or `CommerceEnabled`. Existing placeholder names, prices and IDs must be reconciled from the owner-supplied source before SKU-level edits.
@@ -15,9 +15,10 @@ Recommended commercial posture:
 
 - Free-to-play core experience; all maps, roles, objectives, counterplay, progression access and essential social functions remain available without purchase.
 - Paid inventory is expression-only: Survivor outfits, Threat presentation cosmetics, lobby emotes and profile banners.
-- Permanent cosmetics should use a one-time durable entitlement model. Roblox Passes are the leading candidate for permanent one-time entitlements; validate each supplied SKU's existing product type before mapping.
-- Developer Products are not the default for permanent cosmetics. Reserve them for a later, explicitly approved repeatable product use case.
-- No premium currency, paid random rewards, loot boxes, gameplay power, paid consumables, subscriptions or trading in V1.
+- The 114 supplied SKU IDs are owner-intended repeatable Developer Products, pending exact Creator Hub verification. Each unique receipt grants one individual copy; repeated purchases are allowed.
+- These SKUs are not permanent Game Pass entitlements. Do not route the catalog through pass ownership or AlreadyOwned checks.
+- Paid copies may be gifted/traded to eligible Roblox friends under PolicyService and applicable regional-price safeguards. Transfers move an existing CopyId; they do not mint a second copy.
+- No premium currency, paid random rewards, loot boxes, gameplay power, paid consumables, subscriptions, off-platform settlement or cash-convertible trade.
 - Price presentation must be platform-derived and dynamic. Never hard-code a Robux amount into the client UI.
 - Keep the 105 candidates as the creative pipeline. Curate a smaller launch assortment, then expand based on production quality, player demand and analytics.
 
@@ -73,24 +74,27 @@ Managed Pricing can set regional prices using purchasing power, exchange rates a
 Implementation consequences:
 - Display the current player-specific platform price, not a cached global amount.
 - Do not promise a fixed regional price in marketing copy.
-- If future trading or gifting is ever introduced, assess price-level abuse and the `GetUsersPriceLevelsAsync` protections first. Trading remains excluded from V1.
+- Trading/gifting is now owner-approved under OD-070 but remains release-gated. If Managed Pricing is enabled, obtain fresh `GetUsersPriceLevelsAsync` values at final confirmation: gift sender level >= recipient; item-for-item trade requires equal levels. Do not cache levels across sessions. A failed or missing lookup blocks transfer.
 
 Official reference:
 - https://create.roblox.com/docs/production/monetization/regional-pricing
 
 ### 3.3 Passes versus Developer Products
 
-Roblox describes Passes as one-time purchases for permanent privileges or items, while Developer Products are repeatable purchases. For Ruined Season's durable cosmetic ownership, a Pass is the more natural default candidate. The exact mapping must still respect the supplied IDs and their actual Creator Hub type.
+Roblox describes Passes as one-time purchases for permanent privileges/items and Developer Products as repeatable purchases. OD-070 selects copy-based repeatable Developer Products for this cosmetic catalog. Every supplied ID still requires Creator Hub verification; if an ID resolves as a Pass, stop that row and report it rather than converting it.
 
 Implementation consequences:
-- Do not silently convert a supplied Developer Product ID into a Pass ID or vice versa.
-- Do not make a permanent cosmetic accidentally repeat-purchasable.
-- Preserve old IDs and receipt recovery mappings even when a listing is retired.
-- Every purchase must resolve to an exact, versioned grant.
+- Verify every supplied ID as a Developer Product in the correct experience.
+- Every unique PurchaseId grants exactly one CopyId; new receipts for the same ProductId add copies; receipt replay adds none.
+- Remove the AlreadyOwned purchase blocker. The profile schema must model multiple copies, not a Boolean CosmeticId entitlement.
+- Preserve old ProductIds and receipt recovery mappings even when a listing is retired.
+- Every copy resolves to an exact, versioned grant.
+- Do not grant from client purchase-finished events; receipt success is acknowledged only after the durable grant.
 
 Official references:
 - https://create.roblox.com/docs/production/monetization/passes
 - https://create.roblox.com/docs/production/monetization/developer-products
+
 
 ### 3.4 Analytics and monetization health
 
@@ -122,15 +126,15 @@ Official references:
 
 ## 4. Proposed Ruined Season price architecture
 
-The following are **initial target bands for research and owner review**. A first-pass 114-row crosswalk has now assigned proposed default prices, but these are not live prices or verified Creator Hub listing settings. Final approval must account for actual asset scope, visual quality, rig complexity, production cost, compatibility and the existing product type.
+The current 114-row crosswalk has assigned proposed default prices for repeatable, transferable copies. These remain owner-review defaults, not live Creator Hub settings. Survivor outfit and Threat presentation copies may be consumed on authoritative death; stored duplicates remain. Final approval must account for actual asset scope, visual quality, rig complexity, production cost, compatibility and the verified Developer Product listing.
 
 | Product family | Initial target band (Robux) | Pricing logic |
 |---|---:|---|
 | Profile banners | 29–49 | Low-friction entry item; static 2D identity expression |
 | Lobby emotes | 49–89 | Low-to-mid tier; animation quality, polish and loop complexity matter |
-| Survivor outfits | 99–179 | Durable full-look value; price according to authored geometry/material scope, not just a recolor |
-| Threat cosmetics — character Threats | 179–249 | Premium authored presentation for Warden, Bellman and Breaker; maintain gameplay readability |
-| Threat cosmetics — environmental Threats | 129–199 | Price by coherent environmental presentation package and QA scope; Tempest/Wildfire are not character skins |
+| Survivor outfits | 39–79 | Replaceable copy stock; one equipped/reserved copy can be consumed on authoritative death, while stored duplicates remain |
+| Threat cosmetics — character Threats | 79–99 | Premium but repeatable role-expression copies; one reserved copy is at risk on authoritative Threat death |
+| Threat cosmetics — environmental Threats | 59–89 | Repeatable environmental presentation package; Tempest/Wildfire are not character skins and have no invented death trigger |
 | Fixed-content bundles | 10–15% below the sum of individually listed contents | Only where contents are final, explicit, and the comparison is genuine; no automatic discount promise if platform behavior cannot support it |
 
 ### Price-point ladder
@@ -139,7 +143,7 @@ Prefer a small, understandable set of price points rather than dozens of arbitra
 
 **29 / 39 / 49 / 59 / 69 / 79 / 89 / 99 / 129 / 149 / 179 / 199 / 229 / 249 Robux**
 
-Use the lowest tiers for banners and simple emotes, the middle tiers for high-quality outfits and more involved emotes, and the upper tiers only for exceptional, clearly differentiated Threat presentation or fixed-content bundles. Avoid pricing a simple recolor like a bespoke model or complex environmental package.
+Use the lowest tiers for banners and simple emotes, the middle tiers for Survivor outfit replacement copies and more involved emotes, and the upper tiers for the most authored Threat presentations. The lower outfit/Threat bands reflect that one equipped copy can be consumed on death; they are not per-match rental prices. Avoid pricing a simple recolor like a bespoke model or complex environmental package.
 
 The bands intentionally overlap. Asset scope and audience evidence—not category labels alone—determine the final price.
 
@@ -205,10 +209,10 @@ The commercial proposition is identity, expression and collectability—not comp
 
 ### Phase B — Prelaunch
 - Verify every asset and its provenance.
-- Confirm the exact grant and permanent ownership behavior.
-- Verify product type and real Creator Hub ID.
+- Confirm one-copy-per-receipt grant, CopyId persistence and repeat purchase behavior.
+- Verify Developer Product type, exact listing and correct Creator Hub ID.
 - Confirm current platform price retrieval in the UI.
-- Run purchase sandbox, receipt replay, duplicate purchase, already-owned, cancellation, pending receipt, reconnect and multi-server recovery tests.
+- Run purchase sandbox, same ProductId/multiple PurchaseId, receipt replay, changed-payload conflict, cancellation, pending receipt, reconnect and multi-server recovery tests. Test profile schema migration and rollback.
 - Keep the global commerce kill switch off until every gate passes.
 
 ### Phase C — Early live operation
@@ -227,14 +231,14 @@ The commercial proposition is identity, expression and collectability—not comp
 
 ## 9. Owner-supplied placeholder reconciliation contract
 
-The owner inventory has now been received and a 114-row crosswalk created. Preserve these fields for each row and keep unresolved evidence explicit:
+The owner inventory has been received and the 114-row crosswalk is complete as a provisional name/price/ID proposal. Preserve these fields for each row and keep unresolved evidence explicit:
 
 | Field | Handling |
 |---|---|
 | Original placeholder name | Preserve verbatim as source input |
 | Original displayed price | Preserve verbatim; do not assume it is approved |
 | Original Product ID | Preserve verbatim; never fabricate or rewrite |
-| Actual Roblox product type | Verify Pass vs Developer Product |
+| Actual Roblox product type | Owner intends Developer Product for all 114 rows; verify exact listing, type and correct experience in Creator Hub |
 | Stable CosmeticId / SKU key | Map to the vault's stable identity |
 | Candidate ID | Map to the 105-candidate pool where applicable |
 | Final display name | Recommend only where needed; retain original mapping |
@@ -254,7 +258,10 @@ A price recommendation is not a release authorization. No SKU can become Active 
 - [ ] Real platform Product ID and product type are verified in Creator Hub.
 - [ ] Asset, rights/provenance and compatibility are approved.
 - [ ] Stable CosmeticId and exact versioned grant definition exist.
-- [ ] Durable entitlement / receipt processing and replay recovery pass tests.
+- [ ] Durable one-copy receipt grant, copy inventory schema-v3 migration and replay recovery pass tests.
+- [ ] Match reservation/death-consumption/survival-return and duplicate recovery pass tests.
+- [ ] Gift/trade PolicyService, price-level checks, TransferId escrow/commit/delivery and recovery pass tests.
+- [ ] Passive invite, optional Pending inbox, mutual five-second countdown, cancellation and dual-client UI pass tests.
 - [ ] Dynamic price display matches the platform purchase prompt.
 - [ ] Shop copy, bundle contents and discount claims are accurate.
 - [ ] No gameplay advantage or readability degradation exists.
@@ -281,6 +288,36 @@ Until then, retain `CommerceEnabled = false`, empty active product maps and all 
 
 ## Owner placeholder pricing and SKU mapping — 27 December 2026
 
-The owner supplied 114 unique Product ID rows across the original block and a later 14-ID extension. All 114 source prices were 1. The complete row-level proposed price/name/ID crosswalk is maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex's implementation instructions are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]].
+The owner supplied 114 unique Product ID rows across the original block and a later 14-ID extension. All source prices were 1; all Product IDs are preserved. The complete row-level proposed price/name/ID crosswalk is maintained in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex's updated copy/trade/death-loss/MCP implementation instructions are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]].
 
-The proposed mapped catalog contains 32 Survivor outfits, 30 Threat cosmetics, 27 emotes and 25 profile banners. This comprises the 105 existing retained concepts plus nine draft extensions. Five remaining retained banners now have proposed ID mappings. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes source-name alias `name`. The original 100 mapping rows and prices were preserved. The proposed default-price sum across 114 rows is 12,936 Robux; this is catalog value, not a revenue forecast. Product type and Creator Hub listing identity remain unverified. The nine extensions are unselected proposals, not owner-approved production or sale items. No live platform prices or game catalog were changed.
+The proposed mapped catalog contains 32 Survivor outfits, 30 Threat cosmetics, 27 emotes and 25 profile banners. This comprises the 105 existing retained concepts plus nine draft extensions. Five remaining retained banners now have proposed ID mappings. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes source-name alias `name`. The original 100 mapping rows and prices were preserved. The revised one-copy-per-SKU default-price sum across 114 rows is **7,086 Robux**; this is catalog value, not a revenue forecast. Owner intent is Developer Product for all 114 IDs; exact Creator Hub type/listing/experience verification remains open. The nine extensions are unselected proposals, not owner-approved production or sale items. No live platform prices or game catalog were changed.
+
+
+
+## Owner-directed commerce and UX correction — OD-070/OD-071
+
+The previous permanent-Pass assumptions and exclusion of trade/gifting are superseded by current owner decisions. Detailed requirements are in [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] and [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]].
+
+### Copy economy
+- The 114 owner-supplied IDs are intended repeatable Developer Products, subject to Creator Hub verification.
+- One unique PurchaseId grants exactly one new CopyId. Repeat purchases of the same SKU are allowed; same PurchaseId replay grants nothing extra.
+- Survivor outfits and Threat presentations are copy-based stock. One equipped/reserved copy is lost on authoritative death; survive/escape returns it. Stored duplicates remain.
+- Emotes and profile banners persist through death.
+- Proposed price bands: Survivor 39–79 R$, Threat 59–99 R$, lobby emotes 49–89 R$, profile banners 29–49 R$.
+- Proposed one-copy-per-SKU total across 114 mapped rows: **7,086 Robux**. This is not expected revenue or a live Creator Hub price update.
+
+### Gifts and trades
+- V1 scope: online friends in the same Waiting Room server; gifts are one-way and trades are item-for-item.
+- PolicyService must report IsPaidItemTradingAllowed true for both participants. If Managed Pricing is enabled, use fresh GetUsersPriceLevelsAsync: gift sender >= recipient; trade requires equal levels. Any error/missing result blocks transfer.
+- Use TransferId, immutable offer revision/fingerprint, escrow, durable commit decision, idempotent delivery and recovery. Do not implement transfer as two uncoordinated profile writes.
+
+### Passive invitations and five-second countdown
+- Invite arrival creates a non-blocking toast with Accept / Decline / Later. It never forces the recipient's menu to open or steals focus.
+- Later/dismiss leaves the request pending in Exchange → Pending until accepted, declined, invalidated or expired.
+- Accepting a request is not accepting the offer. Both players must confirm the exact same OfferRevision and OfferFingerprint.
+- Only then does the server start a five-second countdown. Either player can cancel; any offer/eligibility change cancels or resets it. At zero, the server revalidates and commits. Countdown expiry alone is not success.
+- Clean Shop/Exchange/invite/trade/HUD UI must use the canonical design system and pass touch/gamepad/keyboard, safe-area, latency and two-client testing.
+
+### Implementation status
+The inspected Afterlife branch still uses a Pass/Boolean-ownership model. No copy-aware inventory, death-loss or trade coordinator has been source-implemented or Studio-verified. Follow [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]] for dependency-ordered Codex/Studio MCP execution. Keep CommerceEnabled false until all source, Creator Hub, migration, asset, support and release gates pass.
+
