@@ -692,3 +692,17 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Distortion, animation deformation errors, upload rejection or inconsistent runtime rig behavior.  
 **Control:** Freeze bone/joint transforms (scale 1, rotation 0), root at origin, max four influences per vertex and no Root-joint weights. Validate the exact asset class and rig with representative animations.  
 **Proof:** Export validation report and in-Studio deformation tests across approved clips.
+
+
+### F56 — ObjectivePoint passes existence validation but is bound to the wrong objective/region
+**Cause:** Validator checks only that ObjectiveId and RegionId exist somewhere in the map, rather than proving the point matches its unique interaction/objective/region tuple.
+**Symptom:** A firebreak, ridge-route, evacuation, rescue or beacon prompt advances the water-pump objective at the water-tank region. The IDs all exist, so simple referential checks pass.
+**Confirmed draft example:** PR #21 Cinderline manifest declares six different ObjectivePoint IDs but assigns all six to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK. Its generator has the intended objective-to-region table, while its validator checks existence rather than exact tuple equality.
+**Control:** Generate one canonical point contract from the interaction records. Require exactly one point for each interaction, exact ObjectiveId/RegionId/WorldInstanceId association, correct role/phase/item rule, and no orphan or duplicate references. Validator expected values must come from the compiled manifest.
+**Proof:** Mutate any point to a different valid objective or valid region; semantic validation must fail even though every referenced ID still exists.
+
+### F57 — Draft controller proposal is represented as implemented UI
+**Cause:** Codex reads the Disaster Controller Strategic Command Deck proposal and reports ControllerAnchor camera, HUD and bounded navigation as complete.
+**Symptom:** Tempest/Wildfire player still has no implemented camera, UI payload, input handling, reset/rejoin or cleanup despite a design proposal.
+**Control:** Label the PR #21 command deck as proposed only. Track owner approval, code implementation and Studio verification as separate gates.
+**Proof:** Exact client source, server payload and Studio device tests exist for the approved design before the controller experience is marked implemented.
