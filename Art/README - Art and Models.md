@@ -62,3 +62,13 @@ The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library
 
 ## Threat and disaster visual bibles
 - [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] — central index for all five V1 Threat design and art bibles.
+
+
+## Agent 06 visual production reconciliation — 28 December 2026
+
+- [[Art/Production/2026-12-28 Agent06 Visual Asset Reconciliation and Production Backlog]] — cross-map asset evidence, lifecycle truth, production waves and acceptance gates.
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Visual Production Specification]] — map landmark families, Monster silhouette separation and Disaster environmental cue grammar.
+- [[Art/Production/2026-12-28 Agent06 Five-Map Threat Presentation Prototype Specification]] — static prototype scope for Warden, Bellman, Breaker, Tempest and Wildfire.
+- [[Art/Production/2026-12-28 Agent06 Animation SVG Concept Source Technical Audit]] and [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] — 38-file source audit and SHA inventory.
+
+All new Agent 06 concepts remain proposals/prototypes until per-asset approval, rights/provenance review, technical acceptance and integration evidence are recorded.
