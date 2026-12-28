@@ -192,3 +192,17 @@ The newer PR #40 ThreatAbilityCatalog/ThreatService draft replaces the earlier s
 Threat success cues must wait for confirmed owner-runtime result, never the pre-commit state. The server event bridge must add EventId/RequestRevision and sanitize recipients. BindableEvent is internal-only and does not cross the client/server boundary. Use reliable RemoteEvent for discrete critical ability transitions after server authorization; do not use UnreliableRemoteEvent for warning/impact/cancel/completion semantics. Keep raw ThreatService snapshots private.
 
 The PR #21 manifests contain wrong ObjectivePoint ObjectiveIds/regions for Rookery, Ashglass and Cinderline. Do not wire objective audio from those point records until the defect audit is resolved and the manifest compiler enforces exact point-to-interaction/objective/region parity.
+
+## Roblox audio import, rights and permissions gate — 27 December 2026
+
+Before any AudioKey can be mapped to a real asset:
+- Confirm legal rights/provenance and current platform moderation status.
+- Confirm the actual Audio asset ID, uploader/owner, audio classification, privacy mode and permission for the exact Afterlife target UniverseId. Audio is not governed by the Asset Privacy toggle for newly created Images/Decals/Meshes; audio access uses its own permission workflow.
+- For imported custom audio, verify single track/stream, supported format (.mp3/.ogg/.wav/.flac), under 20 MB and seven minutes, sample rate at or below 48 kHz, and supported mono/stereo/surround channel layout. Studio transcodes audio; invalid files/headers can fail before an asset exists.
+- A successful upload/transcode is not proof moderation, rights, runtime permission, mix correctness or two-place playback.
+- If assets are privately owned by another collaborator, grant the intended group/game explicitly. Inserting the Sound/AudioPlayer in Studio does not prove the target experience itself has permission.
+- Test asset load and playback on an isolated development universe first. A Restricted audio permission grant to a production game is permanent and cannot be revoked; require owner approval before production grant.
+- Never use zero IDs or unverified placeholders. Keep symbolic AudioKey stable and map to a real ID only after the asset registry record passes permissions and runtime load gates.
+- Missing/denied/removed audio falls back safely. Critical threat audio always has the visual/caption equivalent already defined in the cue contract.
+
+Primary details and source links: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
