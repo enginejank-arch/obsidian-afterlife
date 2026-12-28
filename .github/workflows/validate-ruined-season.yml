@@ -1,0 +1,58 @@
+name: Ruined Season structural validation
+
+on:
+  pull_request:
+    paths:
+      - "AGENTS.md"
+      - "GOALS.md"
+      - "PLANS.md"
+      - "SYSTEM_MAP.md"
+      - "PROJECT_STATUS.md"
+      - "WORKSTREAMS.md"
+      - "INTERFACE_REGISTRY.md"
+      - "RELEASE_ACCEPTANCE.md"
+      - ".agents/skills/**"
+      - "tools/**"
+      - "Games/Project 001 - Ruined Season/Source Code/**"
+      - "Games/Project 001 - Ruined Season/Design/Maps/Manifests/**"
+      - ".github/workflows/validate-ruined-season.yml"
+  push:
+    branches:
+      - main
+      - "codex/**"
+    paths:
+      - "AGENTS.md"
+      - "GOALS.md"
+      - "PLANS.md"
+      - "SYSTEM_MAP.md"
+      - "PROJECT_STATUS.md"
+      - "WORKSTREAMS.md"
+      - "INTERFACE_REGISTRY.md"
+      - "RELEASE_ACCEPTANCE.md"
+      - ".agents/skills/**"
+      - "tools/**"
+      - "Games/Project 001 - Ruined Season/Source Code/**"
+      - "Games/Project 001 - Ruined Season/Design/Maps/Manifests/**"
+      - ".github/workflows/validate-ruined-season.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structural-validation:
+    name: Structural validation (not Studio/runtime)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate harness
+        run: python tools/validate_harness.py
+      - name: Validate project mappings and source presence
+        run: python tools/validate_project.py
+      - name: Validate five-map identity manifests
+        run: python tools/validate_manifests.py
