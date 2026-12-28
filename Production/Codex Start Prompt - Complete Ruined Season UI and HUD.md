@@ -137,3 +137,17 @@ R11–R16 are binding:
 Do not call a failed DataStore response a rollback. Backend writes can have unknown outcomes. Keep the operation pending, read/reconcile authoritative state by operation ID and only then decide whether a retry or compensation is safe. Per-profile mutation order must be preserved.
 
 Use StudioTestService for deterministic multi-client flows and disconnect injection. TestService is Studio playtest-only, not a live production monitor. Device simulation is not physical-device evidence.
+
+
+## Additional mandatory research: client protocol, rendering and production observability
+
+Read [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]] before editing client source.
+
+R17–R21 are binding:
+- R17: yielding network requests never block render/input; stable RequestId/fingerprint; timeout is OutcomeUnknown; preserve existing LobbyRequest until approved migration.
+- R18: persistent UI hierarchy; incremental updates; preserve focus, scroll and text entry; profile churn on low-end mobile.
+- R19: independent collection revisions/catalog versions; reject stale responses; stable IDs and stream-aware map UI across all five maps.
+- R20: audit client replication for hidden state, private transaction data, secrets and server-only code; review restricted-place access.
+- R21: network simulation at 50–150 ms in each direction; privacy-safe production Observability; keep authored, executed, Studio, physical-device and live evidence distinct.
+
+Static source audit found the draft lobby UI calls clearContent() on every render, and its gateway uses yielding InvokeServer(). Treat these as review findings and required follow-ups, not as permission to replace the legacy server protocol without approval. PR #13 is a stacked draft; inspect its exact base/head and current Studio DataModel before implementation.
