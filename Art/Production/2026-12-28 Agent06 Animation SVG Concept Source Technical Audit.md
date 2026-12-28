@@ -18,7 +18,7 @@ All **38 of 38** SVG paths listed by the Animation Prototype Library index were 
 
 The scan is structural only. It does not certify XML rendering across browsers, visual quality, character-rig compatibility, motion timing, accessibility, copyright ownership, creator permissions or production acceptance.
 
-Machine-readable provenance: [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] records all 38 filenames, blob SHAs, source character counts, viewBoxes and vector/animation element counts.
+Machine-readable provenance: [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] records all 38 filenames, blob SHAs, source character counts, viewBoxes, vector/animation element counts and the exact source pack note for each file.
 
 ## 2. Complete source inventory
 
