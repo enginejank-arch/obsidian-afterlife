@@ -127,7 +127,7 @@ The template contract also requires:
 
 Server-only spawn, objective-definition and ability-definition folders are removed from the client-visible map clone. The active map context retains references and the version bundle for server gameplay services.
 
-### 4.3 Objective interaction and individual escape
+### 4.3 Objective graph, interaction and individual escape
 
 The feature branch adds a trusted server interaction adapter. It resolves server-owned map markers and derives progress amount from marker attributes; it validates match/phase, role, living character, distance and line of sight before calling ObjectiveService. Generic objective interaction rejects FinalEscape nodes.
 
@@ -140,7 +140,7 @@ EscapeCoordinator separately validates:
 - living character, distance and line of sight;
 - idempotent individual escape operation.
 
-This preserves the key distinction: completing the final map prerequisite enables extraction; it does not itself mean that any particular Survivor escaped.
+This preserves the key distinction: completing the final map prerequisite enables extraction; it does not itself mean that any particular Survivor escaped. The feature-branch ObjectiveService also counts and validates a single final-escape readiness node and propagates a failed prerequisite to locked dependents. Those graph rules still need manifest-compiler parity and tests for optional branches, multiple dependencies, and failure paths.
 
 ### 4.4 Controller/effect ownership
 
@@ -159,7 +159,7 @@ The architecture is materially more complete than the default branch, but still 
 
 ### P0 — 1v1 end-to-end
 - Test one Survivor plus one human controller from lobby creation through queue/admission, reserved server, profile loading, role assignment, map loading, objective completion, extraction, results and return.
-- No required objective may need simultaneous multi-player contribution.
+- No required objective may need simultaneous multi-player contribution. The inspected ObjectiveService implementation counts distinct lifetime contributors, not necessarily simultaneous contributors; keep every required node at RequiredPlayers=1 and do not label this field as a simultaneous-player gate.
 - Every mandatory resource recipe must have a deterministic alternate/fallback path.
 - Do not add AI controller takeover or extra human controllers without a separate owner decision.
 
