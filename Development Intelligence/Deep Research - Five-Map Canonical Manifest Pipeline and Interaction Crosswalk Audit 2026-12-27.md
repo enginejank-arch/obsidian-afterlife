@@ -273,3 +273,37 @@ Related vault documents:
 - [[Development Intelligence/Codex Start Prompt - Five-Map Runtime Conformance and Implementation]]
 - [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]
 - [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]
+
+
+## 12. Runtime adapter cross-reference — server-owned marker contract
+
+A separate fetch of the runtime-registration branch (implementation/five-map-runtime-registration) confirms that the world marker requirements are not the same as the current YAML or Studio generator contract.
+
+Source snapshots:
+- ObjectiveInteractionAdapter.lua — SHA f0f1616e4bcdbf9642706bf63173d886c9df991e
+- EscapeCoordinator.lua — SHA 7ab7b4fd24ffffd80f7ad99dc4f0c60312ca0d1b
+- ObjectiveService.lua — SHA 57073a284a4096d1ab1ef8a12649620e03801ebb
+
+The current ObjectiveInteractionAdapter:
+- Requires every non-final ObjectivePoint to be a BasePart with ObjectiveId, finite positive ProgressAmount, non-negative InteractionCooldownSeconds and a ProximityPrompt.
+- Rejects FinalEscape markers in ObjectivePoints and requires every non-final objective definition to have at least one bound point.
+- On Prompt.Triggered, checks match phase, Survivor role, live character/humanoid, server-side distance to the marker, line of sight by server raycast and a server-side cooldown before calling ObjectiveService.UpdateProgress.
+- Does not read InteractionId or RegionId from the marker, does not validate the point against a compiled InteractionDefinition, does not validate the marker's anchored/server-owned state, and does not check the prompt's server Enabled property as an explicit condition.
+- It does not establish exact equality between the loaded map version and each point's versioned manifest record.
+
+This has an important implication: the adapter can reject a template if a non-final objective has no point, but it cannot prove that a particular physical point is the correct authored interaction in the correct region. Its minimum adapter schema is not a replacement for the richer compiler crosswalk.
+
+The current EscapeCoordinator:
+- Requires each extraction BasePart to carry ExtractionMarkerId, non-negative InteractionCooldownSeconds and a ProximityPrompt; marker IDs must be unique.
+- On AttemptEscape, checks that the player is in the target match and Survivor role, the match phase permits escape, extraction readiness is committed, the marker exists, the character is alive, distance and server raycast LOS are valid, and the server cooldown has expired.
+- Does not validate the marker's RegionId/ExtractionRegionId against the map definition or compiled manifest. The generated PR #21 extraction marker currently uses the attribute name ExtractionId rather than ExtractionMarkerId and omits InteractionCooldownSeconds, so it does not satisfy this adapter's initialization contract.
+
+Roblox's prompt-security guidance is stronger than merely reading Prompt.Enabled: an exploiter may fire ProximityPrompt events even when Enabled is false on the server, and client-visible prompt properties can be manipulated. Keep the adapter's server-side phase, role, distance, raycast, cooldown and state checks, then add exact map/marker/version authorization and rate limiting. A server Enabled-state check may be a useful additional consistency check, but it is not an authorization substitute.
+
+Relevant source:
+- [ObjectiveInteractionAdapter on runtime-registration branch](https://github.com/enginejank-arch/Afterlife/blob/implementation/five-map-runtime-registration/src/server/Services/ObjectiveInteractionAdapter.lua)
+- [EscapeCoordinator on runtime-registration branch](https://github.com/enginejank-arch/Afterlife/blob/implementation/five-map-runtime-registration/src/server/Services/EscapeCoordinator.lua)
+- [ObjectiveService on runtime-registration branch](https://github.com/enginejank-arch/Afterlife/blob/implementation/five-map-runtime-registration/src/server/Services/ObjectiveService.lua)
+- [Roblox — Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+
+**Codex instruction:** treat the adapter-required attributes as a runtime compatibility floor, not the complete map contract. The canonical compiler must also enforce InteractionId, RegionId, MapId/MapVersion and ExtractionRegionId parity. Do not add guessed ProgressAmount or cooldown values to make a template pass; keep them unresolved until approved.
