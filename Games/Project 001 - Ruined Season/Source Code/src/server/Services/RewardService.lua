@@ -90,6 +90,14 @@ function RewardService.new(dependencies: any)
 	return self
 end
 
+function RewardService:ClearMatchClosureCoordinator(coordinator: any)
+	if self._destroyed then return false, "ServiceUnavailable" end
+	if self._closureCoordinator ~= coordinator then return false, "ClosureCoordinatorMismatch" end
+	self._closureCoordinator = nil
+	self._finalizationContextProvider = nil
+	return true, nil
+end
+
 function RewardService:SetMatchClosureCoordinator(coordinator: any, contextProvider: any)
 	if self._destroyed then return false, "ServiceUnavailable" end
 	if coordinator == nil or typeof(coordinator.FinalizeMatch) ~= "function"
