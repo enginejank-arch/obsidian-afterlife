@@ -56,3 +56,16 @@ The corpus contains six distinct 1,000-entry visual/audio prompt and concept ban
 ## Integrity status
 
 The last documented Research-domain wiki-link pass covered 96/96 substantive root Research documents, 55/55 former-title compatibility stubs and 54/54 Legacy Source Archive Markdown files with zero unresolved or ambiguous wiki-link targets. This is a dated path-resolution result, not a current full-vault semantic, Markdown URL, embed, attachment, metadata, citation-freshness or live-Obsidian certification. See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]] for scope and limitations.
+
+
+## Progression, economy and quests — Ruined Season
+
+- [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]] — newest research synthesis and actual Afterlife branch audit.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — binding project rules for Salvage, cosmetic dual acquisition, XP curve, CareerLevel and Prestige.
+- [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] — exact role-neutral daily board, weekly choice board and persistent Threat specialist contract.
+- [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]] — first-pass balance scenarios plus second-pass adversarial failure review.
+- [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — persistent data ownership, server APIs and transaction invariants.
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Salvage Economy, Progression, Quests and Prestige]] — implementation order, migration and test gates.
+- [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — client presentation and responsive UI contract.
+
+Read the research delta for evidence, the architecture for approved product rules, the quest specification for objective values, and the Codex/API documents for implementation. Do not treat estimated weekly earnings, time-to-prestige or competitor patterns as measured Ruined Season results.
