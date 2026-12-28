@@ -235,3 +235,15 @@ Every map must pass all three graphs:
 A connected abstract route graph does not prove that a door, stair, ramp, ledge, corridor, water crossing or dynamic gate is traversable. Use Studio Navigation Mesh visualization and pathfinding diagnostics as one signal; then walk the routes with actual Survivor/controller rigs, input modes and collision/hazard states. Pathfinding must not become a production gameplay authority or substitute for human traversal QA.
 
 The complete spawn, route, exposure, chokepoint, reprieve, pathfinding and per-map fairness protocol is in [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+
+## 16. Roblox pathfinding and hardware-validation precision
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]] before greybox approval.
+
+- Use Studio Navigation Mesh and Pathfinding Modifier overlays as a physical-topology preflight. Set agent dimensions/jump capability to the relevant rig.
+- Keep abstract region adjacency separate from navmesh reachability and actual Survivor/controller traversal.
+- PathfindingService returns the shortest path by default. PathfindingModifier costs may assist future AI or diagnostic route-cost tests, but do not define human route balance or replace timed traversal.
+- If AI navigation is later added, dynamic route changes must handle Path.Blocked and recompute only when a blockage is ahead of the agent; player traversal still receives separate QA.
+- Streaming can change client-computed path availability. The server owns route and hazard state; client path previews are not proof of objective reachability.
+- Studio device emulation is a layout preflight, not performance sign-off. Capture real low-end phone/tablet frame time, memory, load time, latency and input behavior; run sustained mobile sessions long enough to detect thermal throttling.
