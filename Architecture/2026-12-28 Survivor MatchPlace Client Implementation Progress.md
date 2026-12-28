@@ -6,7 +6,8 @@
 
 ## Current implementation
 
-Game repository: `enginejank-arch/Afterlife`  
+Game repository: `enginejank-arch/Afterlife`
+Current implementation head: `9b28f1a7a709a524899881bd2b5cc22f715d8d80`  
 Branch: `codex/rs-survivor-client-experience`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
@@ -37,8 +38,8 @@ The increment adds:
 ## Verification status
 
 - GitHub reports PR #62 as open draft, based on the exact #37 head SHA.
-- GitHub compare reports 8 commits ahead, 0 behind, with five changed files.
-- No GitHub Actions workflow runs were returned for the PR head.
+- GitHub compare reports 14 commits ahead, 0 behind, with five changed files (the branch includes the #36/#37 parent stack).
+- GitHub combined commit status returned no status entries, and no GitHub Actions workflow runs were returned for the PR head.
 - No Luau test execution, Rojo build, Roblox Studio run, multiplayer session or human playtest has been performed. Test source registration is not evidence of passing tests.
 - PR #62 is reported non-mergeable at creation; it remains stacked on open draft PR #37 and is not ready to merge independently.
 
