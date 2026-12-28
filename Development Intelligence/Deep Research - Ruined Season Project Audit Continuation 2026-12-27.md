@@ -254,3 +254,20 @@ Detailed documents:
 - [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
 
 This pass was static source/PR review and vault documentation. No game source was modified, no PR review/comment was submitted, no manifest defect was patched in the game repository, no Studio code was run, no tests were executed, no audio assets were imported and no map was promoted to RuntimeReady.
+
+
+## Additional compiler finding — PR21 ObjectivePoint data is not represented in the PR40 code projection
+
+A further source cross-check found that the PR #40 branch's MapManifestCatalog code projection includes objective nodes and their dependency graph, but not the richer PR #21 YAML Interactions and ObjectivePoints records. The PR #40 MapManifestCompiler compiles Objectives, HazardZones, Resources, ShelterZones, ThreatAbilities, ProtectedVolumes, SurvivorSpawnCandidates and extraction marker IDs; its compiled output does not contain ObjectivePoints or InteractionDefinitions.
+
+Therefore:
+- Correcting PR #21 YAML ObjectivePoint rows is necessary but insufficient.
+- PR #21 YAML static validation cannot establish that the PR #35/40 code-side compiler has the same point-to-objective/region information.
+- Runtime ObjectiveInteractionAdapter cannot safely depend on a compiled point/interaction crosswalk that is absent from the compiled manifest.
+- Objective audio must not rely on the YAML point data until a single lossless authoring-to-runtime projection carries those same stable IDs.
+
+The current implementation gate must require a versioned compiled ObjectivePoint/InteractionDefinition collection and strict point-ID, objective-ID, interaction-ID, region-ID, optional/required and extraction-region validations. Include a deterministic crosswalk/hash in MatchContext and use that exact same compiled version for ObjectiveService interaction validation and client audio event selection.
+
+Detailed register: [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]] and [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]].
+
+No game source has been patched, no PR review was submitted, and no Studio/compiler test was run during this audit.
