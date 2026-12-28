@@ -22,6 +22,8 @@ function MatchCoordinator.new(dependencies: any)
 	self._backend = dependencies.Backend
 	self._players = dependencies.Players
 	self._config = dependencies.Config
+	self._jobId = dependencies.JobId or game.JobId
+	self._placeId = dependencies.PlaceId or game.PlaceId
 	self._logger = dependencies.Logger
 	self._accepting = {}
 	self._inFlight = {}
@@ -238,6 +240,41 @@ function MatchCoordinator:_completeLobby(lobbyId: string, startToken: string)
 	-- another launch or fabricate a new lobby record.
 	if reason == "LobbyNotFound" then return true, nil end
 	return false, reason or "LobbyCompletionPending"
+end
+
+function MatchCoordinator:BeginCompositeTransfer(matchId: string, sourceGroupSnapshot: any)
+	if not self:_isAvailable() then return false, "CoordinatorUnavailable" end
+	if typeof(matchId) ~= "string" or matchId == "" or typeof(sourceGroupSnapshot) ~= "table"
+		or typeof(sourceGroupSnapshot.GroupId) ~= "string" or sourceGroupSnapshot.GroupId == ""
+		or typeof(sourceGroupSnapshot.StartToken) ~= "string"
+		or sourceGroupSnapshot.SourceJobId ~= self._jobId
+		or sourceGroupSnapshot.SourcePlaceId ~= self._placeId
+		or self._placeId ~= self._config.LobbyPlaceId then
+		return false, "InvalidLocalGroupDispatch"
+	end
+	local key = matchId .. ":" .. sourceGroupSnapshot.GroupId .. ":" .. sourceGroupSnapshot.StartToken
+	if self._inFlight[key] then return true, "Pending" end
+	self._inFlight[key] = true
+	local ok, launched, outcome = pcall(function()
+		return self._backend:LaunchCompositeGroup(matchId, sourceGroupSnapshot)
+	end)
+	self._inFlight[key] = nil
+	if ok and launched then return true, outcome or "Pending" end
+	-- A thrown/uncertain call is acknowledged only when the durable M_ record
+	-- proves that this group has already been claimed. Never replay TeleportAsync
+	-- merely because a source-server call timed out.
+	local reconcileOk, status, summary = pcall(function()
+		return self._backend:ReconcileCompositeTransfer(matchId)
+	end)
+	if reconcileOk and typeof(summary) == "table" and typeof(summary.Groups) == "table" then
+		for _, group in ipairs(summary.Groups) do
+			if group.GroupId == sourceGroupSnapshot.GroupId and group.State ~= "Pending" then
+				return true, "Pending"
+			end
+		end
+	end
+	if not ok then self:_log("CompositeGroupDispatchUncertain", matchId .. ":" .. sourceGroupSnapshot.GroupId) end
+	return false, outcome or (if not ok then "Pending" else "CompositeGroupDispatchRejected")
 end
 
 function MatchCoordinator:BeginTransfer(lobbyId: string, startToken: string, preparedMatch: any, snapshot: any)

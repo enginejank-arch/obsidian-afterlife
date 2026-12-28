@@ -137,7 +137,7 @@ MatchmakingAllocator is the outer cross-match planner. MatchmakingPolicy is the 
 - [x] Per-match MatchmakingPolicy authored on PR #102/#109/#115.
 - [x] Composite transfer V2 primitives authored on PR #93.
 - [x] Durable FormingMatch index and atomic append-to-existing-match repository primitives (PR #119); queue worker orchestration remains pending.
-- [ ] PartyService group-scoped CompositeMatchTransfer/MatchCoordinator adapter.
+- [x] PartyService group-scoped CompositeMatchTransfer/MatchCoordinator adapter and M_<MatchId> repository namespace (PR #120); runtime verification pending.
 - [ ] MatchmakingQueueService worker and WaitingRoomBootstrap wiring.
 - [ ] Cross-server and Roblox Studio verification.
 
