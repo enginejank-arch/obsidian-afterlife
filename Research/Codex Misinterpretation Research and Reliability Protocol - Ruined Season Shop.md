@@ -522,3 +522,16 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 **Symptom:** Forgotten Valley/Tempest or Cinderline Ridge/Wildfire is treated as a physical monster, rejected for missing ThreatSpawn or starts with an invalid controller anchor/mode.
 **Control:** Canonical code enum `EnvironmentController` + `EmbodiedHunter`, explicit YAML enum normalization, mode-conditional template schema, and only place a physical Threat for EmbodiedHunter. Reconcile MapCatalog, MapLoader, DisasterControllerService and authoring contract together.
 **Proof:** Positive/negative template fixtures for all five maps; assert two environmental maps require ControllerAnchor and have no ThreatSpawn; assert three monster maps require ThreatSpawn and have no ControllerAnchor; assert no physical Threat placement occurs for environmental mode.
+
+
+### F44 — Branch-relative compatibility status is treated as canonical map data
+**Cause:** Codex treats `currentMapLoaderRecognizesMapId`, `expectedTemplateFolder` or `manifestCompilerImplemented` as immutable design fields inside each map YAML.
+**Symptom:** Stale "current" values, per-map template-folder drift or a compatibility report that describes the wrong branch.
+**Control:** Move compatibility status to a report stamped with exact source repo/branch/commit and inspection time. Keep template folder as one project-level configuration. Compute unresolved field paths from typed values, not free-form `unresolvedRequiredValues` prose.
+**Proof:** A branch-only code change updates the compatibility report but does not alter the canonical gameplay manifest digest.
+
+### F45 — Readiness-only test is mistaken for positive loader validation
+**Cause:** Codex sees MapLoaderRuntimeReadinessTest passing while all MapCatalog entries are RuntimeReady=false and MapLoader rejects before inspecting the template.
+**Symptom:** Incorrect controller spawn rules, marker schemas or template bundle mismatches remain undetected.
+**Control:** Keep fail-closed test and add injected/fake catalog positive fixtures for EmbodiedHunter and EnvironmentController, full version-bundle mismatch tests and marker/controller adapter tests.
+**Proof:** Tests reach the template-validation and placement branches with valid approved fixtures, plus reject each corrupted field separately.
