@@ -365,3 +365,12 @@ Add these cases to the Studio matrix:
 The vault contains two legacy audio prototypes: ThreatAudioDirector.lua and ObjectiveAudioDirector.lua. Their static findings and required migration gates are recorded in [[Production/Ruined Season Audio Production/Legacy Audio Prototype Audit and Migration Checklist]]. They are documentation-vault prototypes and have not been verified as active runtime modules in the game repository.
 
 Codex must inspect whether either file is referenced by active source before creating or migrating an AudioDirector. Do not copy either prototype unchanged: both use legacy Sound, placeholder IDs and incomplete authority/lifecycle contracts. The Objective prototype also has global progress milestone state and FIFO voice eviction; the Threat prototype has a delayed loop-stop race and multiplicative volume-slider behavior. Resolve these classes of defects in tests before production acceptance.
+
+
+## 21. Gameplay event authority cross-reference
+
+The audio system must consume [[Audio Gameplay Event Contracts and Authority Matrix]]. This is the binding authority for how match, objectives, Threats, disasters, trade, gifts, purchases, item loss, escape and results trigger audio. Audio must not infer success from local UI callbacks or raw client intents.
+
+The Match Client and Remote Protocol uses RequestId, server-generated OperationId, Status and revisioned snapshots. Only committed Succeeded outcomes (or deduplicated AlreadyApplied reconciliation) may trigger success cues. The map manifest defines MapVersion, ObjectiveGraphVersion, AudioProfileId and stable RegionIds. Objective milestones are keyed by ObjectiveId. The 1v1 match baseline requires every required objective to be solo-completable.
+
+Trade countdown audio is server-owned: both parties ready, exact offer revision locked, server countdown active; any invalidation cancels countdown and loop. Purchase success audio waits for server receipt processing and durable grant. Match-item loss on death must not be conflated with permanent account entitlement revocation.
