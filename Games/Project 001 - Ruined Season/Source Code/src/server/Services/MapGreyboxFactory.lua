@@ -207,6 +207,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 end
 
 function MapGreyboxFactory.EnsureTemplates(serverStorage: Instance): (boolean, string?)
+	if not RunService:IsStudio() then return false, "StudioOnly" end
 	if typeof(serverStorage) ~= "Instance" then return false, "InvalidServerStorage" end
 	local root = serverStorage:FindFirstChild("RuinedSeasonMaps")
 	if root == nil then
