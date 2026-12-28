@@ -43,3 +43,9 @@ The root Research corpus remains the canonical evidence source. Move only projec
 
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — market differentiation, two-pillar design rationale, five-map grammar, solo viability, source/runtime gaps and production sequence.
 - [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — candidate player-experience implications and test hypotheses; not approved requirements.
+
+
+## Roblox map implementation research — 28 December 2026
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]] — current Creator Hub synthesis for instance streaming, model streaming, network ownership, CanCollide/CanTouch/CanQuery, OverlapParams, exact versus bounds spatial queries, PathfindingService, collision fidelity and performance.
+- [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]] — current per-map source deficiency ledger and actual Studio verification boundary.
