@@ -527,3 +527,15 @@ A deeper manifest/service audit found additional shared-contract discrepancies; 
 Crosswalk: `Design/FiveMapRuntimeContentCrosswalk.md` in Afterlife. Findings were posted to PR #59 comment 8143903209 and PR #60 comment 8143904784. No shared resource, inventory, crafting, shelter or shop catalog code was changed by Agent 3.
 
 The updated source validation report is at source commit `161e45ea67f1d54e409056e57b31c2d15b67178b`. Source PR #63 now includes this crosswalk/blocker update. The source branch remains a draft and no map is RuntimeReady.
+
+
+### Runtime canonical spawn enforcement
+
+A further runtime gap was found: MapLoader previously required eleven distinct BaseParts but did not verify their names against the compiled manifest's SurvivorSpawnCandidates. Agent 3 has now added fail-closed exact-name validation in MapLoader and updated the template contract test to use canonical names, including rejection coverage for eleven unique but noncanonical names.
+
+- MapLoader exact-name enforcement: `94c4461b1a30df8c9e7e6eb761f8eb2e7a03a079`.
+- Test canonical names and rejection case: `89a7e3e729bd7771e9e9a93234af8d5fa4a46afe`.
+- Test output count correction (10 cases): `625f739d20021abf199d8a0974843f75e901e34a`.
+- PR #35 owner notified in comment 8143930355.
+
+These tests are authored and statically inspected, not executed. The updated source validation report is at `d5ec9e3f8c2234f1fb8f09608c6db702f422a63e`; the source PR #63 includes this change. No map is RuntimeReady.
