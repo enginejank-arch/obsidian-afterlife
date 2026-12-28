@@ -422,3 +422,21 @@ See [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliat
 9. Keep all maps DesignOnly / RuntimeReady=false while any compiler, template, service graph, policy, effect or Studio gate remains open.
 
 **Evidence boundary:** the PR #40 bootstrap, readiness gate, service directory and MatchService/MatchRuntimeService source were inspected. GitHub check-runs returned zero check runs for PR #21, #35 and #40 heads. PR descriptions report static checks/tests authored but not executed in Studio. No live match or Studio runtime result is asserted.
+
+
+## PR #35 / PR #40 source delta — retain improvements, close integration gaps
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+Retain the newer PR #35 MapLoader behavior in the integration target: full nine-field template/catalog version comparison, eleven unique Survivor spawns, EmbodiedHunter/EnvironmentController spawn exclusivity, PrototypeOnly rejection and positive/negative template fixtures. This is a real improvement over the earlier branches; do not rewrite it back to MapVersion-only or unconditional ThreatSpawn logic.
+
+Remaining blockers:
+- PR #35 MapManifestCompiler reads the manually maintained Luau MapManifestCatalog rather than YAML; it omits Interactions, ObjectivePoints and ExtractionRegionId.
+- TrustedInteractionAdapter exists but is not supplied manifest.Interactions and is not injected by the inspected MatchService; MatchService still uses ObjectiveInteractionAdapter.
+- The Objective interaction path does not atomically consume manifest-required item quantities.
+- PR #40 ThreatService is not wired into MatchService or MatchPlaceBootstrap and has no concrete AbilityRuntime implementation in the inspected service tree.
+- ThreatAbilityCatalog uses generic EFFECT_<AbilityId> IDs and TBD profiles rather than approved concrete handler mappings.
+- Cinderline WildfireSpreadService requires FuelLoad, SpreadDelaySeconds and ConnectedRegions on actual HazardZones instances; the compiler/catalog does not emit/apply a complete WildfireRegionSet.
+- MatchPlaceReadinessGate module-presence checks do not prove service composition or runtime Start/Destroy wiring.
+
+Do not mark these closed until one integrated branch contains generated manifest provenance, interaction point crosswalk, atomic item actions, Threat effect runtime, Wildfire region state and recorded Studio evidence.
