@@ -684,3 +684,19 @@ The current API contracts and source code remain the implementation authority. T
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Map Design Completion and Codex Execution Tracker]] — per-map design status, remaining manifest/runtime blockers and ordered Codex gates.
+
+
+# 14. Roblox platform research requirements — mandatory before implementation
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
+
+Codex MUST add these checks to the source-to-requirement traceability matrix:
+1. Streaming-safe interaction markers and prompt lifecycle; no client dependency on a streamed-out target.
+2. Stable InteractionId/MapVersion requests; no arbitrary client Instances, paths or coordinates.
+3. ProximityPrompt exploit handling, server-side range/LOS/role/phase/state validation, server-measured interaction work time and rate limits.
+4. Network ownership and collision-authority policy for every gameplay-relevant movable assembly.
+5. Reliable event/snapshot semantics for critical state; UnreliableRemoteEvent restricted to disposable presentation.
+6. Reduced motion, preferred text/transparency and independent audio categories.
+7. MicroProfiler, streaming minimum-radius traversal, low-end memory/performance and stream-out/revisit evidence.
+
+Before implementation, re-open current Roblox Creator Hub pages linked in the research delta. Documentation can change; record source access date and relevant property/API versions. Do not change Workspace streaming settings, server-authority model or asset streaming mode without profiling the existing game place.
