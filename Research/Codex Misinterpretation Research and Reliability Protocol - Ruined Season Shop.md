@@ -783,3 +783,34 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Ashglass Safety Lights loses its AF_LOCATE_CONTROL_STATION prerequisite because PR #21 changed the optional dependency to empty, while the vault canonical manifest still retains the edge. A local generator/validator pair passes because both copy the newer value.
 **Control:** Compare every design revision against the vault-canonical dossier/manifests and record the owner-approved migration/change decision. Optional dependencies are still gameplay semantics. Do not infer that a PR branch's change is approved because its generator and validator agree.
 **Proof:** A cross-authority change log identifies the prior and new dependency, approved rationale and migrated source hashes before the compiler accepts the new graph.
+
+
+### F69 — Luau projection compiler is described as a YAML manifest compiler
+**Cause:** Codex sees a module named MapManifestCompiler and assumes the five design YAML files are parsed, schema-validated and hashed.
+**Symptom:** YAML point/interaction corrections never reach MapManifestCatalog; the Luau catalog diverges while the compiler reports its own table is valid.
+**Control:** Record actual compiler input and provenance. PR #35/40 MapManifestCompiler reads MapManifestCatalog.Get(mapId), not YAML. Build a host-side YAML pipeline and make Luau projection generated from its normalized IR.
+**Proof:** Change a YAML-only ObjectiveId/RegionId and demonstrate the generated Luau/output digest changes; a direct edit to a generated file fails drift checks.
+
+### F70 — TrustedInteractionAdapter is considered integrated because the module exists
+**Cause:** Codex sees TrustedInteractionAdapter.lua and a readiness gate entry and assumes gameplay interactions use it.
+**Symptom:** MatchService still initializes legacy ObjectiveInteractionAdapter; the compiler supplies no manifest.Interactions; item requirements/fallbacks are not enforced through one atomic operation.
+**Control:** Require compiled Interactions, exact PointId/InteractionId/ObjectiveId/RegionId binding, actual dependency injection into MatchService and an atomic objective/item transaction.
+**Proof:** MatchService composition graph shows the adapter instance initialized for the match; malformed/missing interactions fail before admission; required items are consumed exactly once with idempotent rollback tests.
+
+### F71 — ThreatService module presence is mistaken for an active Threat runtime
+**Cause:** MatchPlaceReadinessGate checks that ThreatService/ThreatAbilityCatalog modules exist and Codex treats that as service composition.
+**Symptom:** MatchService still uses MonsterControllerService/DisasterControllerService, MatchPlaceBootstrap never constructs ThreatService, and no concrete AbilityRuntime exists.
+**Control:** Verify constructor dependencies, event/request wiring, per-match initialize, Start, Destroy and shutdown ownership. Implement the six-method AbilityRuntime adapter and route approved effects to actual domain owners.
+**Proof:** A live 1v1 match sends an ability request through ThreatService, receives a real server telegraph/effect result, and cleans up through match shutdown; unit tests with fake runtime do not satisfy this gate.
+
+### F72 — Generic EFFECT_AbilityId is treated as a real effect handler
+**Cause:** Codex assumes ThreatAbilityCatalog's generated `EFFECT_<AbilityId>` identifier resolves to a registered Monster/Disaster/Combat effect.
+**Symptom:** The catalog appears to contain 21 entries but effect runtime cannot find a concrete handler or target asset.
+**Control:** Explicit one-to-one approved EffectDefinitionId mapping to a real effect owner/catalog, plus EffectAssetContract and GameplayConsequenceContract. Do not infer by prefix or similar wording.
+**Proof:** Every enabled ability resolves through the concrete AbilityRuntime to one versioned server effect handler and its authored target assets.
+
+### F73 — Wildfire region data is assumed to come from the generic hazard catalog
+**Cause:** Codex sees three Cinderline FuelRegion/Firebreak records in MapManifestCatalog and assumes this supplies WildfireSpreadService.
+**Symptom:** Service initialization rejects world HazardZones instances because FuelLoad, SpreadDelaySeconds or ConnectedRegions are missing; FirebreakActive catalog field is never applied to an actual region state.
+**Control:** Separate versioned WildfireRegionSet and compile/apply it to the exact map template instances. Use one authoritative FirebreakRegionState writer; ordinary player routes are not fire spread adjacency.
+**Proof:** Every Cinderline hazard region passes spread schema; every neighbor resolves; firebreak clearance changes the same server-owned region state consumed by spread and ignition.
