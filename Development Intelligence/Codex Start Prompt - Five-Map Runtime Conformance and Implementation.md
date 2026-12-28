@@ -389,3 +389,16 @@ Do not generalize older MapVersion-only MapLoader findings to the PR #35/40 bran
 
 
 **Threat presentation transport gate:** PR #40's ThreatService exposes request/status/snapshot methods, but the inspected source tree has no Threat-specific client controller or RemoteEvent publisher for ability transitions. Do not treat the server catalog/orchestrator as a completed HUD. Define a versioned server snapshot/transition payload with match/map version, request/event identity and revision ordering; implement the bridge and client controller, including recovery/polling, keyboard/gamepad/touch, accessibility, camera/staging and cleanup. The PR #21 command-deck proposal is not client implementation.
+
+
+## Related PR branch isolation
+
+Before borrowing new source, read section 13 of [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]].
+
+- PR #46 extends PR #40 with MatchRuntimeService/results/reward/disconnect policies but does not change MatchPlaceBootstrap; the composition root remains open.
+- PR #50 is a composition contract document only.
+- PR #53 changes the all-five-map readiness gate on a separate base; do not assume it is in PR #46/#40.
+- PR #54 is main-based and adds an anchored/queryable/Enabled/rate-limited ObjectiveInteractionAdapter plus atomic InventoryService. It deliberately rejects required-item markers until a transaction adapter is composed, does not inject InventoryService and does not atomically commit ObjectiveService progress.
+- PR #41 is closed/unmerged and is not an active integration target.
+
+Build one explicit integration branch. Preserve PR #54's fail-closed interaction security principles, but reconcile its Afterlife* marker schema and transaction API with the canonical five-map manifest/compiler before porting.
