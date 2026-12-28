@@ -5,8 +5,8 @@
 local Config = {
 	-- OD-060/OD-066: approved social-lobby and standard-match capacity contracts.
 	-- Every match has exactly one human Threat Controller and 1–11 Survivors.
-	LobbyMatchMinimumPlayers = 1,
-	LobbyMatchMaximumPlayers = 24,
+	LobbyMinimumPlayers = 1,
+	LobbyMaximumPlayers = 24,
 	MatchMinimumPlayers = 2,
 	PreferredPlayers = 12,
 	MatchMaximumPlayers = 12,
@@ -100,8 +100,8 @@ function Config.Validate(config: any?): (boolean, string?)
 	local value = config or Config
 	if typeof(value) ~= "table" then return false, "InvalidConfig" end
 	local numericFields = {
-		"LobbyMatchMinimumPlayers",
-		"LobbyMatchMaximumPlayers",
+		"LobbyMinimumPlayers",
+		"LobbyMaximumPlayers",
 		"MatchMinimumPlayers",
 		"PreferredPlayers",
 		"MatchMaximumPlayers",
@@ -118,7 +118,7 @@ function Config.Validate(config: any?): (boolean, string?)
 		end
 	end
 	-- OD-060/OD-066 are fixed owner-approved capacity contracts.
-	if value.LobbyMatchMinimumPlayers ~= 1 or value.LobbyMatchMaximumPlayers ~= 24 then
+	if value.LobbyMinimumPlayers ~= 1 or value.LobbyMaximumPlayers ~= 24 then
 		return false, "InvalidLobbyCapacityBounds"
 	end
 	if value.MatchMinimumPlayers ~= 2 or value.MatchMaximumPlayers ~= 12
