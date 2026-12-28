@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `5945f7ce9c80682ec389cb6300fb0d194fa8c023`  
+Current implementation head: `c7d7615241a6179c0c320eb78bc4a87bb1044212`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -40,9 +40,9 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 - `tests/MatchClientStateTest.server.lua`: snapshot identity/revision fencing, duplicate snapshots/events, stale notification, map/protocol mismatch, phase conflict and response status validation.
 - `tests/MatchSnapshotPublisherTest.server.lua`: server context, provider registration, safe snapshot projection, notification projection and unavailable domain behavior.
 - `tests/MatchRemoteProvisionerTest.server.lua`: exact remote set, idempotence, class-collision fail-closed behavior and no partial provisioning.
-- `tests/MatchClientSettingsTest.server.lua`: local preference defaults, accepted/rejected values, change notifications and destroyed-state behavior.
+- `tests/MatchClientSettingsTest.server.lua`: local preference defaults, accepted/rejected values, change notifications and destroyed-state behavior.\n- `tests/SurvivorObjectiveSnapshotProviderTest.server.lua`, `tests/SurvivorShelterSnapshotProviderTest.server.lua` and `tests/SurvivorClientPublicationBridgeTest.server.lua`: filtered objective/shelter read models, safe event routing, identity fencing and cleanup.
 - Existing `SurvivorStateServiceTest` and `CombatServiceTest` now cover phase revision reconciliation, self-only combat projection, terminal-phase effect rejection and revive cancellation.
-- `match.project.json` and `test.project.json` were updated. The test project contains 31 unique registered test entries. Registration is not evidence of test execution.
+- `match.project.json` and `test.project.json` were updated. The test project contains 34 unique registered test entries. Registration is not evidence of test execution.
 
 ## Authority and safety boundaries
 
@@ -77,9 +77,9 @@ These are design requirements/research findings, not proof that the maps or corr
 
 ## Verification status
 
-- PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 264 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
-- No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
+- PR #62 is open draft and unmerged. Latest GitHub snapshot reports `mergeable=true`; this is a repository mergeability calculation, not test or runtime evidence.
+- GitHub compare at the current head reports 268 commits ahead, 0 behind, and 25 changed files relative to the declared #37 parent. This is the complete stacked ancestry, not 268 Agent 4-only commits.
+- GitHub Actions run #7 (`52267562567`) completed successfully on the current head. Its job steps all passed: pinned Luau CLI installation, pinned Rojo CLI installation, all three Rojo project builds, compilation of every source/test file, and registered test-path validation. The PR has no separate combined-status entries.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
 - The remote/publisher modules and self-only Survivor/Combat/optional Inventory providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, adds the currently missing MatchService PhaseRevision, forwards committed phase transitions in SurvivorState → Combat → Threat order, registers the providers, and implements a safe initial/reconnect status recovery path.
@@ -261,3 +261,28 @@ Latest CI extension:
 - Pinned Rojo CLI 7.8.1 and verified the official Linux archive SHA-256 before use.
 - Run #3 successfully built all three project outputs: default 787 KB, MatchPlace 832 KB and test place 956 KB.
 - The workflow still does not execute Roblox server test scripts or Studio playtests.
+
+
+## Latest verified checkpoint — 2026-12-28 01:36 PST
+
+This section supersedes the older status snapshots above where their head SHA, test count, CI or mergeability differs.
+
+- Game PR #62: https://github.com/enginejank-arch/Afterlife/pull/62 — open, draft, unmerged; GitHub currently reports mergeable.
+- Current game head: `c7d7615241a6179c0c320eb78bc4a87bb1044212`; declared base is `codex/rs-combat-service` at #37. Compare reports 268 commits ahead, 0 behind, 25 changed files across the complete stack.
+- GitHub Actions run #7 (`52267562567`) passed. All job steps succeeded: pinned Luau CLI 0.751, pinned Rojo CLI 7.8.1, builds of all three Rojo projects, Luau compilation of 105 source/test files, and validation of 34 unique registered test paths. The test scripts themselves were not executed.
+- Client now includes a server-authoritative role reveal; map/phase and self participation/condition HUD; read-only inventory, filtered objective and self-owned shelter boards; results/return placeholders; device hints; accessibility settings; and state gating so terminal participation states do not retain in-play panels.
+- Server-side reusable modules include the five-remote provisioner, safe snapshot publisher, self-only Survivor/Combat/Inventory projections, filtered Objective/Shelter projections and a publication bridge. The publisher and bridge are not yet wired into `MatchPlaceBootstrap`.
+- The 17-screen crosswalk and all five map-specific Survivor presentation briefs are documented. It explicitly marks physical resource-node mappings, shelter-region/MapVersion mismatches, objective interaction markers, threat cue payloads, extraction, results and rewards as incomplete or owner-gated. No map is certified runtime-ready by this client PR.
+- PR #69 is the current Agent 1 composition workstream, but its latest comments identify service-version divergence with Agent 2's newer Threat/runtime branch. The Agent 4 publisher/provider integration contract is posted there; no claim is made that composition is complete.
+- Shelter Board is still a candidate read-only projection. Agent 3 has not confirmed the canonical shelter-region resolver/field allowlist. The inspected ShelterService branch currently requires string MapVersion while the client protocol/provider tolerate numeric or string MapVersion; reconcile the canonical type before composing the shelter provider.
+- PR #132 in the Obsidian vault carries OD-071 and this progress record: https://github.com/enginejank-arch/obsidian-afterlife/pull/132. It is open, draft and unmerged. Earlier PR #129 was closed as superseded by #132; no longer treat #129 as the active documentation PR.
+
+### Remaining critical sequence
+
+1. Agent 1 reconciles its MatchPlace composition against Agent 2's current Threat/results branch, then provisions remotes, constructs the publisher/providers/bridge, registers domains, sends initial safe snapshots after client subscription, publishes after committed state changes and destroys subscriptions on match cleanup.
+2. Agent 1 supplies monotonic MatchService PhaseRevision and ordered SurvivorState → Combat → Threat phase fan-out before publication.
+3. Agent 3 resolves and confirms shelter region identity, MapVersion scalar and safe field allowlist; do not elevate the Shelter Board candidate to production UI before that review.
+4. Domain owners finalize safe resource, crafting, hazard/telegraph, extraction, results and reward projections and their revision/event contracts.
+5. Implement recovery request handling only after exact OD-071 request payload, nonce retention and rate-limit details are approved; do not invent them.
+6. Execute registered server tests in a real supported Roblox harness, then Studio 1v1 and 1–11 Survivor scenarios on each of the five maps, including touch/gamepad/keyboard/accessibility checks.
+7. Reconcile the full stacked branch and promote PR #62 beyond draft only after composition, owner reviews and runtime verification are complete.
