@@ -176,3 +176,15 @@ See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, 
 ## Optional activities and lore
 
 The complete non-blocking optional task steps, risk/reward, failure behavior and InteractionIds are defined in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]]. Every optional task remains outside the extraction dependency graph.
+
+
+## 12. Platform research integration — fuel-state authority and hazard replication
+
+- Fuel-region state, firebreak edges, water reserve and route availability are server-owned discrete data. Flame/smoke/ember VFX are projections of the current state.
+- Falling Timber must use a registered eligible target, warning and landing footprint; avoid client-owned unanchored tree physics as the source of damage or route blocking.
+- Wind Shift and Spot Fire commands use a registered RegionId/AbilityId and effect envelope, not a client-supplied coordinate or Instance.
+- Reliable state revisions/snapshots carry region state and route changes. Embers, smoke particles and cosmetic wind interpolation may be unreliable and recoverable.
+- The server validates water refill and suppression item transactions. A client animation or local visual extinguish does not mean the region state changed.
+- Test each fireline and smoke state after stream-out/revisit, plus reduced motion, low effects, preferred transparency, captions and mobile performance.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
