@@ -94,3 +94,10 @@ The UI test plan now requires TestService state/integration suites, StudioTestSe
 See [[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]].
 
 The production client must preserve the legacy lobby wire contract until a migration is approved, isolate yielding remotes from input/render callbacks, represent transport timeouts as uncertain outcomes, version independent collections, patch stable UI trees rather than rebuild them, and resolve map world objects through stream-aware stable IDs. Client replication must be audited for confidentiality. Network-simulated Studio tests and Roblox production Observability are separate QA evidence categories.
+
+
+## Camera, animation, audio, loading and localization research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+The presentation stack now requires one camera owner with respawn/replacement recovery, Animator-correct replication and cached tracks, server-authorized semantic animation triggers, modern Audio API graph ownership or an explicit legacy exception, deterministic cue mixing, caption/visual parity, threat-information privacy, staged ContentProvider loading and asynchronous localization fallback. R22–R27 define the corresponding Codex gates. The current AudioController remains a non-runtime prototype with static blockers.
