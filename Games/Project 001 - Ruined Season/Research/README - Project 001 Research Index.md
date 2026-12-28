@@ -43,3 +43,5 @@ The root Research corpus remains the canonical evidence source. Move only projec
 
 - [[Development Intelligence/Deep Research - Portfolio Intelligence Memory and Ruined Season Product Audit 2026-12-27]] — market differentiation, two-pillar design rationale, five-map grammar, solo viability, source/runtime gaps and production sequence.
 - [[Games/Project 001 - Ruined Season/Design/Ruined Season Experience Expansion Portfolio Proposal]] — candidate player-experience implications and test hypotheses; not approved requirements.
+
+- [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]] — current code PR stack, source reconciliation and remaining runtime gates.
