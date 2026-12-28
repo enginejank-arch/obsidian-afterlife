@@ -101,3 +101,8 @@ Greybox testing must measure fireline route integrity, response to wind/spot-fir
 
 ## Owning environmental Threat art bible
 [[Art/Threat Bibles/Wildfire — Environmental Threat and Art Bible]] — wind, fireline, spot-fire, smoke, firebreak and falling-timber visual grammar. Wildfire is an environmental controller, not a monster/avatar.
+
+
+## Audio implementation cross-reference
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for CR region beds, objective cues, wind/fire/smoke/falling-timber events and fire-spread handling. WILDFIRE_EMBERFALL is not a verified substitute for CR_FALLING_TIMBER. Distinguish controller ignition from deterministic neighbor spread; the current source event schema does not expose CauseType/OriginEffectId/SpreadGeneration for audio routing.
