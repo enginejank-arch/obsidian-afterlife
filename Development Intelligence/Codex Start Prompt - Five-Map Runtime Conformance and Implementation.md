@@ -200,3 +200,32 @@ Do not merge the current greybox-authoring MapLoader as-is. The mode-aware loade
 - Do not treat YAML `compatibility` fields as map design. Move branch-relative status into a compatibility report keyed by exact branch/commit. Keep one project-level template-folder config.
 - Do not parse `unresolvedRequiredValues` prose to decide Production readiness. Compute unresolved typed field paths from the normalized IR.
 - The current MapLoaderRuntimeReadinessTest returns at the RuntimeReady gate and proves only fail-closed behavior. Add controlled-catalog positive fixtures for both EmbodiedHunter and EnvironmentController, plus one-field-at-a-time full version-bundle mismatch tests. Preserve the existing fail-closed test.
+
+
+## New branch-stack and ObjectivePoint compiler blockers — mandatory Codex preflight
+
+Before porting or implementing the five-map runtime, read:
+- [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]
+- [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
+- [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]
+
+The current draft source is split:
+- PR #21 / codex/rs-three-map-manifest-authoring contains the five-map YAML and Studio authoring branch.
+- PR #35 / codex/rs-matchplace-manifest-compiler-integration and PR #40 / codex/rs-threat-service contain a separate MatchPlace/ThreatService stack.
+- These branch stacks are divergent. Establish an explicit integration base, source head and port/merge plan before changing code. Do not assume that PR #21 YAML is in PR #40's compiler input.
+
+The current PR #21 draft YAML has ObjectivePoint-to-ObjectiveId/RegionId defects in Rookery, Ashglass and Cinderline. Its Studio greybox validator inspects generated Workspace prototypes against a hard-coded expected table; it does not parse/validate the YAML files. A green prototype validator is not YAML manifest conformance evidence.
+
+The PR #40 code-side MapManifestCatalog and MapManifestCompiler omit the YAML Interactions and ObjectivePoints collections. Add these to the canonical typed source/projection and compiler output; enforce:
+- ObjectivePoint ↔ InteractionDefinition ↔ ObjectiveId exact identity.
+- canonical ObjectiveRegionId equality and map region membership.
+- required/optional objective classification.
+- extraction marker region consistency.
+- stable MapVersion/ObjectiveGraphVersion and deterministic compiled crosswalk/hash.
+No runtime adapter or audio event should infer IDs from part names, labels or a separately maintained table.
+
+The PR #40 ThreatAbilityCatalog contains 21 IDs but all entries remain DesignOnly with TBD AudioProfileIds and EffectDefinitionId placeholders. Its ThreatService requires an injected AbilityRuntime, has no client event publisher and lacks per-request transition EventId/RequestRevision. Do not wire actual effects or sound until the runtime implementation, event bridge and approved profiles exist. EffectCommitted is not proof that CommitEffect succeeded.
+
+PR #21 latest-head dependency snapshot: RF_RESTORE_PUBLIC_LIGHTS currently depends on RF_RESTORE_FAIR_POWER in YAML while the generator/validator expect no dependency. AF_RESTORE_SAFETY_LIGHTS now has no dependency in the latest fetched YAML and matches its expected table; older audit notes about an AF dependency are stale for this snapshot. Resolve the remaining Rookery difference from canonical design.
+
+Keep all five maps RuntimeReady=false until the selected integrated branch validates the full manifest, server templates, controller modes, objective/interaction crosswalk, ability implementations, asset profiles and runtime behavior.
