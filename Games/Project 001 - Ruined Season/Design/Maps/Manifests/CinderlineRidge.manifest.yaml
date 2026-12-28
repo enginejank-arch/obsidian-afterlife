@@ -30,8 +30,17 @@ controller:
   anchorMarkerId: CR_CONTROLLER_ANCHOR
   requiresEmbodiedThreatCharacter: false
 survivorSpawnCandidates:
-  - CR_SURVIVOR_SPAWN_RANGER_A
-  - CR_SURVIVOR_SPAWN_RANGER_B
+  - CR_SURVIVOR_SPAWN_01
+  - CR_SURVIVOR_SPAWN_02
+  - CR_SURVIVOR_SPAWN_03
+  - CR_SURVIVOR_SPAWN_04
+  - CR_SURVIVOR_SPAWN_05
+  - CR_SURVIVOR_SPAWN_06
+  - CR_SURVIVOR_SPAWN_07
+  - CR_SURVIVOR_SPAWN_08
+  - CR_SURVIVOR_SPAWN_09
+  - CR_SURVIVOR_SPAWN_10
+  - CR_SURVIVOR_SPAWN_11
 protectedVolumes:
   - CR_SPAWN_PROTECTION_VOLUME
   - CR_FIRST_OBJECTIVE_PROTECTION_VOLUME
@@ -103,6 +112,15 @@ objectives:
     - objectiveId: CR_ACTIVATE_LOOKOUT_BEACON
       dependencies: []
       gatesExtraction: false
+resourceNodeIds:
+  - CR_NODE_WOOD_01
+  - CR_NODE_SCRAP_01
+  - CR_NODE_METAL_01
+  - CR_NODE_CLOTH_01
+  - CR_NODE_FOOD_01
+  - CR_NODE_MEDICAL_01
+  - CR_NODE_FUEL_01
+  - CR_NODE_ELECTRICAL_01
 resources:
   - resourceId: CR_RANGER_SUPPLY_CACHE
     regionId: CR_RANGER_STATION
@@ -123,9 +141,15 @@ resources:
     yield: TBD
     fallback: true
 shelterZones:
-  - zoneId: CR_CAMPGROUND_SHELTER
+  - zoneId: CR_SHELTER_CAMPGROUND
     regionId: CR_CAMPGROUND_SHELTER
-    allowedBuildables: [BUILDABLE_EMERGENCY_SHELTER, BUILDABLE_WATER_CACHE]
+    candidateAllowedBuildables: [KIT_SMOKE_FILTER, KIT_WATER_HOSE, KIT_REINFORCED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+  - zoneId: CR_SHELTER_RANGER
+    regionId: CR_RANGER_STATION
+    candidateAllowedBuildables: [KIT_SMOKE_FILTER, KIT_EMERGENCY_BEACON]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
@@ -135,6 +159,22 @@ extraction:
   readinessObjectiveId: CR_EXTRACTION_READY
   perPlayerValidation: required
   physicalPresentation: TBD
+hazardZones:
+  - hazardId: CR_RANGER_FUEL_ZONE
+    regionId: CR_RANGER_STATION
+    hazardType: FuelRegion
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: CR_QUARRY_FUEL_ZONE
+    regionId: CR_QUARRY
+    hazardType: FuelRegion
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: CR_RIDGE_FIREBREAK
+    regionId: CR_NORTH_FIREBREAK
+    hazardType: Firebreak
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
 threatAbilities:
   - abilityId: CR_WIND_SHIFT
     telegraph: windsock-flag-and-forecast-direction
@@ -159,18 +199,31 @@ soloAcceptance:
   simultaneousPlayersRequired: 1
   aiThreatReplacement: false
   optionalObjectivesGateExtraction: false
+canonicalSourceRegister:
+  mapId: CinderlineRidge
+  survivorSpawnCount: 11
+  objectiveInteractionCount: 6
+  resourceNodeIdentityCount: 8
+  shelterZoneCount: 2
+  hazardZoneCount: 3
+  mapVersion: TBD
+  runtimeReady: false
 assets:
   mapModel: TBD
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  currentMapLoaderRecognizesMapId: false
-  currentObjectiveServiceSupportsTrustedInteraction: false
-  currentRuntimePinsMapVersion: false
-  currentEscapeIsPerPlayer: false
-  manifestCompilerImplemented: false
-
-
+  currentMapLoaderRecognizesMapId: true
+  currentObjectiveServiceSupportsTrustedInteraction: true
+  currentRuntimePinsMapVersion: true
+  currentEscapeIsPerPlayer: true
+  manifestCompilerImplemented: true
+  yamlManifestConsumedByCompiler: false
+  currentMapLoaderSupportsCanonicalShelterZones: true
+  currentMapRuntimeReady: false
+  studioTemplateInstalled: false
+  studioTemplateRegistrationValidated: false
+  navigationProbeExecuted: false
 fallbackPaths:
   - pathId: CR_PUMP_REPAIR_FALLBACK
     type: guaranteed-alternate-source
