@@ -461,3 +461,12 @@ Use short video capture for countdown synchronization, toast entrance/dismissal 
 ## Implementation blueprint cross-reference
 
 The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
+
+
+## Audio system integration cross-reference
+
+**Status:** Audio production specification is detailed; implementation and Studio validation remain pending.
+
+- [[Production/Ruined Season Audio Production/Ruined Season Complete Audio Design Bible and Event Catalog]] defines the AudioDirector, priority buses, lobby/shop/inventory/exchange/HUD events, captions, volume controls, reduced-effects behavior and acceptance matrix.
+- UI success sounds follow authoritative server confirmation. Purchase, gift, trade, reward and match-transfer requests do not play success cues merely because a client submitted them.
+- Critical audio cues always have visual/text equivalents. Mute, mono, low volume and reduced-effects settings preserve gameplay information.
