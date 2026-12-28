@@ -29,3 +29,16 @@
 4. Continue through the remaining maps, Survivor/Threat systems, client experience, persistence, economy, assets, and release gates.
 
 The derived-source counterpart is `Design/AutonomousExecutionLedger.md`.
+
+## Active continuation checkpoint — 2026-12-28
+
+- Reconfirmed the canonical vault source and derived checkout are different revisions. The derived checkout is `D:\Downloads\ruined season\ruined season`, branch `codex/ruin-season-integration-20261228`, based on `origin/agent01/map-manifest-compiler-port-2026-12-28`; it reports 17 local commits ahead. The inherited untracked `.obsidian/` directory was left untouched.
+- Re-read the owner's authored V1 blanket approval and the Hollow Forest manifest/template contract. Hollow Forest still has unresolved version pins, runtime resource mappings, interaction tuning, approved controller/effect bindings, and production template evidence. The current map dossier remains `runtimeReady: false`; the Studio visual pass is explicitly prototype-only. No readiness flag was weakened.
+- Current derived-checkout `npm run qa:verify` passes: both runtime mappings have no duplicate paths, all mapped paths exist, 84 test source scripts are registered, and required cross-agent coverage is present.
+- Current derived-checkout `npm run qa:build` passes for `default.project.json`, `match.project.json`, and `test.project.json` using the installed Rojo 7.8.1 binary via process-local `ROJO_BIN`.
+- `npm run qa:syntax` cannot run meaningfully because `luau-compile` is unavailable. The runner reports each file as failed when the compiler executable cannot be spawned; this is an environment/tooling limitation, not a set of Luau compiler diagnostics. Lune is also unavailable, so TestEZ suites were not executed.
+- No runtime source or Studio content was changed during this checkpoint. A production Hollow Forest template was not created because the current design manifest and runtime content contract still contain unresolved values and the available map-place model is expressly a prototype, not the shared MatchPlace ServerStorage template.
+
+### Next implementation increment
+
+Reconcile the derived runtime graph against the canonical vault source and exact current contracts, then construct MatchPlace services through an explicit composition factory. Preserve fail-closed place configuration and map readiness. After composition is complete, author Hollow Forest's versioned template and balance/config bundle from the approved dossier, validate its marker/resource/objective crosswalk, and keep runtime readiness false until actual validation evidence exists.
