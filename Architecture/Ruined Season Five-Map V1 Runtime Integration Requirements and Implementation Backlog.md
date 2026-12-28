@@ -402,3 +402,23 @@ PR #21's draft Cinderline manifest binds all six ObjectivePoints to the pump obj
 
 
 **PR #21 graph follow-up:** fix generator/validator dependency drift for RF_RESTORE_PUBLIC_LIGHTS (must depend on RF_RESTORE_FAIR_POWER) and AF_RESTORE_SAFETY_LIGHTS (must depend on AF_LOCATE_CONTROL_STATION). Both PR #21 manifests contain the intended dependencies; generator and validator both drop them. Also normalize RequiredPlayers=1 for every required objective across the five map manifests; RequiredProgress remains TBD. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+
+## P0 — Branch reconciliation and MatchPlace runtime composition
+
+See [[Development Intelligence/Deep Research - Five-Map Branch Stack Reconciliation and MatchPlace Runtime Composition Audit 2026-12-27]].
+
+**Candidate base:** PR #40 lineage, because it descends from PR #24's five-map loader/controller contract through the PR #25–#37 runtime service stack. The PR #21 map-authoring branch is divergent (176 ahead / 76 behind against PR #40 at the inspected heads). Do not merge it wholesale. Port YAML/SharedCatalog/Studio authoring content selectively and repair it before integration. PR #34 compiler/catalog blobs are identical to the PR #35/#40 copies; do not re-merge them. MapCatalog.lua is byte-identical on the PR #21 and PR #40 heads.
+
+**P0 runtime composition tasks**
+1. Construct MatchService and all of its injected dependencies in the MatchPlace composition root.
+2. Construct/start MatchRuntimeService before MatchArrivalService starts. It must subscribe to RosterCompleted, ProfileLoaded and PlayerRemoving before admission events are emitted.
+3. Add/finalize missing dependencies from the current 43-module readiness contract: RewardPolicy, ResultRetryScheduler, RewardRetryScheduler, ReturnRetryScheduler, DisconnectPolicy, SurvivorVictoryPolicy, MatchResultsStoreProvider and ReturnFailurePolicy.
+4. Upgrade readiness validation from ModuleScript presence to explicit dependency/contract checks or add a separate composition integration self-test. Do not call module presence proof of startup correctness.
+5. Resolve the legacy controller vs ThreatService split. MatchService currently invokes MonsterControllerService/DisasterControllerService and does not call ThreatService; ThreatService requires an injected AbilityRuntime that is not present or composed.
+6. Implement AbilityRuntime with its six required methods and approved per-ability effect owners. Add it to the readiness contract and construct/inject it per match.
+7. Select one canonical interaction path. MatchService currently wires ObjectiveInteractionAdapter; TrustedInteractionAdapter is present but not wired and expects manifest.Interactions fields not emitted by the compiler.
+8. Add tests for construction order, event subscription-before-producer, partial startup rollback, late profile readiness, disconnect during startup, MatchService initialization, ability request lifecycle, and adapter cleanup.
+9. Keep all maps DesignOnly / RuntimeReady=false while any compiler, template, service graph, policy, effect or Studio gate remains open.
+
+**Evidence boundary:** the PR #40 bootstrap, readiness gate, service directory and MatchService/MatchRuntimeService source were inspected. GitHub check-runs returned zero check runs for PR #21, #35 and #40 heads. PR descriptions report static checks/tests authored but not executed in Studio. No live match or Studio runtime result is asserted.
