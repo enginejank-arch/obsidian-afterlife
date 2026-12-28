@@ -10,7 +10,7 @@
 
 The development organization has substantial implementation work, but the two repositories are not synchronized and the open pull-request graph is heavily stacked.
 
-Latest live inventory:
+Latest live inventory (refreshed 2026-12-28 10:50 UTC):
 
 | Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
 |---|---|---:|---:|---:|---:|
