@@ -243,3 +243,7 @@ Keep `CommerceEnabled = false` and all active product maps empty until every rel
 ## 12. Current implementation boundary
 
 This document records the owner-directed model and Codex requirements. It does not claim that repeatable item copies, trading, gifting, death-loss, schema-v3 migration, Developer Product IDs, live prices or Roblox policy checks are implemented or runtime-verified. The current shop source remains pass/Boolean-ownership oriented and requires a deliberate architectural migration.
+
+## Implementation blueprint cross-reference
+
+The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
