@@ -6,6 +6,8 @@
 local ObjectiveService = {}
 ObjectiveService.__index = ObjectiveService
 
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
+
 local OBJECTIVE_TYPES = table.freeze({
 	Primary = true,
 	Secondary = true,
