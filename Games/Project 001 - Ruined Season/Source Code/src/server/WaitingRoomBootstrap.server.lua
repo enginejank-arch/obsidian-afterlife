@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local TeleportService = game:GetService("TeleportService")
 local DataStoreService = game:GetService("DataStoreService")
+local MessagingService = game:GetService("MessagingService")
 local MarketplaceService = game:GetService("MarketplaceService")
 local CollectionService = game:GetService("CollectionService")
 
@@ -26,6 +27,10 @@ local CatalogPublicationValidator = require(Services:WaitForChild("CatalogPublic
 local ShopServiceModule = require(Services:WaitForChild("ShopService"))
 local JunctionShopAreaServiceModule = require(Services:WaitForChild("JunctionShopAreaService"))
 local MatchRecordRepositoryModule = require(Services:WaitForChild("MatchRecordRepository"))
+local MatchmakingQueueRepositoryModule = require(Services:WaitForChild("MatchmakingQueueRepository"))
+local MatchmakingAllocator = require(Services:WaitForChild("MatchmakingAllocator"))
+local MatchmakingPolicy = require(Services:WaitForChild("MatchmakingPolicy"))
+local MatchmakingQueueServiceModule = require(Services:WaitForChild("MatchmakingQueueService"))
 local MatchBackendModule = require(Services:WaitForChild("MatchBackend"))
 local MatchCoordinatorModule = require(Services:WaitForChild("MatchCoordinator"))
 local WaitingRoomServerModule = require(Services:WaitForChild("WaitingRoomServer"))
@@ -77,17 +82,26 @@ local ok, startupError = pcall(function()
 	})
 	table.insert(owned, lobbyService)
 
+	local sourceJobId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false)
 	local partyService = PartyServiceModule.new({
 		Players = Players,
 		LobbyService = lobbyService,
 		HttpService = HttpService,
 		MapCatalog = MapCatalog,
 		SourcePlaceId = game.PlaceId,
-		SourceJobId = if game.JobId ~= "" then game.JobId else HttpService:GenerateGUID(false),
+		SourceJobId = sourceJobId,
 		InviteTtlSeconds = Config.InviteTtlSeconds,
 		WallClock = os.time,
 	})
 	table.insert(owned, partyService)
+
+	local matchmakingQueueRepository = MatchmakingQueueRepositoryModule.new({
+		DataStoreService = DataStoreService,
+		Config = Config,
+		Clock = os.time,
+		IsMapRuntimeReady = MapCatalog.IsRuntimeReady,
+	})
+	table.insert(owned, matchmakingQueueRepository)
 
 	local mapVoteService = MapVoteServiceModule.new({
 		Players = Players,
@@ -165,6 +179,7 @@ local ok, startupError = pcall(function()
 		MatchRecordRepository = matchRecordRepository,
 		Config = Config,
 		Clock = os.time,
+		JobId = sourceJobId,
 	})
 	table.insert(owned, backend)
 
@@ -173,8 +188,29 @@ local ok, startupError = pcall(function()
 		LobbyService = lobbyService,
 		Backend = backend,
 		Config = Config,
+		JobId = sourceJobId,
 	})
 	table.insert(owned, coordinator)
+
+	local matchmakingQueueService = MatchmakingQueueServiceModule.new({
+		QueueRepository = matchmakingQueueRepository,
+		PartyService = partyService,
+		LobbyService = lobbyService,
+		MatchmakingAllocator = MatchmakingAllocator,
+		MatchmakingPolicy = MatchmakingPolicy,
+		MatchBackend = backend,
+		MatchCoordinator = coordinator,
+		MessagingService = MessagingService,
+		HttpService = HttpService,
+		Config = Config,
+		MapCatalog = MapCatalog,
+		JobId = sourceJobId,
+		PlaceId = game.PlaceId,
+		Clock = os.time,
+	})
+	table.insert(owned, matchmakingQueueService)
+	local queueStarted, queueStartReason = matchmakingQueueService:Start()
+	if not queueStarted then error("MatchmakingQueueService failed to start: " .. tostring(queueStartReason)) end
 
 	local adapter = WaitingRoomServerModule.new({
 		Players = Players,
@@ -182,6 +218,7 @@ local ok, startupError = pcall(function()
 		LobbyService = lobbyService,
 		PartyService = partyService,
 		MatchCoordinator = coordinator,
+		MatchmakingQueueService = matchmakingQueueService,
 		MapVoteService = mapVoteService,
 		ProfileSessionService = profileSessionService,
 		Config = Config,
