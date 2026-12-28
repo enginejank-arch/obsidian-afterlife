@@ -453,3 +453,17 @@ ReturnTransferBackend now follows the vault contract surface: `Start`, `LaunchRe
 The branch now registers 94 deterministic service-double cases across eleven server test scripts; 39 cases were authored in this results/reward/return/requeue/readiness increment and have not been executed. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence. No live DataStore, TeleportService, Roblox Studio, cross-place or multiplayer validation is claimed.
 
 The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/classifier, ReturnFailurePolicy, StoreProvider/schema/key/lease, destination/continuity/retry policy and LobbyPlace arrival/bootstrap wiring remain gates. RequeueCoordinator is not injected into WaitingRoomServer, so RequeueMatch remains unavailable. All five maps remain not runtime-ready.
+
+
+---
+
+## Source-tree and matchmaking dispatch correction — 2026-12-27
+
+The latest inspected game source branch is `codex/rs-enforce-five-map-runtime-readiness`. Correct two older source assertions in this register:
+
+- The lobby Rojo mapping includes `src/client`, currently with only `ShopController.client.lua`; MatchPlace's separate `match.project.json` maps server services/bootstrap only. There is no `src/shared` tree and no implemented MatchPlace client/HUD protocol.
+- The lobby queue path includes QueueAdmissionService and QueueRepository construction, but no active queue worker/allocator/dispatch consumer in WaitingRoomBootstrap. The repository's worker APIs and pure MatchmakingPolicy are primitives, not evidence of a running matchmaker. All five map entries remain RuntimeReady=false.
+
+The source branch also uses MatchRecordRepository behind MatchBackend as the transfer-record persistence facade; retain one persistence owner and do not reintroduce a second writer.
+
+For the exact source SHA inventory, queue worker lifecycle, separate StartLobby path, storage scaling assessment, MatchPlace barrier and client contract implications, see [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]].
