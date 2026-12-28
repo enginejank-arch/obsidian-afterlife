@@ -810,20 +810,21 @@ The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/
 Implemented:
 - MatchmakingPolicy.SelectExistingFormingMatch prioritizes compatible existing Forming reservations before new-roster creation, uses queue age/stable tie-breaks, and rejects player role-choice fields.
 - MatchmakingQueueRepository adds one-player-capable initial reservation, OpenFormingReservation, atomic AppendReservationGroups, stable queue generation, worker lease re-fencing and deadline-aware commit.
-- MatchmakingQueueMessagingAdapter adds source JobId-scoped lock/unlock subscriptions, exact source identity checks and worker-fenced repository acknowledgements; authored but not yet composed.
+- MatchmakingQueueMessagingAdapter and MatchmakingQueueWorker are composed in WaitingRoomBootstrap. The worker polls the durable queue ledger, holds a fenced single-writer lease, publishes source-JobId lock/unlock messages and advances whole-group Forming reservations through the full-12 / 30-second gate.
 - Full 12-player commit is immediate; valid 2–11 player commit is blocked until the original 30-second deadline. Whole parties remain intact and the final Threat-candidate slot is protected.
 
-Authored/registered tests: 13 policy cases, 10 repository cases and 5 messaging-adapter cases. **Not executed** in Roblox Studio or a Luau runtime.
+Authored/registered tests: 58 across seven test scripts — 13 policy, 10 queue-repository, 6 messaging-adapter, 3 worker, 7 MatchRecordRepository, 8 MatchBackend transfer-attempt and 11 admission cases. **Not executed** in Roblox Studio or a Luau runtime.
 
 Still blocked:
-- No queue worker invokes the new Forming-match APIs.
-- The source-side MessagingService lock/unlock adapter is authored but not composed; worker publication, durable polling and restart recovery are absent.
-- Composite MatchId record storage, MatchBackend V2 subset-roster transfer and dispatch outbox consumption are absent.
+- Queue worker currently commits source-group reservations and persists dispatch outbox items, but does not consume dispatches or create composite MatchId records.
+- MatchRecordRepository Phase A is extracted/injected in both place bootstraps; MatchBackend no longer writes DataStore directly. Phase A tests are authored but not executed.
+- MatchBackend transfer-attempt IDs, TeleportInitFailed options correlation, LaunchUnknown fail-closed state and individual retries are authored, but not runtime verified.
+- Composite MatchId record storage and MatchBackend V2 subset-roster transfer remain deferred under OD-003 until Phase A is verified stable.
 - Production client queue controls and MatchPlace runtime composition are incomplete.
 - All five V1 map entries remain RuntimeReady=false.
 - No live DataStore, MessagingService, TeleportService, multi-server, published test-universe or human playtest evidence exists.
 
-The new policy/repository APIs must not be treated as operational matchmaking until the worker, transfer path, MatchPlace readiness and required verification gates are complete. Research and official platform cross-references: [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
+The worker is composed but must not be treated as operational matchmaking: actual PlaceIds remain zero sentinels, all five maps remain RuntimeReady=false, dispatch outboxes are not consumed, and the composite transfer / MatchPlace readiness / verification gates are incomplete. Research and official platform cross-references: [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
 
 
 **Cross-branch authority warning:** source PR #32 claims OD-070 party-member Threat eligibility, but OD-070 is absent from the canonical owner-decision register and conflicts with OD-067's Survivor-only premade-party rule. This implementation branch follows canonical OD-067 until the Project Owner records/resolves OD-070. OD-069's prohibition on player role choice is independent and remains binding.
