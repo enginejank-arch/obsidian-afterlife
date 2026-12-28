@@ -124,3 +124,16 @@ Execute Phase 0 only. Return the full AssetGapRegister and dependency DAG before
 
 ## Mandatory preflight update
 Read [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] before any Studio mutation. The first deliverable is a read-only AssetGapRegister reconciled against the live Studio tree and the actual `enginejank-arch/Afterlife` source repository. Confirm place identity, branch, Rojo mapping, rig fingerprints and MCP capabilities. Generate one representative proof per asset class before batching. Never equate tool success, a generated candidate, import or source presence with acceptance. Follow the addendum's exact stop conditions, validation evidence and rollback requirements.
+
+## Additional mandatory MCP operating rules
+
+Before any tool call that touches Studio:
+1. Call `list_roblox_studios`; record and explicitly pass the correct `studio_id` on every call.
+2. Confirm place ID/universe and current open place. Re-list Studio instances after closing or opening a place because the Studio instance ID may change.
+3. Check unsaved work before switching places. Do not assume opening another place is non-destructive.
+4. Keep Save, Publish and deployment as separate actions. `save_place` does not publish; do not publish without explicit owner approval.
+5. Use the documented player input simulation and playtest tools for repeatable flows. Capture video only when timing/motion cannot be verified in screenshots.
+6. Record whether each animation is only locally saved, exported/published, or runtime-verified. A local `KeyframeSequence` is not a published animation asset ID.
+7. For each generated asset, record the MCP operation result separately from import success, integration success, runtime verification and owner acceptance.
+
+Follow the full controls in [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]]. In particular, create the AssetGapRegister first, prove each distinct rig/asset class with a small representative batch, and stop when source authority, permissions, rig compatibility, route safety or acceptance criteria are unresolved.
