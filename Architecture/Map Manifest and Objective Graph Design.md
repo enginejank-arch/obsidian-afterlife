@@ -397,3 +397,17 @@ The maps are content specifications, not current Roblox map templates. The curre
 The current shared catalog crosswalk is [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]]. It separates inventory ItemIds, consumed KitItemIds, world BuildableIds and RecipeIds. The five map manifests use the same versioned catalog authority and include deterministic fallback-path placeholders for all required resource chains.
 
 The minimum-roster greybox acceptance suite is [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. The runtime integration sequence and source gaps are tracked in [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+
+## Source-branch correction — newer draft implementation evidence
+
+The older source audit below records a two-map MapLoader/ObjectiveService, universal ThreatSpawn, missing compiler and match-level escape concerns. Newer draft PR branches now contain partial corrections. See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
+
+The current relevant branch state is:
+- PR #21 authors all five manifests and eleven Survivor spawn IDs per map.
+- PR #24 adds a mode-aware loader with ControllerAnchor and eleven spawn validation.
+- PR #34 adds a typed Luau compiler over MapManifestCatalog; it does not parse the YAML directly.
+- PR #35 ports the compiler into a MatchPlace loader path and retains fail-closed production compile.
+- PR #36 adds canonical SurvivorStateService; ObjectiveService also already exposes per-user escape IDs in the PR #35 branch.
+
+These are open/draft lineages, not a merged or Studio-verified production implementation. The YAML-to-Luau source parity, production version bundle, actual templates, trusted interactions, service composition, Disaster Controller UI and Studio traversal evidence remain unresolved.
