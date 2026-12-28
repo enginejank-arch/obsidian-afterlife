@@ -80,15 +80,16 @@ The nested obsidian-afterlife/ tree contains 357 files. Every nested path has a 
 
 ### 2.3 Authority boundary
 
-The vault's canonicalization register and Source Code README establish:
+There is a material source-authority conflict that requires the project owner's explicit direction:
 
-- Canonical executable source is under Games/Project 001 - Ruined Season/Source Code/.
-- The external Afterlife repository is a derived export/synchronization target.
-- A commit in Afterlife is not proof that the canonical vault source was updated.
-- A static source audit is not runtime verification.
-- A prototype or design-only manifest is not a production-ready map.
+- The vault's canonicalization register and Source Code README establish the Obsidian vault as the canonical executable source home and describe Afterlife as a derived export/synchronization target.
+- The current Agent 03 activation prompt describes Afterlife as the game development repository and Obsidian as the project knowledge vault, but does not explicitly state which repository owns canonical executable source.
+- The current Agent 01 audit also records this conflict.
+- Afterlife PR #69 now contains OD-070 source modules and integration changes that are absent from vault main. Vault main does not contain MatchmakingPolicy.lua, ResultValidator.lua or PartyContinuityPolicy.lua at the canonical Source Code path, and its MatchService remains the older two-map implementation.
 
-All source synchronization must proceed vault-first, then export to Afterlife with provenance and matching commit evidence.
+Until the owner resolves the authority direction, treat the vault main register as the existing documented authority, but do not claim the newer Afterlife source is canonical or merely a derived export. Do not copy, overwrite or bulk-sync either repository. Preserve the branch-level provenance and use reviewable PRs. A commit in either repository is not proof that the other was synchronized.
+
+A static source audit is not runtime verification. A prototype or design-only manifest is not a production-ready map.
 
 ## 3. Approved requirements governing implementation
 
