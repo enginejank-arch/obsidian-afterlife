@@ -117,14 +117,14 @@ One prestige action grants one PrestigeCount. Level 150 without prestiging does 
 
 ### Milestone rewards
 
-Cycle-level rewards are one-time account-bound presentation unlocks:
+Career milestones are one-time account-bound presentation unlocks keyed to **CareerLevel**, not CurrentLevel. A milestone is granted only the first time the monotonic CareerLevel reaches its threshold; prestiging cannot grant it again.
 
-| First career milestone | Reward |
+| CareerLevel first reached | Reward |
 |---|---|
-| Reach Level 25 | Profile insignia: **The First Watch** |
-| Reach Level 50 | Profile title: **Night Carrier** |
-| Reach Level 75 | Profile frame: **Ashglass** |
-| Reach Level 100 | Profile title: **The Hundredth Watch** and Prestige becomes available |
+| Reach CareerLevel 25 | Profile insignia: **The First Watch** |
+| Reach CareerLevel 50 | Profile title: **Night Carrier** |
+| Reach CareerLevel 75 | Profile frame: **Ashglass** |
+| Reach CareerLevel 100 | Profile title: **The Hundredth Watch**; Prestige becomes available when CurrentLevel >= 100 |
 
 Prestige-rank rewards:
 
