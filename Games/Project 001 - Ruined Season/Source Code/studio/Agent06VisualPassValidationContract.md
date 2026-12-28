@@ -45,5 +45,5 @@ Agent 06 owns visual-pass isolation and visual readability requirements. Agent 0
 - All three Agent 06 Studio scripts contain a Studio-only guard. The current default.project.json maps only src/server and src/client; no studio path is mapped into the runtime DataModel.
 - Both builders set anchored, non-collidable, non-touchable and non-queryable prototype geometry and keep RuntimeReady=false.
 - Validator coverage includes all three prototype folders and map-level status flags; every LandmarkPass and ThreatPresentation Model must carry a non-empty ModelId. All 22 assigned ModelId values were matched against the canonical 3D Model Asset Catalog.
-- 117 extracted decorative part-name tokens were checked against the compound gameplay-name classifier; no flagged names were found. The classifier self-tests include ThreatSpawnMarker, ObjectiveNode, HazardBoundary, InteractionPrompt and the permitted CampgroundShelterSign.
+- 132 extracted decorative part-name tokens were checked against the compound gameplay-name classifier; no flagged names were found. The classifier self-tests include ThreatSpawnMarker, ObjectiveNode, HazardBoundary, InteractionPrompt and the permitted CampgroundShelterSign.
 - These checks are source inspection only. They do not replace Luau compilation, Studio execution or visual review.
