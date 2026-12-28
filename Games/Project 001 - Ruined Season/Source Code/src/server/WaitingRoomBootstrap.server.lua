@@ -11,6 +11,7 @@ local DataStoreService = game:GetService("DataStoreService")
 local MarketplaceService = game:GetService("MarketplaceService")
 
 local Services = script.Parent:WaitForChild("Services")
+local PerformanceDiagnostics = require(Services:WaitForChild("PerformanceDiagnostics"))
 local Config = require(Services:WaitForChild("MultiplayerConfig"))
 local LobbyServiceModule = require(Services:WaitForChild("LobbyService"))
 local MapVoteServiceModule = require(Services:WaitForChild("MapVoteService"))
@@ -34,7 +35,7 @@ runtimeLock.Parent = ServerScriptService
 local owned = {}
 local lobbyService = nil
 
-local function cleanup()
+local function cleanupCore()
 	for index = #owned, 1, -1 do
 		local item = owned[index]
 		pcall(function()
@@ -48,6 +49,14 @@ local function cleanup()
 	table.clear(owned)
 	if runtimeLock.Parent ~= nil then
 		runtimeLock:Destroy()
+	end
+end
+
+local function cleanup()
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Measure("WaitingRoomBootstrap.Cleanup", cleanupCore)
+	else
+		cleanupCore()
 	end
 end
 
