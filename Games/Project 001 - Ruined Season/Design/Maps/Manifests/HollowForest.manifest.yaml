@@ -155,6 +155,107 @@ shelterZones:
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
+interactions:
+  - interactionId: INT_HF_FACILITY_ACCESS
+    actionType: Interact
+    objectiveId: HF_DISCOVER_ACCESS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_HF_FACILITY_SYSTEM
+    actionType: Repair
+    objectiveId: HF_RESTORE_FACILITY
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_HF_EXTRACTION_PREP
+    actionType: Deliver
+    objectiveId: HF_PREPARE_EXTRACTION
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [FinalObjective]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_HF_EXTRACTION_ACTIVATE
+    actionType: Interact
+    objectiveId: HF_ACTIVATE_EXTRACTION
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [FinalObjective]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+
+  - interactionId: INT_HF_RESEARCH_CACHE
+    actionType: Interact
+    objectiveId: HF_RECOVER_RESEARCH
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_HF_SAFE_ROUTE
+    actionType: Interact
+    objectiveId: HF_ESTABLISH_SAFE_ROUTE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+
+objectivePoints:
+  - pointId: INT_HF_FACILITY_ACCESS
+    objectiveId: HF_DISCOVER_ACCESS
+    regionId: HF_FOREST_EDGE
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_HF_FACILITY_SYSTEM
+    objectiveId: HF_RESTORE_FACILITY
+    regionId: HF_FACILITY_INTERIOR
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_HF_EXTRACTION_PREP
+    objectiveId: HF_PREPARE_EXTRACTION
+    regionId: HF_FACILITY_EXTERIOR
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_HF_EXTRACTION_ACTIVATE
+    objectiveId: HF_ACTIVATE_EXTRACTION
+    regionId: HF_EXTRACTION_CORRIDOR
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_HF_RESEARCH_CACHE
+    objectiveId: HF_RECOVER_RESEARCH
+    regionId: HF_UNDERGROUND_FACILITY
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_HF_SAFE_ROUTE
+    objectiveId: HF_ESTABLISH_SAFE_ROUTE
+    regionId: HF_SHELTER_CLEARINGS
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+
 extraction:
   markerId: HF_EXTRACTION_MARKER_01
   regionId: HF_EXTRACTION_CORRIDOR
