@@ -45,9 +45,9 @@ It does **not** change or add a running Disaster Controller client panel/camera 
 
 The PR is based on `implementation/five-map-greybox-authoring`, not `main` or the active matchmaking/shop head. Treat it as a candidate branch in the existing three-way reconciliation, not an automatic integration target.
 
-## 3. Cinderline manifest ObjectivePoint defect
+## 3. Five-map ObjectivePoint cross-reference defects
 
-### 3.1 What the draft manifest declares correctly
+### 3.1 What the Cinderline draft declares correctly
 
 Its objective graph and interaction list use distinct identities:
 - `INT_CR_WATER_PUMP` → `CR_RESTORE_WATER_PUMP`
@@ -57,7 +57,7 @@ Its objective graph and interaction list use distinct identities:
 - `INT_CR_RESCUE_CAMPERS` → `CR_RESCUE_CAMPERS` (optional)
 - `INT_CR_LOOKOUT_BEACON` → `CR_ACTIVATE_LOOKOUT_BEACON` (optional)
 
-### 3.2 What its ObjectivePoints actually say
+### 3.2 What the Cinderline ObjectivePoints actually say
 
 All six ObjectivePoint records use:
 - `objectiveId: CR_RESTORE_WATER_PUMP`;
@@ -188,3 +188,60 @@ Not verified:
 - Studio, multiplayer, touch/gamepad or physical map traversal.
 
 PR #21 remains an authoring proposal with at least one critical semantic manifest defect. No map is RuntimeReady.
+
+
+### 3.4 Full five-map point-binding comparison
+
+The five current PR #21 manifest drafts were compared against their own Interaction records and the PR #21 generator's `objectiveRegions` table. Each manifest has six ObjectivePoints and six Interaction records.
+
+| Map | Correct points | Incorrect points | Result |
+|---|---:|---:|---|
+| HollowForest | 6 | 0 | All point/objective/region tuples match |
+| ForgottenValley | 6 | 0 | All point/objective/region tuples match |
+| RookeryFairgrounds | 1 | 5 | Five points reuse RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL |
+| AshglassFoundry | 1 | 5 | Five points reuse AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT |
+| CinderlineRidge | 1 | 5 | Five points reuse CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK |
+| **Total** | **15** | **15** | **Half of all points are misbound** |
+
+The expected point-to-objective-to-region assignments for the affected maps are:
+
+**Rookery Fairgrounds**
+- INT_RF_MAINTENANCE_ACCESS → RF_FIND_MAINTENANCE_ACCESS → RF_MAINTENANCE_TUNNEL (correct).
+- INT_RF_POWER_CONTROL → RF_RESTORE_FAIR_POWER → RF_SERVICE_YARD.
+- INT_RF_PERIMETER_RELEASE → RF_RELEASE_PERIMETER_GATE → RF_PERIMETER_GATE.
+- INT_RF_RESCUE_SIGNAL → RF_ACTIVATE_RESCUE_SIGNAL → RF_PERIMETER_GATE.
+- INT_RF_INCIDENT_LEDGER → RF_RECOVER_INCIDENT_LEDGER → RF_FIRST_AID_PAVILION.
+- INT_RF_PUBLIC_LIGHTS → RF_RESTORE_PUBLIC_LIGHTS → RF_MIDWAY.
+
+**Ashglass Foundry**
+- INT_AF_CONTROL_STATION → AF_LOCATE_CONTROL_STATION → AF_CONTROL_LOFT (correct).
+- INT_AF_FURNACE_STABILIZE → AF_STABILIZE_FURNACE → AF_FURNACE_HALL.
+- INT_AF_CLEAR_SHIPPING → AF_CLEAR_SHIPPING_ROUTE → AF_SHIPPING_BAY.
+- INT_AF_SHIPPING_GATE → AF_RELEASE_SHIPPING_GATE → AF_SHIPPING_BAY.
+- INT_AF_SAFETY_LIGHTS → AF_RESTORE_SAFETY_LIGHTS → AF_CASTING_FLOOR.
+- INT_AF_SHIFT_RECORDS → AF_RECOVER_SHIFT_RECORDS → AF_BREAK_ROOM_SHELTER.
+
+**Cinderline Ridge**
+- INT_CR_WATER_PUMP → CR_RESTORE_WATER_PUMP → CR_WATER_TANK_CREEK (correct).
+- INT_CR_FIREBREAK → CR_ESTABLISH_FIREBREAK → CR_NORTH_FIREBREAK.
+- INT_CR_RIDGE_ROUTE → CR_CLEAR_RIDGE_ROUTE → CR_RIDGE_ROAD.
+- INT_CR_EVAC_SIGNAL → CR_SIGNAL_EVACUATION → CR_EVAC_STAGING.
+- INT_CR_RESCUE_CAMPERS → CR_RESCUE_CAMPERS → CR_CAMPGROUND_SHELTER.
+- INT_CR_LOOKOUT_BEACON → CR_ACTIVATE_LOOKOUT_BEACON → CR_LOOKOUT.
+
+Hollow Forest and Forgotten Valley act as positive comparisons: their PR #21 ObjectivePoints match the manifest Interaction records and the builder's expected region mapping. Keep those mappings as evidence, not as a reason to trust the current validator's weaker checks.
+
+### 3.5 Validator blind spot is common to all three affected maps
+
+The current PR #21 validator checks that:
+- each point has a unique ObjectiveId;
+- that ObjectiveId has an ObjectiveDefinition;
+- the point RegionId belongs to the map's region list;
+- the ProximityPrompt exists;
+- non-final objectives have a marker and final escape does not.
+
+It does not join the point's PointId to the Interaction record with the same ID, then compare that interaction's ObjectiveId and the builder's expected RegionId. It therefore allows valid-but-wrong ObjectiveIds/regions. The same logic lets all 15 misbound points pass the current static existence checks.
+
+**Required fix for all five maps:** compiler output must contain one canonical tuple per point:
+`PointId/InteractionId + ObjectiveId + RegionId + WorldInstanceId + PromptContract`.
+The validator must compare the exact tuple against the generated model. A point moved to another valid objective or valid region must fail even if the IDs individually exist.
