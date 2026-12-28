@@ -417,3 +417,21 @@ The manifests currently describe telegraph, counterplay and hardLimit text, but 
 For Cinderline Ridge, no manifest includes FuelLoad, SpreadDelaySeconds or ConnectedRegions. The source `WildfireSpreadService.Initialize` requires all three on every HazardZones region. The current greybox generator writes only RegionId/PrototypeOnly onto HazardZones containers and RegionVolume parts. MatchService explicitly initializes WildfireSpreadService for Cinderline before final match start; a production template copied from the current generator without extra authored values will return `InvalidWildfireRegion:<id>` during initialization.
 
 This is a concrete source/schema blocker, not a tuning suggestion. Add a separate versioned WildfireRegionSet and effect asset registry to the canonical manifest compilation contract. Keep the fire-propagation graph distinct from ordinary player Routes.
+
+
+## 17. Canonical manifest pipeline and generated extraction placement — 27 December 2026
+
+A fresh head-to-head recheck of PR #21 and PR #35 confirms that the five YAML manifests, Studio greybox generator/validator and production Luau compiler are three separate content representations:
+
+- PR #21 YAML carries Interactions and ObjectivePoints, but 15/18 point rows in Rookery, Ashglass and Cinderline currently repeat the first ObjectiveId and first RegionId.
+- PR #21 BuildFiveMapGreyboxes.lua and ValidateFiveMapGreyboxes.lua use independent in-file tables. Neither script reads or parses YAML. A successful generated-prototype validation is not evidence of YAML conformance.
+- PR #35 MapManifestCatalog is a hand-authored Luau projection. MapManifestCompiler consumes that projection, not the YAML, and omits Interactions, ObjectivePoints and ExtractionRegionId from both its input and compiled output.
+- MapLoader stores the compiled manifest alongside template marker folders but does not perform a complete per-point parity comparison between those independent representations.
+
+A second generator defect was confirmed: extraction marker position is assigned from the final entry of each map's ordered region array. This produces the wrong region for Forgotten Valley (FV_UNDERGROUND_SHELTER instead of FV_MOUNTAIN_EVAC_ROUTE) and Ashglass Foundry (AF_BREAK_ROOM_SHELTER instead of AF_SHIPPING_BAY). The validator only counts an extraction BasePart and does not compare the marker's ID/region to the canonical manifest. The Ashglass YAML also currently uses the incorrect Break Room Shelter region; the Forgotten Valley YAML uses the intended Mountain Evac Route region.
+
+The Rookery optional dependency difference remains current: YAML RF_RESTORE_PUBLIC_LIGHTS depends on RF_RESTORE_FAIR_POWER while generator and validator expect no dependency. Ashglass AF_RESTORE_SAFETY_LIGHTS has an empty dependency list in the latest PR #21 head; older notes identifying an Ashglass dependency mismatch are stale.
+
+See [[Development Intelligence/Deep Research - Five-Map Canonical Manifest Pipeline and Interaction Crosswalk Audit 2026-12-27]] for exact source SHAs, full per-map point tables, ExtractionRegionId requirements, compiler assertions, CI/Studio test plan and Codex implementation order.
+
+**Readiness impact:** all five maps remain DesignOnly / RuntimeReady=false. Static generator/validator success, compiler unit-test authoring, or a mergeable GitHub PR status is not proof of a lossless manifest pipeline or Studio runtime correctness.
