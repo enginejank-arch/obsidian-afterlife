@@ -332,3 +332,25 @@ Checked 27 December 2026:
 - [ ] Owner production acceptance.
 
 No game source files, assets, Roblox instances or tests were changed/created/executed by this audit.
+
+
+## Direct draft review links
+
+- [PR #14 — five-map runtime and threat effects](https://github.com/enginejank-arch/Afterlife/pull/14)
+- [PR #13 — lobby client runtime](https://github.com/enginejank-arch/Afterlife/pull/13)
+- [PR #20 — five-map catalog contract](https://github.com/enginejank-arch/Afterlife/pull/20)
+- [PR #21 — five-map manifest authoring](https://github.com/enginejank-arch/Afterlife/pull/21)
+- [PR #33 — manifest identity parity](https://github.com/enginejank-arch/Afterlife/pull/33)
+- [PR #34 — manifest compiler](https://github.com/enginejank-arch/Afterlife/pull/34)
+- [PR #35 — manifest compiler integration](https://github.com/enginejank-arch/Afterlife/pull/35)
+- [PR #17 — MatchPlace readiness/runtime composition](https://github.com/enginejank-arch/Afterlife/pull/17)
+- [PR #18 — durable MatchResultsRepository](https://github.com/enginejank-arch/Afterlife/pull/18)
+- [PR #19 — results/reward/return integration](https://github.com/enginejank-arch/Afterlife/pull/19)
+- [PR #26 — results/return port](https://github.com/enginejank-arch/Afterlife/pull/26)
+- [PR #27 — MatchPlace ShutdownCoordinator](https://github.com/enginejank-arch/Afterlife/pull/27)
+- [PR #28 — centralized shutdown wiring](https://github.com/enginejank-arch/Afterlife/pull/28)
+- [PR #40 — ThreatService orchestration](https://github.com/enginejank-arch/Afterlife/pull/40)
+- [PR #46 — policy/results stack](https://github.com/enginejank-arch/Afterlife/pull/46)
+- [PR #52 — disconnect policy commit-order fix](https://github.com/enginejank-arch/Afterlife/pull/52)
+
+These links are navigation to draft review surfaces only. They are not evidence that the branches are merged, integrated with each other or runtime-verified.
