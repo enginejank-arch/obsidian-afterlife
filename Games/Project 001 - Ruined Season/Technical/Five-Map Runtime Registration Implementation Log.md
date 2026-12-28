@@ -977,3 +977,15 @@ This validates spatial region references only. It does not create HazardWarnings
 Static cross-reference of the five map region tuples in BuildFiveMapGreyboxes.lua against MapManifestCatalog.Regions now confirms exact ordered parity for all five maps: HollowForest 7/7, ForgottenValley 7/7, RookeryFairgrounds 8/8, AshglassFoundry 8/8 and CinderlineRidge 8/8.
 
 Combined with MapLoader's exact HazardZones/RegionVolume check, the spatial region identity chain is now source-consistent from catalog to generator to loader. This remains static source verification; no generated Studio instances or physical bounds have been inspected.
+
+
+## Implementation wave 22 — exact map Threat ability identity validation
+
+**Date:** 2026-12-28  
+**Source handoff:** Afterlife draft PR #79
+
+MapLoader now requires the server-only ThreatAbilityDefinitions folder to contain exactly one Configuration per compiled manifest ThreatAbilities ID. Each Configuration must have Name=AbilityId; missing, duplicate and unexpected IDs reject the map template.
+
+The procedural generator already creates one Configuration per map ability ID. The MapLoader contract suite now contains 31 cases, including four Threat ability identity failures. This identity check gives Agent 2 a deterministic map-to-ability reference boundary.
+
+Target-region eligibility, approved AllowedRegionIds, ability profile versions, resource/cooldown policy, telegraph/effect definitions and numeric tuning remain unapproved and are not inferred from these identity markers.
