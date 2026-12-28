@@ -824,3 +824,6 @@ Still blocked:
 - No live DataStore, MessagingService, TeleportService, multi-server, published test-universe or human playtest evidence exists.
 
 The new policy/repository APIs must not be treated as operational matchmaking until the worker, transfer path, MatchPlace readiness and required verification gates are complete. Research and official platform cross-references: [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]].
+
+
+**Cross-branch authority warning:** source PR #32 claims OD-070 party-member Threat eligibility, but OD-070 is absent from the canonical owner-decision register and conflicts with OD-067's Survivor-only premade-party rule. This implementation branch follows canonical OD-067 until the Project Owner records/resolves OD-070. OD-069's prohibition on player role choice is independent and remains binding.
