@@ -983,3 +983,9 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 - No approved client providers are currently composed for resource collection feedback, crafting preview/results, shelter placement/repair operation status, personal extraction eligibility/progress, shared objective completion/escalation, Results, Rewards, Return transfer or reconnect/recovery status.
 - Agent 1/2/3 have been asked on PRs #69/#66/#70 to define only authorized self-only/public projections and operation identity/status/retry semantics. Agent 4 will not invent payload fields or mutation behavior.
 - Threat HUD displays server-projected ability/resource/cooldown/hazard state and server-confirmed movement effect results; ongoing self-only movement state and allowed ability phases remain Agent 2 dependencies.
+
+
+## Terminal client presentation and latest validation — 2026-12-28
+
+- Threat HUD hides in-play objective/hazard/resource/target/ability controls during Results/Returning/Closed and shows a compact status panel. Survivor Results distinguishes summary pending from unavailable reward status; Returning remains pending until hub handoff.
+- GitHub Actions run #292 passed three Rojo builds, compiled 109 Luau files and validated 36 registered test paths. TestEZ/Studio/device/multiplayer/live-service validation remains outstanding.
