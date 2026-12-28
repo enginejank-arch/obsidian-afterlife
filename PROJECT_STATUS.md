@@ -1,6 +1,6 @@
 # Ruined Season — verified project status
 
-**Canonical baseline inspected:** `enginejank-arch/obsidian-afterlife/main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`.
+**Canonical baseline inspected:** `enginejank-arch/obsidian-afterlife/main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c`; current main tip `378a8efbd5e32c89534a02089c48b630fc64d221` is a revert-only commit with the same tree.
 **Integrated launch gate:** [issue #105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105).
 **Evidence level:** GitHub source/PR inspection and structural CI only. No Roblox runtime verification is claimed.
 
@@ -11,8 +11,9 @@
 - `default.project.json` and `match.project.json` exist and map the current source tree. No Rojo build or Studio session was demonstrated in the audit environment.
 - Five map manifests exist. All are currently `manifestStatus: design-only` and `runtimeReady: false`; required map/catalog version fields remain TBD. This is correct fail-closed status.
 - MatchPlaceBootstrap currently constructs transfer/admission, profile and monetization services, then starts arrival. It does not compose the complete MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService gameplay graph.
-- Issue #95 describes missing operational cross-server queue worker, Forming-match fill, composite record/dispatch integration and restart/recovery tests.
-- Issue #96 requires MatchPlace composition and explicitly states that party membership must not prevent a member being selected as Threat.
+- Issue #94 is the OD-065/066 matchmaking umbrella. PR #93 supplies the outer MatchmakingAllocator and composite-transfer V2 foundations; PR #102 supplies PartyService and Q_GLOBAL queue/reservation/outbox primitives. These branches overlap and require coordinated integration.
+- Issue #95 remains open: the MatchmakingQueueService worker, MessagingService wake-up/polling, existing-Forming-match fill integration, source-server dispatch orchestration and restart/LaunchUnknown recovery are not operationally composed in WaitingRoomBootstrap.
+- Issue #96 remains open: canonical MatchPlaceBootstrap does not compose MatchRuntimeService, MatchService, RoleService/RoleHistoryStore, MapLoader or ObjectiveService. Derived Afterlife PRs #17/#24–#31 are subordinate export-target work and do not close the canonical composition gate. Party membership must not prevent a member being selected as Threat.
 - Issue #105 is the integrated V1 release gate: five production maps, exact lobby routing, gameplay transactions, results/returns and complete shop. Its latest derived Afterlife stack reports 28/40 MatchPlace structural modules present; 12 remain missing (see below).
 - The designated store agent retains ownership of catalog, SKU, pricing, purchase and entitlement implementation.
 
@@ -32,11 +33,11 @@ See [IMPLEMENTATION_INVENTORY.md](IMPLEMENTATION_INVENTORY.md) for branch/base/h
 Critical current findings:
 - Canonical #90 and #93 are dirty against old base SHAs.
 - Canonical #91/#92 are stacked on #90/#91; #92 is OD-069 and unapproved.
-- Canonical #99 and #102 are dirty, overlap shared map/matchmaking source and use stale bases. #101 is stacked on #99.
+- Canonical #93 and #102 are dirty and overlap LobbyPolicy, LobbyService, MatchBackend, MultiplayerConfig, service index and traceability; #93 has allocator/composite V2, while #102 has PartyService/Q_GLOBAL queue primitives. #99 and #102 are also dirty, overlap shared map/matchmaking source and use stale bases. #101 is stacked on #99.
 - Canonical #103 is clean against the inspected current main SHA. #104 is clean but stale-base.
 - Derived Afterlife PRs #5–#28 are open drafts. Their declared parent stacks must be preserved; #28 is stacked on #27 and wires centralized shutdown ownership.
 - Harness PR [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) is clean; GitHub Actions passes the expanded structural workflow: patch hygiene, Python syntax compilation, harness presence, Rojo JSON mapping/source presence and five-map identity validation.
-- Decision PR #107 is open; contract PR #108 and runtime PR #109 are open children of their existing parent stacks. No PR has been merged and no live runtime behavior has changed.
+- Decision PR #107 is open; contract PRs #108/#111/#112/#114 and runtime PRs #109/#115/#116 are open children of their existing parent stacks. PR #115 structural assertions passed for config names/values, queue/MatchBackend Party eligibility, MapCatalog role lookup and test registration; tests are authored but not Studio-executed. No PR has been merged and no live runtime behavior has changed.
 
 ## MatchPlace structural readiness (derived Afterlife stack)
 
