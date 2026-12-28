@@ -102,7 +102,11 @@ The canonical owner-decision register currently records OD-001 through OD-069 as
 
 The source implementation authorization recorded in the canonical register permits canonical vault source edits for already-approved requirements, together with related contracts, traceability and source-manifest updates. It does not authorize invented unresolved parameters, Studio/live-place execution, publishing, deployment or playtesting.
 
-PR #107 proposes OD-070, allowing a member of an intact party to be selected as Threat. OD-070 is not in the canonical main decision register. Its draft text supersedes the OD-067 Survivor-only party-role restriction and therefore conflicts with the current canonical approved decision. Do not treat PR #107 or branches based on it as authority until the owner decision is explicitly promoted into the canonical register.
+Agent 02's unmerged branch agent02/canon-reconstruction-od001-072-2026-12-28 (tip 2542cb50bd7f300c78085fdf9536e85a2cb8246d) records OD-070, OD-071 and OD-072 as owner-approved synchronization additions. It is 7 commits ahead of main and not diverged. Supporting draft PRs are #107 (OD-070) and #132 (OD-071); OD-072 is recorded from the latest owner instruction. Main has not yet received this controlled synchronization. The latest reconstructed title is Ruin Season; main still uses Ruined Season. Until the register is synchronized, keep both the main-branch authority state and the newer owner-approval evidence visible rather than silently rewriting either.
+
+OD-070 is recorded as owner-approved in Agent 02's unmerged OD-001–OD-072 reconstruction branch and supporting draft PR #107. It permits any member of an admitted party to become the match's sole Threat Controller during initial formation; the other party members remain Survivors in that MatchId. It supersedes only OD-067's initial Survivor-only party-role restriction. OD-067's party atomicity and Survivor-only active backfill rules remain. The approval evidence is newer than main, but the canonical main register has not yet been synchronized. Implementation must follow the latest owner-approved policy while the register update is coordinated. This creates a concrete source reconciliation task: Agent 01's current ResultValidator and PartyContinuityPolicy still enforce the former Survivor-only party rule and must be reconciled with OD-070 before the result/requeue path is considered correct.
+
+OD-071 is also recorded as owner-approved in Agent 02's reconstruction branch and draft PR #132. It approves the existing Match Client and Remote Protocol baseline but leaves final per-domain payload schemas, RequestId retention/encoding, numeric rate limits and reason-code registry to service-owner coordination. OD-072 records the current title as Ruin Season; it does not authorize bulk path, repository, asset or persistent storage renames.
 
 ## 4. High-risk game repository PR and branch families
 
@@ -208,6 +212,42 @@ PR #80: https://github.com/enginejank-arch/Afterlife/pull/80
 
 This branch must be reconciled with the existing Phase A transfer-attempt identity and the still-unresolved Phase B durable map/roster identity tuple. Do not overwrite or re-key existing transfer data.
 
+## 4.8 Unlinked active-agent branches and additional branch families
+
+Several current agent branches have no open PR head and must not be overlooked:
+
+| Agent branch | Main comparison | Observed work | Treatment |
+|---|---|---|---|
+| Agent 01 — agent01/live-swarm-integration-audit-2026-12-28 | 3 ahead / 0 behind; 3 files | Forward runtime integration audit and OD-069 existing-Forming-match research | Current, non-diverged audit branch; coordinate into the main integration plan |
+| Agent 02 — agent02/canon-reconstruction-od001-072-2026-12-28 | 7 ahead / 0 behind; 6 files | Owner-decision reconstruction OD-001–OD-072, current title correction and project index updates | High-priority canon synchronization candidate; not yet in main |
+| Agent 05 — agent05/gameplay-reconciliation-implementation-handoff-2026-12-28 | 1 ahead / 0 behind; 1 file | Gameplay reconciliation and implementation handoff | Design handoff only; no source authority change |
+| Agent 06 — agent06/visual-asset-reconciliation-2026-12-28 | 3 ahead / 0 behind; 2 files | Visual asset backlog and UI token/contrast review | Useful design evidence; not production assets or token approval |
+| Agent 08 — agent-8/canonical-performance-implementation | 41 ahead / 6 behind; 23 files | Disabled-by-default PerformanceDiagnostics, bounded 120-sample telemetry, ObjectiveService scan/index changes, public lobby discovery indexing, queue head/tail cursor changes and six local regression/stress tests | Source branch requires rebase and review; no measured runtime performance or Studio test evidence |
+| Agent 08 — agent-8/performance-ops-handoff | 0 ahead / 12 behind; 0 changed files | No unique changes against main | Stale branch; preserve until provenance and replacement are recorded |
+
+Agent 08's PerformanceDiagnostics is disabled by default and bounded. The branch's PerformanceBaseline explicitly states that no server frame time, client FPS, memory, clone duration, network throughput, DataStore latency or live concurrency target has been measured. The branch is a useful implementation candidate, not performance certification.
+
+### Historical map branch family
+
+The Afterlife repository has multiple unlinked Agent 03 map branches:
+- agent3/interaction-manifest-resolver-20261228 — 618 ahead / 11 behind main, 183 changed files.
+- agent3/interaction-resolver-current-20261228 — 679 ahead / 11 behind main, 185 changed files.
+- agent3/manifest-compiler-catalog-integration-20261228 — 625 ahead / 11 behind main, 183 changed files.
+- agent3/map-content-runtime-integration-20261228 — current PR #79 head; 24 changed files, but 71 ahead / 105 behind current Agent 01 head.
+- codex/rs-map-manifest-identity-parity — 273 ahead / 11 behind main, 62 changed files.
+- codex/rs-three-map-manifest-authoring — 270 ahead / 11 behind main, 61 changed files.
+- implementation/five-map-runtime-registration — 118 ahead / 11 behind main, 23 changed files.
+- implementation/five-map-greybox-authoring — 222 ahead / 11 behind main, 51 changed files.
+
+These are separate branch tips, not a single linear history. Pairwise comparisons show the current PR #79 branch is a later map-content tranche relative to the manifest/compiler branches, but it has diverged from the current Agent 01 base. Preserve all branches and reuse only after file-level provenance comparison.
+
+### Historical matchmaking branch family
+
+- codex/rs-durable-matchmaking-queue-v1 through v5 are distinct successive tips, not identical aliases.
+- The current Agent 01 queue repository and worker are expanded from the older v5 shape: current repository 1,033 lines versus v5 844; current worker 381 lines versus v5 306. Their current branches are heavily diverged, so do not overwrite the current versions with v5.
+- codex/rs-matchmaking-matchplace-implementation and its v2, v3 and v4 aliases in Afterlife all point to the exact same commit SHA 95da12c5585d7e731df794c2332150756fac4478. They are duplicate branch refs, not four independent implementations. Preserve until an authorized branch archival pass.
+- The corresponding vault v1–v4 branches have distinct commit SHAs and must not be treated as identical merely because their names are similar.
+
 ## 5. Matchmaking architecture comparison
 
 ### 5.1 Approved behavior
@@ -260,9 +300,9 @@ Relevant links:
 
 The PR #125 head contains a 1,429-line MatchmakingQueueRepository, 696-line MatchmakingQueueService, 263-line MatchmakingAllocator and 502-line CompositeMatchTransfer. It adds a FormingMatch index and group-scoped composite transfer.
 
-However, its branch ancestry passes through PR #107 / PR #109 OD-070 work. The source explicitly permits a party member to become Threat, which conflicts with canonical OD-067's Survivor-only premade parties. Its queue repository header also lists OD-070.
+However, its branch ancestry passes through PR #107 / PR #109 OD-070 work. That role rule is now recorded as owner-approved in Agent 02's unmerged OD-001–OD-072 reconstruction branch; it should not be treated as an unauthorized code path. The remaining major blocker is the stack's Phase B composite MatchId/transfer schema and PartyGroups persistence, which are not established by the current canonical Phase A transfer contract. The branch must also be reconciled with Agent 01's ResultValidator and PartyContinuityPolicy, which still enforce the superseded Survivor-only party rule.
 
-**Integration treatment:** conflicted. Do not merge the stack as-is. Its FormingMatch index and allocator may contain reusable work, but any reuse requires Agent 01/04 review, removal of unapproved OD-070 behavior, and tests proving whole-party Survivor-only composition.
+**Integration treatment:** blocked pending controlled OD-070–OD-072 synchronization, exact Phase B transfer-schema approval, and a source-level reconciliation with Agent 01's current branch. Its FormingMatch index, allocator and composite-transfer modules may contain reusable work, but they are not drop-in replacements for the current queue worker/admission/repository architecture.
 
 ### 5.4 Matchmaking recommendation
 
@@ -461,7 +501,8 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 31 Afterlife and 76 vault branches have no open PR head; each requires last-commit and unique-contribution review before archival classification.
+- 31 Afterlife and 76 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged; controlled synchronization into main remains pending.
 - The complete historical PR/commit lineage for all branches is not yet fully enumerated.
 - The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
 - The nested vault corpus's intended role and provenance are not yet established.
