@@ -20,3 +20,9 @@
 Track each selected clip through concept, owner approval, rig/authoring, review, rights/provenance, import, runtime integration, accessibility/performance validation and release. Record stable identity, owning rig/character, animation priority/state, cancellation/interruption behavior, source file, asset ID, owner, dependencies and acceptance evidence. The two Warden clips have published IDs and KeyframeSequences, were played on the Studio candidate rig, and failed visual review because their sampled poses bring a hand across the face. Neither is integrated.
 
 **Boundary:** Animation is presentation. It does not own movement, combat, interaction, objective progress, escape, damage, rewards or match outcomes.
+
+## Warden and Bellman generated candidates — 2026-12-28
+
+The AvatarGen jobs recorded in source provenance have completed. Hollow Forest Team Create v15 contains `ServerStorage.RuinSeasonArtCandidates.Warden Field Pursuer R02`; Rookery Fairgrounds Team Create v12 contains `ServerStorage.RuinSeasonArtCandidates.Bellman Midway Toll R01`. Both are original R15+ AvatarGen candidates with Studio-authored primitive silhouette dressing. Warden's seven added parts widen the hood/mantle/cloak silhouette. Bellman's five added brass/dark-enamel cylinder parts make a flared bell crown read at the captured distance, with stepped edges still visible.
+
+Both models are candidate-only with `RuntimeReady=false` and `ProductionReady=false`; AvatarGen returned no numeric persistent asset ID for either. No candidate was imported into a runtime map or threat service. The source `Art/Threats/Warden/animations.json` and `Art/Threats/Bellman/animations.json` hold prompts, job IDs, place versions, dressing revisions and review limitations. The old model path/version statements in the section above refer to the earlier Warden candidate checkpoint and are historical.
