@@ -109,7 +109,7 @@ function Coordinator:_dispatch(matchRecord: any, aggregate: any, participant: an
 	local claimIdentity = self._http:GenerateGUID(false)
 	if not nonEmpty(attemptId) or not nonEmpty(claimIdentity) then return "Pending", "ReturnIdentityUnavailable" end
 	local status, claimed, claimReason = self._repository:ClaimReturn(
-		aggregate.Result.MatchId, userId, attemptId, claimIdentity, aggregate.RecordRevision
+		aggregate.Result.MatchId, userId, attemptId, claimIdentity, aggregate.RecordRevision, destination
 	)
 	if status ~= "Claimed" or claimed == nil then
 		if status == "Completed" then return "Completed", nil end
