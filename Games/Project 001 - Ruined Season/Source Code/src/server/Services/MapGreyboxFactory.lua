@@ -160,6 +160,14 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 		config.Parent = objectives
 	end
 
+	local interactionMarkers = folder(model, "ObjectiveInteractionMarkers")
+	for index, node in ipairs(manifest.RequiredObjectives) do
+		local position = Vector3.new(-150 + (index - 1) * 60, 3, 35 + (index % 2) * 48)
+		local station = marker(interactionMarkers, node.ObjectiveId, position, Vector3.new(7, 1, 7), Color3.fromRGB(95, 205, 170))
+		station:SetAttribute("ObjectiveId", node.ObjectiveId)
+		station:SetAttribute("GreyboxOnly", true)
+	end
+
 	local resources = folder(model, "ResourceSpawns")
 	for index, label in ipairs(REGION_LABELS[mapId]) do
 		local node = marker(resources, "RESOURCE_NODE_" .. tostring(index), Vector3.new(-120 + index * 30, 2, 55), Vector3.new(3, 3, 3), palette.accent)
