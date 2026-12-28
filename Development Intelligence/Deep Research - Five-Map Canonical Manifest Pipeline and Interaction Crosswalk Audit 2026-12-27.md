@@ -167,7 +167,7 @@ The current MapManifestCompilerTest covers objective arrays, graph cycles, requi
 
 ## 6. Additional current source discrepancy: Rookery optional dependency
 
-The PR #21 YAML currently declares RF_RESTORE_PUBLIC_LIGHTS as depending on RF_RESTORE_FAIR_POWER. The generator objective table and validator expected table show no dependency. The current Ashglass YAML has an empty dependency list for AF_RESTORE_SAFETY_LIGHTS, matching the generator/validator expectation; older notes about an Ashglass dependency mismatch do not apply to this fetched head.
+The PR #21 YAML currently declares RF_RESTORE_PUBLIC_LIGHTS as depending on RF_RESTORE_FAIR_POWER. The generator objective table and validator expected table show no dependency. The current PR #21 Ashglass YAML has an empty dependency list for AF_RESTORE_SAFETY_LIGHTS, matching its generator/validator expectation. The vault-canonical Ashglass manifest still declares AF_LOCATE_CONTROL_STATION as its prerequisite. This is a design-authority migration discrepancy, not an internal PR #21 generator/validator mismatch. Earlier notes that placed the AF prerequisite in the PR #21 YAML are stale.
 
 Resolve Rookery from the canonical map design. If public lights are intended to be an independent optional task, remove the YAML edge through an approved source correction. If power restoration is an intended prerequisite, update the generator/validator projection and tests to use that edge. Do not silently pick one table as authoritative.
 
@@ -307,3 +307,10 @@ Relevant source:
 - [Roblox — Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary)
 
 **Codex instruction:** treat the adapter-required attributes as a runtime compatibility floor, not the complete map contract. The canonical compiler must also enforce InteractionId, RegionId, MapId/MapVersion and ExtractionRegionId parity. Do not add guessed ProgressAmount or cooldown values to make a template pass; keep them unresolved until approved.
+
+
+## 13. PR #35 / PR #40 implementation snapshot
+
+See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]]. This follow-on audit distinguishes the real PR #35 improvements (mode-aware loader, full nine-field version bundle and positive template fixtures) from the remaining gaps: the compiler reads hand-maintained Luau rather than YAML, omits Interactions/ObjectivePoints/ExtractionRegionId, TrustedInteractionAdapter is not injected into MatchService, and PR #40 ThreatService is not wired to MatchService/bootstrap or a concrete AbilityRuntime. It also records the Cinderline WildfireRegionSet initialization contract and test evidence boundary.
+
+The earlier section 5's MapVersion-only concern applies to the older greybox-authoring/runtime-registration branches, not the PR #35/40 MapLoader. Do not generalize that old defect to the newer source line: PR #35/40 compares all nine version-bundle attributes.
