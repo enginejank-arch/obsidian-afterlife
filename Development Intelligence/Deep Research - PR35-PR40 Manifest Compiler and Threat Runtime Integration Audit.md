@@ -368,3 +368,65 @@ The required objective contract needs a transaction coordinator with an explicit
 A true atomic single-process operation can be achieved only if both state changes are owned by one serialized coordinator with no yield between validation and commit and both mutations expose prepare/commit semantics, or by an explicitly designed durable saga/outbox with reconciliation. Do not describe two sequential service calls as atomic merely because the inventory sub-call is atomic.
 
 PR #54 changes no automated test file in its changed-file list. Its new adapter and InventoryService source are not accompanied by a new integration test proving the cross-domain objective/item transaction. No Studio run evidence was retrieved.
+
+
+## 15. Earlier transaction/lifecycle branch and later admission fixes
+
+The PR landscape contains another partial implementation line, separate from PR #35/#40:
+
+### PR #24–#27 stacked transaction/results/shutdown line
+
+| PR | Head branch / SHA | Source contribution | Boundary |
+|---|---|---|---|
+| #24 — five-map loader contract | `codex/rs-matchplace-five-map-loader-contract` / `48f7180a33a57348f7a525a8f268a910d59a6008` | MapCatalog/MapLoader mode-aware five-map schema and tests | Useful controller/loader foundation; still design-only and all maps fail closed |
+| #25 — gameplay transaction port | `codex/rs-matchplace-gameplay-transaction-port` / `fb686ececf30b1514bf2a4aef5e22c64c6050a46` | InventoryService, ResourceService, CraftingService, ShelterService and TrustedInteractionAdapter | A port-status doc records these as foundations requiring MatchPlace composition. TrustedInteractionAdapter requires manifest interaction records, not yet supplied by the five-map compiler; Objective interactions still progress through ObjectiveService without item cost. |
+| #26 — results/return port | `codex/rs-matchplace-results-return-port` / `504b9989f2fdfae0d75d906f788f72eafaa2e1d4` | MatchBackend/repositories, MatchResultsService, ReturnTransferBackend, ReturnToHubCoordinator, RequeueCoordinator and MatchService changes | Port-status doc calls out remaining composition/wiring. MatchService still uses the existing ObjectiveInteractionAdapter; MatchPlaceBootstrap is not among the changed files. |
+| #27 — shutdown coordinator | `codex/rs-matchplace-shutdown-coordinator` / `8a223947db230cb75054d20fba9566d4f82dd5e6` | Single-owner bounded ShutdownCoordinator and tests | Adds lifecycle owner code but does not change MatchPlaceBootstrap; presence does not prove it is constructed or called. |
+
+These PRs are open/draft/unmerged and are a distinct stack from PR #35/#40. Do not assume the services exist in the PR #35/40 branch or that the PR #24–27 stack contains the newer compiler/ThreatService code.
+
+### PR #33 — identity parity is narrower than manifest parity
+
+PR #33 (`codex/rs-map-manifest-identity-parity`) adds MapManifestCatalog identity fields and a test asserting:
+- five exact MapIds exist;
+- MapId, Pillar, SurvivalPillar, ThreatArchetypeId and ControllerMode match MapCatalog;
+- every map remains DesignOnly/RuntimeReady=false.
+
+This is useful identity parity, but it does not validate objective graphs, point/interaction tuples, extraction regions, item requirements, abilities, effects or numeric/catalog version bundles. It still describes MapManifestCatalog as a hand-maintained “code projection” of YAML; the test does not read the YAML. Do not call it full manifest parity.
+
+### PR #36 and #37 — Survivor and Combat domain owners
+
+PR #36 (`codex/rs-survivor-state-service`) adds SurvivorStateService and modifies RoleService with tests. PR #37 (`codex/rs-combat-service`) adds server-authoritative CombatService with effect/damage/revive lifecycle tests. PR #37's head is the base of PR #40, so CombatService is present in the PR #40 line.
+
+These are useful domain-owner candidates. They do not by themselves create the ThreatService AbilityRuntime adapter or MatchPlace composition. CombatService.ApplyEffect is not the six-method AbilityRuntime required by PR #40 ThreatService; an adapter must resolve catalog definitions, validate targets/costs, call the actual effect owner, and manage telegraph/recovery/cleanup. Do not infer that an AbilityRuntime exists because CombatService exists.
+
+### PR #51 — match admission departure race fix
+
+PR #51 (`codex/rs-match-runtime-admission-race`) extends PR #50's composition-contract branch and changes MatchRuntimeService plus MatchStartRetryScheduler/tests. The code queues PlayerRemoving events that occur while InitializeMatch is yielding, reconciles those departures through MatchService.HandlePlayerRemoving before StartMatch, aborts if a player leaves before initialization, and schedules bounded retryable start failures.
+
+This addresses an important roster race. However, it is a service-level change, not a composed server: PR #51 does not change MatchPlaceBootstrap. Its test files are authored code; no Studio execution evidence was observed.
+
+### PR #52 — Threat disconnect retry ordering
+
+PR #52 (`codex/rs-disconnect-policy-commit-order`) changes MatchService so it does not commit the Threat's DisconnectedUserIds idempotency marker until the disconnect policy returns a valid outcome. This allows a later PlayerRemoving delivery/retry to resolve a transient policy failure instead of being treated as already handled.
+
+The fix is a valuable state-ordering correction. The changed-file list contains MatchService only; no new test script was added in PR #52. Test the policy throwing, returning invalid/nil, transient retry succeeding, duplicate PlayerRemoving, and resolution/cleanup paths before considering it verified. PR #52 is still on the PR #51 branch line and not a general update to all MatchService copies.
+
+### PR #55 — matchmaking policy is separate
+
+PR #55 (`feature/od069-population-first-matchmaking`) is based on main and adds OD-069 MatchmakingPolicy plus tests and documentation. It is a population-first matchmaking policy change, not a five-map compiler or MatchPlace gameplay integration. Do not assume it is in the PR #24–27 or PR #35–40 branches.
+
+## 16. Current source-line comparison and integration decision
+
+The repository now has at least these distinct partial implementation families:
+1. **PR #21:** YAML/Studio manifest authoring, point-table defects and proposed Disaster Command Deck.
+2. **PR #24–#27:** mode-aware MapLoader, gameplay transaction service modules, results/returns, MatchService changes and ShutdownCoordinator.
+3. **PR #33–#35:** identity parity and Luau projection compiler plus full version-bundle MapLoader.
+4. **PR #36–#37 / #40:** SurvivorStateService, CombatService, ThreatAbilityCatalog and ThreatService.
+5. **PR #46–#53:** MatchRuntimeService/result/policy additions, composition contract, admission-race fix, disconnect retry fix and all-five readiness gate, but split across a chain with differing bases.
+6. **PR #54:** main-based prompt hardening and InventoryService, with RequiredItemAdapterNotIntegrated fail-closed behavior.
+7. **PR #55:** main-based OD-069 matchmaking policy, separate from the map/runtime stack.
+
+No single reviewed PR/branch contains all these domains with one canonical YAML-to-Luau compiler, point/interaction/extraction crosswalk, atomic objective+inventory transaction, mode-aware map loading, complete five-map effect assets, concrete AbilityRuntime, client Threat event/UI path, Cinderline WildfireRegionSet, full MatchPlace service composition, bounded shutdown and all-five readiness gate.
+
+**Codex must choose an explicit integration base and perform a full dependency graph/PR overlap review before porting.** File availability across the GitHub repository or PR ancestry is not proof that the services are in the same composition root.
