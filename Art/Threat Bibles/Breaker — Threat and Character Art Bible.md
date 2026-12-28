@@ -82,3 +82,8 @@ Orthographic views; grayscale silhouette lineup; head/shoulder/hand/foot studies
 - [ ] Asset provenance and lifecycle are recorded.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+
+
+## Audio event implementation dependency
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Grounding Blow, Ripper Charge, Forge Lock and Tempered Hide cue states. Current feature-branch source exposes BreachCharge/ShatterGrip barrier effects instead; no one-to-one ability mapping is established. Audio must not imply hit, damage, route lock or invulnerability unless the corresponding server outcome exists. Retain clear anticipation, impact and recovery boundaries.
