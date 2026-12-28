@@ -93,3 +93,7 @@ The prototype silhouettes are constrained by the five canonical Threat Art Bible
 - **Wildfire:** environmental fire system only. Its grammar is perimeter, wind, fuel, localized ignition, smoke and firebreak. Char is material history, not active danger; smoke must preserve route/objective readability; at least one viable evacuation route remains open. No fire creature.
 
 The current Studio studies are static silhouette/field blockouts. They do not implement the complete ability phase sequences, hazard boundaries, warning windows, collision or counterplay described in the bibles.
+
+### Warden ability scope discrepancy
+
+Agent 07's draft AudioAbilityCueMap includes HF_SHADOW_STEP (Entry/Exit), but the current Warden Art Bible ability grammar does not list ShadowStep. The static Warden silhouette study does not implement concealment/reappearance effects. Treat ShadowStep as an unconfirmed extension until Agent 05 and the owner confirm ability scope, audience and visibility semantics.
