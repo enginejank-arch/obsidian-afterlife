@@ -137,3 +137,13 @@ The edge-case research now includes cross-place teleport retry, reserved-server 
 ## Fourth-pass asset rights and geometry updates — 27 December 2026
 
 Current asset work must now pass [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19: per-asset ownership/rights, moderation, full dependency permissions, exact UniverseId grants, and model collision/render verification. Asset Privacy does not cover all asset types, and Restricted production-game permission grants are permanent. See the updated Art model catalog, animation registry, audio design bible and five-map 1v1 validation plan.
+
+
+## Ruined Season progression and shop workstream
+
+- [[Design/Progression/README - Progression Design]] — Salvage, XP, CareerLevel, Prestige and daily/weekly quest navigation.
+- [[Production/Ruined Season Shop Catalog Expansion/README - Shop Catalog Expansion]] — 114-row SKU crosswalk, pricing, copy economy, trade/death-loss and Codex handoffs.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — canonical owner-directed system design.
+- [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]] — platform and project research cross-check.
+
+These entries are present on the progression/economy feature branch. Merge/integration into the default main branch is a separate repository operation; do not infer that main or a local Obsidian checkout has updated until that branch integration/sync is verified.
