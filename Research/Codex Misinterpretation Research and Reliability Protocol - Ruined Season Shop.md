@@ -378,7 +378,7 @@ See [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conf
 ### F27 — Multiple hard-coded map specifications drift apart
 **Cause:** Map content exists independently in YAML, MapManifestCatalog.lua, the Studio generator's embedded map table and the validator's embedded expected table.
 **Symptom:** The generator and validator agree with each other but disagree with the canonical YAML. A self-consistent validator falsely appears to prove manifest conformance.
-**Confirmed example:** RF_RESTORE_PUBLIC_LIGHTS and AF_RESTORE_SAFETY_LIGHTS have prerequisites in YAML but the generator and validator both encode empty prerequisites.
+**Confirmed example:** RF_RESTORE_PUBLIC_LIGHTS has a prerequisite in current PR #21 YAML but not in the generator/validator. AF_RESTORE_SAFETY_LIGHTS differs across authorities: the vault-canonical manifest has AF_LOCATE_CONTROL_STATION, while current PR #21 YAML/generator/validator all use an empty dependency.
 **Control:** One canonical typed manifest source; deterministic compiler; generator and validator consume the same compiled revision/hash. Add a direct YAML-to-output conformance check.
 **Proof:** Change an intentional source dependency and demonstrate that compiler, generated projection and validator all update or fail.
 
