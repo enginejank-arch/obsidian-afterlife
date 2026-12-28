@@ -266,3 +266,4 @@ This is **identifier parity only**, not full semantic/config parity. The source 
 ## 13. Greybox generator/validator source audit
 
 See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. The current generator misplaces extraction markers in Forgotten Valley and Ashglass Foundry, misplaces Rookery shelter fallback and produces only flat tiles/straight route strips. The validator checks marker counts and abstract BFS but not extraction region identity, exact spawn ID-set parity, resource/shelter folders, prompt usability or physical traversal.
+undefined
