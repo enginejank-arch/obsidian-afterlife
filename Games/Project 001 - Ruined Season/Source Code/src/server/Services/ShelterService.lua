@@ -93,18 +93,17 @@ function ShelterService:_updatePlacementRecord(reservation: any, status: string,
 end
 
 function ShelterService:CanPlace(player: any, buildableId: string, placementRequest: any)
-	if not self._initialized or self._destroyed then return false, "ServiceUnavailable" end
+	if not self._initialized or self._destroyed then return "Rejected", nil, "ServiceUnavailable" end
 	local definition = self._definitions[buildableId]
-	if definition == nil then return false, "BuildableNotFound" end
+	if definition == nil then return "Rejected", nil, "BuildableNotFound" end
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
-		return false, "InvalidPlayer"
+		return "Rejected", nil, "InvalidPlayer"
 	end
 	local eligible, eligibilityReason = self._validatePlayer(player, definition)
-	if not eligible then return false, eligibilityReason or "PlayerNotEligible" end
-	if self._validatePlacement == nil then return false, "PlacementValidatorUnavailable" end
+	if not eligible then return "Rejected", nil, eligibilityReason or "PlayerNotEligible" end
 	local ok, validated, reason = self._validatePlacement(player, definition, placementRequest, self._context)
-	if not ok then return false, reason or "InvalidPlacement" end
-	return true, copy(validated), nil
+	if not ok then return "Rejected", nil, reason or "InvalidPlacement" end
+	return "Allowed", copy(validated), nil
 end
 
 function ShelterService:ReservePlacement(player: any, buildableId: string, placementRequest: any, requestId: string)
@@ -120,8 +119,8 @@ function ShelterService:ReservePlacement(player: any, buildableId: string, place
 		if prior.BuildableId ~= buildableId then return "Conflict", copy(prior), "RequestPayloadMismatch" end
 		return prior.Status, copy(prior), prior.Reason
 	end
-	local allowed, validated, reason = self:CanPlace(player, buildableId, placementRequest)
-	if not allowed then return "Rejected", nil, reason end
+	local placementStatus, validated, reason = self:CanPlace(player, buildableId, placementRequest)
+	if placementStatus ~= "Allowed" then return "Rejected", nil, reason end
 	local reservationId = self._matchId .. ":p:" .. tostring(player.UserId) .. ":" .. requestId
 	local reservation = {
 		ReservationId = reservationId, RequestId = requestId, BuildableId = buildableId,
@@ -248,13 +247,13 @@ function ShelterService:CancelPlacement(player: any, reservationId: string, reas
 	if typeof(player) ~= "Instance" or not player:IsA("Player") then return false, "InvalidPlayer" end
 	local reservation = self._reservations[reservationId]
 	if reservation == nil then return true, nil end
-	if reservation.OwnerUserId ~= player.UserId then return false, "ReservationOwnerMismatch" end
-	if reservation.State ~= "Reserved" then return false, "ReservationNotCancellable" end
+	if reservation.OwnerUserId ~= player.UserId then return "Rejected", nil, "ReservationOwnerMismatch" end
+	if reservation.State ~= "Reserved" then return "Conflict", copy(reservation), "ReservationNotCancellable" end
 	reservation.State = "Cancelled"
 	reservation.Reason = reason
 	reservation.Revision += 1
 	self:_updatePlacementRecord(reservation, "Succeeded", nil)
-	return true, nil
+	return "Succeeded", copy(reservation), nil
 end
 
 function ShelterService:GetPlacementStatus(matchId: string, userId: number, requestId: string)
@@ -264,7 +263,7 @@ function ShelterService:GetPlacementStatus(matchId: string, userId: number, requ
 	return record.Status, copy(record), record.Reason
 end
 
-function ShelterService:ApplyDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
+function ShelterService:ApplyStructureDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
 	if not self._initialized or self._destroyed then return "Unavailable", nil, "ServiceUnavailable" end
 	if typeof(effectId) ~= "string" or #effectId == 0 or not finite(amount) or amount <= 0 then
 		return "Rejected", nil, "InvalidDamage"
@@ -289,6 +288,10 @@ function ShelterService:ApplyDamage(structureId: string, effectId: string, amoun
 	elseif structure.Health < structure.MaximumHealth then structure.State = "Damaged" end
 	self.StructureChanged:Fire("StructureDamaged", self:_snapshot(structure), effectId, damageType)
 	return "Succeeded", self:_snapshot(structure), nil
+end
+
+function ShelterService:ApplyDamage(structureId: string, effectId: string, amount: number, damageType: string, sourceService: string)
+	return self:ApplyStructureDamage(structureId, effectId, amount, damageType, sourceService)
 end
 
 function ShelterService:RepairStructure(player: any, structureId: string, requestId: string)
