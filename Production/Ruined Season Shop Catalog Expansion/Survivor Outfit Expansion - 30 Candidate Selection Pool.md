@@ -63,6 +63,8 @@
 
 **Owner-label reconciliation note (resolved for concept drafting):** The review prompts for RS-SURV-021–030 used alternate labels that differed from the canonical names in this pool. The owner submitted REVISE against those IDs. For the revision brief, the canonical ID-to-name mapping in the tables below and in the owner-decision log is authoritative; alternate prompt labels are not treated as renames or reassigned concepts. The discrepancy is preserved for audit. The owner must still approve the revised concepts before any candidate advances.
 
+**Revision brief:** [[Production/Ruined Season Shop Catalog Expansion/Survivor Outfit Revision Design Brief - 30 Concepts]] — thirty mapped revision directions for owner review; no concepts approved.
+
 ## Original 15 candidates
 
 | ID | Candidate | Visual direction | Decision |
