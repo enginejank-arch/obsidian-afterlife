@@ -167,7 +167,7 @@ For every asset record:
 - Confirm exact asset type before applying Asset Privacy guidance.
 - Asset Privacy creation defaults apply only to newly created Images, Decals and Meshes. It is not retroactive.
 - Audio, Animations, Models, MeshParts, Packages and Videos have distinct privacy/permission workflows.
-- Open Use is irreversible; never select it merely to simplify a permission error.
+- For asset types governed by Asset Privacy, Open Use is irreversible; never select it merely to simplify a permission error. Other asset types use their own permission workflows.
 - Restricted game-level permission grants are permanent and cannot be revoked.
 - Collaborator permission to insert or edit is not the same as game-level permission to load at runtime.
 - Grant only the intended target UniverseId(s). Confirm if Waiting Room and MatchPlace share a UniverseId; do not infer it from display names or PlaceIds.
