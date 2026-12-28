@@ -227,3 +227,7 @@ Acceptance requires:
 - independent verifier evidence and owner approval are recorded.
 
 **Current truth:** this is a detailed authoring plan, not evidence that any Roblox animation clip has been authored, uploaded, assigned an asset ID or integrated.
+
+
+## Research and transition verification addendum
+Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Roblox Studio MCP, Codex Reliability and Asset Verification]] before animation generation. Add state-transition tests—not just per-clip previews—for interruption, cancellation, respawn, death, asset load failure, replication and reduced-motion. Animation markers remain presentation-only.
