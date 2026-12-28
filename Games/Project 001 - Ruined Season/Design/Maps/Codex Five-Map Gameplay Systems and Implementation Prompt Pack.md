@@ -641,3 +641,40 @@ Static inspection of that branch's current files found these concrete integratio
 - The map catalog, objective interaction adapter, resource/inventory/crafting/shelter services, controller abilities, environment hazard owner, client HUD and complete MatchPlace composition must be checked against current branch-tip source before implementation. Names in this prompt are responsibilities, not proof that matching modules/APIs exist.
 
 **Codex must reconcile these source facts with the latest API contracts and the live branch tip.** If source has advanced since this inspection, prefer current source and record the difference. Do not blindly copy these older blob-level observations into implementation assumptions.
+
+
+# 11. Full per-map design authorities — required reading before implementation
+
+Codex MUST read and implement against all five detailed blueprints, not infer map content from this master summary:
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/01 - The Hollow Forest Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/02 - The Forgotten Valley Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/03 - Rookery Fairgrounds Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/04 - Ashglass Foundry Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Complete Gameplay Blueprints/05 - Cinderline Ridge Complete Gameplay Blueprint]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Interaction and World-State Registry]]
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Gameplay Cohesion and Codex Build Standard]]
+
+Treat existing MapIds, ObjectiveIds, AbilityIds and route IDs as authoritative. The interaction registry reserves additional stable InteractionIds. The buildable placement-zone registry requires an explicit versioned manifest/compiler extension. Do not silently omit these registries or assume they are already consumed by runtime.
+
+# 12. Corrected source-branch reconnaissance — 27 December 2026
+
+The designated code-repository candidate is **enginejank-arch/Afterlife**, branch **feature/ruined-season-five-map-runtime-foundation**. This is a found branch, not proof that a local Codex/Studio workspace is connected or that this branch is the user's selected writable branch. Codex must verify the current tip before modifying anything.
+
+Reconciled current source facts from that branch:
+- `src/server/Services/MapCatalog.lua` blob `e8bc1f7ed9662081b2dd28152bc6fd4a5871f899` registers all five V1 MapIds and role/controller mode. Each entry still has `RuntimeReady = false`.
+- `src/server/Services/MapLoader.lua` blob `2fa0f32808f7f6edabbd164262f2673f24a3a6ff` calls `MapCatalog.IsKnown(mapId)`; do **not** report that this branch's MapCatalog/MapLoader whitelist is still limited to the original two IDs. However, MapLoader requires a physical `ThreatSpawn` BasePart plus map folders, which is not compatible with controller-only Tempest/Wildfire until the context/template contract is explicitly changed. Map templates/assets are not confirmed present.
+- `src/server/Services/ObjectiveService.lua` blob `6cf58331294e03b98fd484dea1b0fa542c2a438e` still hardcodes only `ForgottenValley` and `HollowForest` in `InitializeObjectives`. It expects objective folders/attributes, accepts caller-provided progress amounts after an upstream trusted adapter, and stores a match-wide `FinalEscapeComplete` flag rather than a per-user escape ledger.
+- `src/match/MatchPlaceBootstrap.server.lua` blob `8aee581b83a69bb0595d82bdfaa2f8f2ffb87f15` constructs backend, arrival/profile and monetization services, but does not construct the full match gameplay graph (MapLoader, ObjectiveService, RoleService, MatchService, MatchRuntimeService and related owners).
+- README at the inspected branch states actual map assets are absent and the full MatchPlace runtime is not integrated.
+
+These are branch-snapshot observations. If the live branch tip differs, Codex must inspect current source and amend this source-reconciliation note. Avoid carrying forward stale main-branch claims.
+
+# 13. Platform implementation references
+
+Before authoring runtime interactions, read current Roblox Creator Hub guidance:
+- [Instance streaming](https://create.roblox.com/docs/workspace/streaming) — streamed Workspace instances can load/unload on clients; server logic must not depend on a client retaining a distant instance.
+- [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary) — validate client-triggered state changes and proximity/permission claims on the server.
+- [Proximity prompts](https://create.roblox.com/docs/ui/proximity-prompts) — prompts are input/presentation affordances, not a security boundary.
+- [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote) — use remotes only as intent transport; the server owns authoritative state.
+
+The current API contracts and source code remain the implementation authority. These references do not authorize a new API shape without reconciliation.
