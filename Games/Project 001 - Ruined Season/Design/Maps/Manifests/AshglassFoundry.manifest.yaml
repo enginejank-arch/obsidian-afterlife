@@ -121,7 +121,7 @@ resources:
 shelterZones:
   - zoneId: AF_BREAK_ROOM_SHELTER
     regionId: AF_BREAK_ROOM_SHELTER
-    allowedBuildables: [BUILDABLE_REINFORCED_COVER, BUILDABLE_PORTABLE_WORKLIGHT]
+    allowedBuildables: [BUILDABLE_REINFORCED_COVER, BUILDABLE_HEAT_SHIELD_BARRIER]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
