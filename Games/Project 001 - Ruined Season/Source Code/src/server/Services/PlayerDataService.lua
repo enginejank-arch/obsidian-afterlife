@@ -7,7 +7,7 @@ PlayerDataService.__index = PlayerDataService
 
 local PurchaseFingerprint = require(script.Parent:WaitForChild("PurchaseFingerprint"))
 
-local SCHEMA_VERSION = 2
+local SCHEMA_VERSION = 3
 local LEASE_SECONDS = 120
 local MAX_RETRIES = 3
 local MAX_QUEUE_WAITERS = 32
@@ -54,6 +54,11 @@ local function defaultProfile()
 		EquippedCosmetics = {},
 		RewardTransactions = {},
 		DurableRewardGrants = {},
+		QuestProgress = {},
+		QuestOperations = {},
+		QuestClaims = {},
+		PlaytimeSecondsByDay = {},
+		PlaytimeOperations = {},
 		Receipts = {},
 		SessionLock = nil,
 		LastUpdatedAt = os.time(),
@@ -103,7 +108,11 @@ local function normalizeProfile(source: any)
 			if isNonNegative(value) then profile.Stats[key] = value end
 		end
 	end
-	for _, field in ipairs({ "OwnedCosmetics", "EquippedCosmetics", "RewardTransactions", "DurableRewardGrants", "Receipts" }) do
+	for _, field in ipairs({
+		"OwnedCosmetics", "EquippedCosmetics", "RewardTransactions", "DurableRewardGrants",
+		"QuestProgress", "QuestOperations", "QuestClaims", "PlaytimeSecondsByDay",
+		"PlaytimeOperations", "Receipts",
+	}) do
 		if typeof(source[field]) == "table" then profile[field] = table.clone(source[field]) end
 	end
 	return profile, nil
@@ -119,6 +128,8 @@ local function safeProfile(profile: any)
 		Stats = table.clone(profile.Stats),
 		OwnedCosmetics = table.clone(profile.OwnedCosmetics),
 		EquippedCosmetics = table.clone(profile.EquippedCosmetics),
+		QuestProgress = table.clone(profile.QuestProgress),
+		PlaytimeSecondsByDay = table.clone(profile.PlaytimeSecondsByDay),
 	}
 end
 
@@ -134,6 +145,10 @@ function PlayerDataService.new(dependencies: any)
 	local self = setmetatable({}, PlayerDataService)
 	self._players = dependencies.Players
 	self._httpService = dependencies.HttpService
+	self._progressionPolicy = dependencies.ProgressionPolicy
+	if self._progressionPolicy ~= nil then
+		assert(typeof(self._progressionPolicy.GetLevelForExperience) == "function", "ProgressionPolicyContractRequired")
+	end
 	self._clock = dependencies.Clock or os.time
 	self._jobId = dependencies.JobId or game.JobId
 	self._leaseSeconds = dependencies.LeaseSeconds or LEASE_SECONDS
@@ -160,6 +175,16 @@ end
 
 function PlayerDataService:_now(): number
 	return self._clock()
+end
+
+function PlayerDataService:_recalculateLevel(profile: any)
+	if self._progressionPolicy == nil then return end
+	local ok, level = pcall(function()
+		return self._progressionPolicy:GetLevelForExperience(profile.Experience)
+	end)
+	if ok and isFinite(level) and level >= 1 then
+		profile.Level = math.floor(level)
+	end
 end
 
 function PlayerDataService:_enqueue(userId: number, operation: any, allowClosing: boolean?)
@@ -559,6 +584,7 @@ function PlayerDataService:GrantRewardTransaction(userId: number, transactionId:
 		end
 		current.Currency += grant.Currency or 0
 		current.Experience += grant.Experience or 0
+		self:_recalculateLevel(current)
 		if typeof(grant.Stats) == "table" then
 			for statName, amount in pairs(grant.Stats) do
 				current.Stats[statName] += amount
@@ -609,6 +635,7 @@ function PlayerDataService:ApplyDurableRewardGrant(player: any, envelope: any)
 		end
 		current.Currency += grant.Currency or 0
 		current.Experience += grant.Experience or 0
+		self:_recalculateLevel(current)
 		if typeof(grant.Stats) == "table" then
 			for statName, amount in pairs(grant.Stats) do current.Stats[statName] += amount end
 		end
@@ -684,6 +711,7 @@ function PlayerDataService:GrantPurchase(
 
 		current.Currency += grant.Currency or 0
 		current.Experience += grant.Experience or 0
+		self:_recalculateLevel(current)
 		if typeof(grant.CosmeticId) == "string" and grant.CosmeticId ~= "" then
 			current.OwnedCosmetics[grant.CosmeticId] = true
 		end
