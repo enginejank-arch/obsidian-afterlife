@@ -1,10 +1,12 @@
 # Project 001 — Decisions and Risks Index
 
-**Scope:** Project 001 — Ruined Season  
+**Scope:** Project 001 — Ruin Season (legacy folder paths retained)  
 **Status:** Navigation and accountability index; not a duplicate decision authority.  
 **Rule:** The linked canonical owner-decision and architecture registers own the actual decision text, approval state and risk detail. Update those records first; update this index when authority or navigation changes.
 
 ## Canonical decision authorities
+
+- [[Games/Project 001 - Ruined Season/Ruin Season Canon Reconstruction and OD-001-072 Decision Crosswalk]] — current reconstruction and full OD-001–OD-072 index.
 
 0. [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — scope and current authority map for every project domain.
 
@@ -81,3 +83,11 @@ OD-060 through OD-069 are owner-approved and recorded in the canonical project a
 ## Current approval and implementation distinction
 
 Owner approvals: **0 Pending / 69 Approved / 0 Rejected**. This is a policy count, not an implementation count. The canonical main source remains behind the latest lobby/match contract in several areas; see the current implementation traceability addendum and open issues #95 and #96.
+
+
+## Owner-approved amendments — 28 December 2026
+- **OD-070:** any member of an intact admitted party may be selected as the sole Threat Controller during initial role assignment; OD-067 active-match Survivor-only backfill remains.
+- **OD-071:** Match Client and Remote Protocol baseline approved; per-domain payload/rate details remain unresolved.
+- **OD-072:** current title is **Ruin Season**, superseding earlier Ruined Season current-title references. Preserve historical paths/identifiers until a separate migration is approved.
+
+The consolidated register's original OD-001–OD-069 record is preserved; the latest amendments are appended there. The reconstructed owner-decision total is 72 approved, but OD-070/071 source PRs and this amendment remain unmerged until reviewed.

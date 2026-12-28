@@ -1,7 +1,7 @@
 # Ruined Season — Consolidated Owner Decision Brief and Approval Register
 
 **Date:** 26 December 2026  
-**Status:** OD-001 through OD-069 are owner-approved (OD-069 approved with modification on 27 December 2026)  
+**Historical main-register baseline:** OD-001 through OD-069 were owner-approved (OD-069 approved with modification on 27 December 2026). OD-070 through OD-072 are recorded in the dated synchronization addendum at the end of this register.  
 **Authority:** Only the project owner can approve product policy, numeric balance, scope, monetization, retention and release decisions  
 **Original execution boundary:** Vault-only documentation. On 27 December 2026, the Project Owner separately authorized implementation of already-approved requirements through the active execution instruction. This does not approve unresolved numeric/product parameters or alter release/playtest gates.
 
@@ -340,3 +340,73 @@ This directive does not approve any candidate concept in that register and does 
 **Architecture identifier clarification:** the historical file path [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]] is an architecture specification with canonical document ID RS-LOBBY-MATCH-ARCH-001. Its former OD-067 label is not an owner decision ID; current owner decision OD-067 is party-aware public matchmaking.
 
 **OD-069 status:** Approved with modification by the Project Owner on 27 December 2026. The unified population-first queue and compatible-Forming-match fill policy are approved subject to the exact constraints below. The solo role-ticket/player role-choice proposal is rejected and must not be implemented. No player may choose, request, ticket, opt into, or opt out of Survivor or Threat Controller assignment through matchmaking. Role assignment is server-authoritative through the canonical RoleService/fairness system; exactly one human Threat Controller is assigned per valid match and every other participant is assigned Survivor. Existing OD-060, OD-065, OD-066, OD-067 and OD-068 requirements remain controlling. Queue priority must not override whole-party reservations or enable active backfill except under OD-067's explicit BackfillOpen conditions.
+
+
+---
+
+## 18. Owner-approved decision synchronization — OD-070 through OD-072 (28 December 2026)
+
+**Current reconstructed status:** OD-001 through OD-072 are owner-approved. The original OD-001–OD-069 approval record is preserved. OD-070 and OD-071 were recovered from explicit owner-approval evidence in open draft PRs #107 and #132; those records require controlled synchronization into the canonical main branch. OD-072 is the Project Owner's explicit current instruction in the 28 December 2026 execution conversation.
+
+### OD-070 — Party-independent initial Threat eligibility
+
+**Status:** APPROVED.  
+**Source:** Project Owner instruction recorded in open vault PR #107; source/runtime follow-up PR #109 is also open and unmerged.
+
+- Party/group identity remains atomic for queue admission and continuity.
+- Any member of an admitted party may be selected as the match's sole human Threat Controller during initial match formation.
+- Other members of that party become Survivors in the same MatchId.
+- Role assignment occurs against the final authoritative roster.
+- Existing 2–12 capacity, exactly one Threat Controller, 1–11 Survivors and OD-065 whole-group admission remain unchanged.
+- OD-070 supersedes only OD-067's initial Survivor-only party-role restriction.
+- OD-067's Survivor-only active-match public backfill rule remains unchanged.
+
+**Reason:** Preserve party integrity without excluding a party member from the single server-assigned Threat role.  
+**Affected systems:** PartyService, matchmaking policy/queue, final roster construction, RoleService, immutable result validation, party continuity, API contracts and tests.  
+**Implementation:** UNVERIFIED on canonical main. PR #66 still describes a ResultValidator enforcing OD-067's Survivor-only party rule; the source stack must be reconciled before claiming OD-070 implemented.
+
+### OD-071 — Match Client and Remote Protocol baseline
+
+**Status:** APPROVED.  
+**Source:** Project Owner approval recorded in open vault PR #132 (28 December 2026); documentation PR remains draft/unmerged.
+
+Approves the existing Match Client and Remote Protocol baseline, including:
+
+- Five remote names and directions.
+- Versioned request/response/event envelopes.
+- Client RequestId versus server OperationId separation.
+- Deduplication and retry semantics.
+- MatchId, MapVersion and revision binding.
+- Safe status/reconnect behavior.
+- Server-authoritative routing and privacy boundaries.
+- Compatibility with existing lobby remotes.
+
+**Explicitly unresolved:** final per-domain payload schemas, RequestId encoding/retention, numerical/rate limits and reason-code registry remain service-owner coordination work. Generic ItemUse remains disabled pending an approved effect owner. No lobby migration or shared-service ownership transfer is implied.
+
+**Affected systems:** Match Client and Remote Protocol API contract, MatchPlace remotes, snapshot publishers, client state providers, request handlers, accessibility/UI consumers and tests.  
+**Implementation:** UNVERIFIED on canonical main. PR #132 is documentation-only and does not prove runtime remote wiring or Studio validation.
+
+### OD-072 — Current game title is Ruin Season
+
+**Status:** APPROVED.  
+**Source:** Project Owner's explicit instruction in the 28 December 2026 Agent 02 activation and execution conversation: the current canonical game name is **Ruin Season**.
+
+- Use **Ruin Season** for current-facing identity, project descriptions, dashboards, specification titles and new documentation.
+- **Ruined Season** is superseded as the current title.
+- **Afterlife** remains historical repository identity and provenance, and may remain in old filenames, commit history, compatibility identifiers and persistent storage names where migration has not been approved.
+- Do not bulk-rename vault paths, backlinks, DataStore names, Roblox assets, package identifiers or repository names under this decision. Any such migration requires dependency, link, asset, source and data compatibility review.
+- Existing documents that preserve the prior title remain historical evidence until individually updated through a controlled migration.
+
+**Supersedes:** DI-DEC-0002's current-title wording and any lower-authority current-facing title reference that says Ruined Season. It does not invalidate the historical record of the earlier owner decision.  
+**Affected systems:** Project 001 landing page, current specification index, decision navigation, current-facing policy and newly authored documents.  
+**Implementation:** Documentation amendment in this branch; source/runtime identity is not implied to have been renamed.
+
+### Current count and synchronization boundary
+
+- OD-001–OD-069: recorded in canonical main before this amendment.
+- OD-070: owner-approved; source evidence in open vault PR #107.
+- OD-071: owner-approved; source evidence in open vault PR #132.
+- OD-072: owner-approved by the latest explicit owner instruction.
+- Reconstructed total: **72 approved / 0 known rejected**.
+- Main-branch synchronization and review remain pending until this documentation branch is reviewed and merged.
+- Approval does not establish implementation, verification, playtest authorization or release readiness.

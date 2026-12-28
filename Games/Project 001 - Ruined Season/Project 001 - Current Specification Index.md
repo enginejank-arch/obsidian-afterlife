@@ -2,7 +2,7 @@
 
 **Role:** navigation only. Canonical requirements and decisions remain in their linked documents.  
 **Project ID:** 001  
-**Official title:** Ruined Season
+**Official title:** Ruin Season
 
 ## 1. Identity and game design
 - [[Games/Project 001 - Ruined Season/Project 001 Subject Authority Crosswalk]] — current subject ownership and staged migration map.
@@ -55,6 +55,12 @@
 - [[Development Intelligence/README - Development Intelligence]]
 - [[Development Intelligence/Transferability and Lessons Library]]
  
+
+## Latest owner decision amendments
+- [[Games/Project 001 - Ruined Season/Ruin Season Canon Reconstruction and OD-001-072 Decision Crosswalk]] — full canon reconstruction, OD-001–OD-072 crosswalk, implementation distinction and swarm conflict report.
+- OD-070 permits any admitted party member to be selected as the sole Threat Controller during initial role assignment; OD-067 active-match backfill remains Survivor-only.
+- OD-071 approves the Match Client and Remote Protocol baseline; per-domain schemas and numeric limits remain service-owner work.
+- OD-072 sets the current game title to Ruin Season. Legacy folder paths and compatibility identifiers are preserved pending safe migration.
 
 ## Authority note
 Ruined Season-specific requirements remain project-scoped. Portfolio-wide standards and reusable lessons live in Development Intelligence. The vault is authoritative for code and project truth; GitHub is a sync/export channel. Static source presence is not runtime verification.
