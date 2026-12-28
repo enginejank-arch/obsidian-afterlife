@@ -292,3 +292,18 @@ The current source YAML drafts are design-only/runtimeReady=false. They contain 
 - [ ] Verification separately authorized.
 
 No source files, map assets, compiler code or tests were created.
+
+
+## Streaming-safe interaction and asset ownership research delta — 27 December 2026
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
+
+**Contract implications — proposed until owner-approved schema migration**
+- Add stable InteractionId-to-server-marker resolution and prohibit client-supplied target Instances or hierarchy paths.
+- Add interaction role/phase/state, server range/LOS, work-time, rate-limit and operation-idempotency metadata.
+- Add interaction presentation/streaming lifecycle metadata: client prompt may stream out, server objective state must not.
+- Add collision authority, physics ownership policy, state authority and streaming policy to authored gameplay asset metadata.
+- Define reliable state-revision/snapshot recovery for objective, route, hazard, inventory and individual escape state; transient VFX may be unreliable.
+- Add a versioned accessibility profile that maps to PreferredTextSize, PreferredTransparency, ReducedMotionEnabled and audio category controls.
+
+This note does not automatically amend API Version 1.0 to an approved implementation contract. A schema change requires a versioned proposal, migration/compatibility report and owner acceptance before Codex implements it.
