@@ -28,6 +28,8 @@ Each daily objective grants **100 Salvage + 60 XP**. Completing all three grants
 | DAILY_XP_01 | Leave a Mark | Earn 250 Match XP | XP from any valid match, either role |
 | DAILY_TIME_01 | Stay in the Field | Accumulate 15 eligible live-match minutes | Any map, either role |
 
+**Match XP definition:** for the 250 / 2,500 XP quest objectives, Match XP means the direct XP credited by a finalized match reward envelope before applying any quest-completion XP bonuses. XP granted by daily/weekly quest rewards, milestone grants or other non-match sources does not count toward these two objectives. This prevents a quest reward from recursively completing or advancing its own XP objective.
+
 All three may progress during the same normal match session. Do not force three separate sessions. If a match is interrupted, only finalized eligible match summaries contribute. A player does not need to win or survive to count a match if the match result contains a valid participation record.
 
 ## 3. Weekly board
@@ -43,7 +45,7 @@ Complete **any 3 of 4** standard weekly objectives. Each completed objective gra
 | WEEKLY_TIME_01 | Hours in the Dark | Accumulate 120 eligible live-match minutes | Any map, either role |
 | WEEKLY_CONTRIB_01 | Make It Count | Record 12 approved contribution events | Events from either role's approved action map |
 
-The contribution event map must be authored from real gameplay systems. It should include suitable Survivor and Threat contributions, such as objective progress, rescues, information denial, pressure/interception, ability use that materially affects a state, and validated environmental interactions. Do not use raw client RemoteEvent counts, damage spam, emote spam or repeated no-op interactions.
+The contribution event map must be authored from real gameplay systems and mapped to approved server event IDs for both roles. Example categories in this document are candidate mapping guidance, not permission to invent event types. Do not activate WEEKLY_CONTRIB_01 until the source action map and tests prove valid Survivor and Threat events. Until then, hide/disable this weekly card and keep the other three objectives available; do not silently replace it with an easier objective. Do not use raw client RemoteEvent counts, damage spam, emote spam or repeated no-op interactions.
 
 Quest objectives are deliberately overlapping. Players can complete matches, earn XP, accumulate time and contribute during the same core loop. No quest should ask the player to throw a match, avoid a teammate, delay an objective, take damage, stay idle, or use a particular paid cosmetic.
 
