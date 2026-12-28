@@ -89,3 +89,9 @@ API contracts are part of the Obsidian knowledge vault, not a substitute for the
 ## Current cross-contract reconciliation
 
 - [[Architecture/2026-12-27 Ruined Season P0 Architecture and Contract Reconciliation Status]] — ordered P0 producer/consumer contract closure, owner-policy crosswalk and remaining source gaps.
+
+
+## 7. Progression, quests and earned economy
+
+- [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — Salvage wallet, atomic in-experience cosmetic purchases, match XP, quest progress/rewards, infinite CareerLevel and optional Prestige.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — governing service ownership and persistent profile semantics.
