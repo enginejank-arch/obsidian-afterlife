@@ -6,6 +6,7 @@
 local LobbyPolicy = require(script.Parent.LobbyPolicy)
 
 local LobbyService = {}
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 LobbyService.__index = LobbyService
 
 local function isPlayer(players: any, player: any): boolean
@@ -421,7 +422,7 @@ end
 function LobbyService:SetMapSelection(lobbyId: string, mapId: string)
 	if not self:_isAvailable() then return false, nil, "ServiceUnavailable" end
 	if typeof(lobbyId) ~= "string" then return false, nil, "InvalidLobbyId" end
-	if mapId ~= "ForgottenValley" and mapId ~= "HollowForest" then
+	if not MapCatalog.IsKnown(mapId) then
 		return false, nil, "InvalidMapId"
 	end
 	local lobby = self._lobbies[lobbyId]
