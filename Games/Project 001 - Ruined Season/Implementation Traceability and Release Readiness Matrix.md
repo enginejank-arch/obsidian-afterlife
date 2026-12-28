@@ -843,3 +843,8 @@ The current MatchPlaceReadinessGate's named service module list is structurally 
 | Runtime tests / deployment | Not run | New tests are authored/registered only; no Roblox Studio, live persistence/teleport, multiplayer, publish or deploy result is claimed. |
 
 Do not promote PR #46 module presence or authored test count into launch-complete status. The release verdict remains **NOT LAUNCH READY** until every mandatory user-visible journey and production acceptance gate passes.
+
+
+## Reward outbox ambiguity hardening — latest source update
+
+PR #46 now releases a reward claim only for an explicitly recognized transient failure. An unclassified profile-application outcome keeps the claim until lease expiry and schedules replay of the same GrantId + PayloadFingerprint; it is never treated as definitely unapplied. RewardService has a deterministic lease-expiry replay regression test. This is authored source/test coverage only; no profile DataStore or Studio execution is claimed.
