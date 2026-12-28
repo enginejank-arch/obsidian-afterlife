@@ -5,8 +5,15 @@
 local Players = game:GetService("Players")
 local ServerScriptService = game:GetService("ServerScriptService")
 local Services = ServerScriptService:WaitForChild("RuinedSeasonServices")
-local ObjectiveService = require(Services:WaitForChild("ObjectiveService"))
-local Diagnostics = require(Services:WaitForChild("PerformanceDiagnostics"))
+local testModules = Instance.new("Folder")
+testModules.Name = "ObjectiveServicePerformanceTestModules"
+testModules.Parent = ServerScriptService
+local diagnosticsModule = Services:WaitForChild("PerformanceDiagnostics"):Clone()
+diagnosticsModule.Parent = testModules
+local objectiveModule = Services:WaitForChild("ObjectiveService"):Clone()
+objectiveModule.Parent = testModules
+local ObjectiveService = require(objectiveModule)
+local Diagnostics = require(diagnosticsModule)
 
 local player = Players:GetPlayers()[1]
 assert(player ~= nil, "Run this server test with at least one connected test player")
@@ -166,6 +173,7 @@ service:Destroy()
 template:Destroy()
 Diagnostics.Reset()
 Diagnostics.Enabled = diagnosticsWasEnabled
+testModules:Destroy()
 
 print(string.format(
 	"ObjectiveServicePerformanceTest: %d chain nodes, %d direct dependents, fan-in behavior and 256 accepted ledger interactions passed; chain_ms=%.3f",
