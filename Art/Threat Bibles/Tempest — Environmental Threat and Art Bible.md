@@ -78,3 +78,8 @@ Skyline storm-front studies; cloud/front silhouette variants; wind-direction fla
 ## Audio event implementation dependency
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Tempest's forecast/warning/active/recovery cues. Audio should follow server-authoritative pressure, water, power and structural state. Flood sound and warning must agree with the actual FloodSurface collision/passability state; blackout must preserve essential UI warnings; structural stress must not sound like confirmed collapse unless collapse is implemented. All cues retain directional/visual/caption equivalents.
+
+
+## Threat runtime profile and audio integration audit
+
+Before implementation, follow [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]. PR #40 defines the four Tempest abilities but does not yet implement their AbilityRuntime effects or approved AudioProfiles. FV_STRUCTURAL_SHOCK currently uses EffectRoute=Shelter; its true environmental effect owner must be explicitly resolved before audio wiring. Flood cues must still track actual authoritative passability.
