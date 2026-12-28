@@ -74,3 +74,5 @@ The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library
 All new Agent 06 concepts remain proposals/prototypes until per-asset approval, rights/provenance review, technical acceptance and integration evidence are recorded.
 
 - [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]] — maps prototype assemblies to existing model IDs and records proposed RF/AF/CR/VAL/HFR/Threat IDs without promoting them.
+
+- [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] — 22 stable ModelIds, source provenance, lifecycle state and acceptance gates for the 17 landmark and five Threat presentation prototypes.
