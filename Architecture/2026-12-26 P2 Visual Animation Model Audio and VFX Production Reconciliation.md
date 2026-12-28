@@ -193,3 +193,33 @@ Future ideas:
 - [ ] Verification separately authorized.
 
 **No binary assets, Roblox instances, source code, tests or uploads were created.**
+
+## Fourth-pass asset rights, permission and geometry production gates — 27 December 2026
+
+The current asset lifecycle needs one additional separation between importing a file and having a production-usable runtime asset. Use the detailed [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19 as the platform authority.
+
+### Permission and provenance gate
+
+For every Mesh, Image, Decal, Texture, Animation, Audio, Model, Package, Video or other Roblox asset, record its exact asset ID/type, owner account or group, source creator, license/permission basis, moderation state, privacy/access mode, dependent asset IDs and target UniverseId permission evidence.
+
+Do not treat Roblox Asset Privacy as a universal permission switch: it sets creation defaults only for new Images, Decals and Meshes. Audio, Animations, Models, MeshParts, Packages and Videos have separate permission defaults/workflows. Each restricted dependency must have its own access check. A collaborator's ability to insert an asset is not proof the game itself can load it.
+
+**Production permissions are a release action:** a restricted-asset grant to a game is permanent and cannot be revoked. Verify first in an isolated development UniverseId; grant production UniverseId access only after a separate owner-approved asset release decision. Do not choose Open Use simply to bypass the correct permission process. Verify whether all deployed places share one UniverseId; any distinct universe requires an explicit independent grant.
+
+### Model and collision gate
+
+- Every model family specifies render geometry separately from collision proxy and interaction attachments.
+- Inspect MeshPart CollisionFidelity in Studio's collision visualization. PreciseConvexDecomposition is not a 1:1 render match and has the highest computation cost. Prefer simple Box/Hull for small/noninteractive props and custom invisible collision helpers for large complex route-critical geometry when validated.
+- Confirm doorways, cover, shelters, resource nodes, objective props, route openings, extraction paths and high-ground routes using the actual player rig and collision proxies.
+- Choose RenderFidelity from device and distance tests. Preserve Warden/Bellman/Breaker silhouettes, map landmark recognition and Tempest/Wildfire warning boundaries at far distances and LOD transitions.
+- Never attempt to assign MeshPart.MeshId from Luau; the property is not script-writable. Use an imported Studio MeshPart or a documented AssetService mesh creation workflow with error/fallback handling.
+- A Creator Store asset may include scripts. Inspect them and disable unreviewed scripts before insertion/use. Verify every embedded dependency and rights basis.
+
+### Animation and audio gate
+
+- Animation assets require exact owner/permission/rig validation; an uploaded animation ID is not proof the target experience has access or the rig is compatible.
+- Audio privacy is separate from Asset Privacy. Verify the target experience's audio permission, moderation and rights. Import requirements include supported audio format and file constraints; successful transcode is only one gate, not a runtime permission result.
+- A missing/denied/removed asset must resolve to a safe fallback without blocking MatchPlace readiness or hiding critical threat cues.
+- Use stable symbolic IDs in design/gameplay contracts; only the validated asset registry maps these to actual Roblox asset IDs.
+
+Do not promote a written spec, generated preview, imported asset or editor preview to Integrated/Verified/Released without the appropriate permission and runtime evidence.
