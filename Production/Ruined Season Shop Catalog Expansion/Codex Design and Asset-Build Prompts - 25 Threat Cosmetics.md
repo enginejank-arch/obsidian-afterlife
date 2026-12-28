@@ -209,3 +209,14 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+## Fifth-pass mesh, animation and package class rules
+
+Before building a Threat cosmetic, identify its representation type:
+- Warden, Bellman and Breaker are embodied character presentation assets. Confirm the actual approved rig/asset class before applying avatar, accessory or game-only MeshPart rules.
+- Tempest and Wildfire are environmental presentation packages, not humanoid characters. Their effects/models have separate geometry, streaming, collision and presentation contracts; do not create humanoid rigs or apply avatar-body budgets to environmental effects.
+- The generic 20,000-triangle ceiling applies to an individual general Mesh; avatar body/accessory types have their own separate specs. It is not a target budget.
+- Rigged meshes follow frozen transforms, root origin and four-influence constraints. FBX mesh/model exports carry one animation track; separate clips and IDs are required.
+- Animation Editor local Save is not a cloud asset. Publish each clip and select the correct group Creator for a group-owned experience.
+- Packages require exact owner/version/PackageLink/AutoUpdate and child permission records. Never archive a mesh/texture/animation still referenced by a map or package.
+- Use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] and [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19–21.
