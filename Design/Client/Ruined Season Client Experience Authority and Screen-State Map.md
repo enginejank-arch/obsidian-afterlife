@@ -56,3 +56,8 @@ This specification consolidates existing concepts; it does not silently supersed
 [[Research/2026-12-27 Ruined Season Roblox UI Client Reliability and Transaction Research]] is now the technical research companion for the complete UI/HUD production specification. It adds verified current Creator Hub constraints for Input Action System, PreferredInput, gamepad focus, safe areas, adaptive layout, UI rendering performance, remote security, ProcessReceipt concurrency, paid-item trade eligibility and durable two-party transfer.
 
 This report refines implementation constraints; it does not supersede the approved screen-state/API/economy authorities. Codex must consume the report and satisfy R1–R10 evidence gates before any screen is marked Studio-Verified.
+
+
+## Client protocol, branch and observability authority — 27 December 2026
+
+[[Research/2026-12-27 Ruined Season Client Protocol Rendering Streaming and Observability Research]] records the verified distinction between main and draft PR #13's stacked production lobby client. Main does not map src/client; PR #13 adds a client composition root and Rojo mapping on its feature branch, with authored but unexecuted tests. The report also records static UI/transport findings and R17–R21. These findings refine the implementation contract; they do not mark PR #13 merged or Studio-verified.
