@@ -281,3 +281,10 @@ The current Studio validator checks abstract region adjacency and one extraction
 7. route/shelter invariants under abilities/hazards.
 
 Do not broaden the current validator's PASS claim. Add these checks in a versioned validator revision and preserve separate mandatory human Studio traversal and performance gates.
+
+
+## 19. Objective point/region parity source issue
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] records three confirmed source defects: the Rookery, Ashglass and Cinderline YAML objectivePoints arrays copy the first objective/region across all six points. Their objective DAGs remain broadly aligned, but the world target points would be misowned/misplaced. Hollow Forest preparation point has an unresolved Radio Room vs exterior antenna region split.
+
+Require a schema distinction between physical InteractionPointId and discrete InteractionId, because a single station can host several sequential interactions. No production map compile should consume these point rows until corrected and parity-tested against the approved blueprint and target marker manifest.
