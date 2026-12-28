@@ -10,10 +10,10 @@
 
 Ruined Season's paid cosmetic catalog uses **repeatable Developer Products that grant transferable item copies**. These products are not permanent ownership entitlements.
 
-- Every successfully processed Developer Product receipt grants exactly **one new copy** of the mapped CosmeticId.
+- Every successfully processed unique Developer Product receipt increments the Available quantity for the mapped CosmeticId by exactly **one unit**.
 - A player may buy the same Developer Product repeatedly without an AlreadyOwned restriction or per-player ownership cap.
 - Purchases add to the player's inventory count. They do not overwrite an existing copy and do not directly equip an item.
-- Each copy is fungible for display/stacking but must be individually identifiable when equipped, reserved, transferred, consumed or audited.
+- Available copies are fungible units stacked by CosmeticId. A concrete CopyId/ReservationId is materialized only when one unit is equipped/match-reserved or moved into a stateful operation. Transfers move stack quantities under TransferId; they do not require a permanent CopyId record for every Available unit.
 - The actual Creator Hub product type must be verified for every supplied ID. The owner intends all 114 supplied IDs to be Developer Products. Any Pass, unknown listing, wrong-experience ID or listing mismatch is a hard reconciliation stop for that row.
 - The source placeholder price of 1 Robux is not a live approved price. Recommended default prices are recorded in the linked SKU crosswalk. No live Creator Hub price changes are authorized by this policy.
 
@@ -117,20 +117,19 @@ Paid cosmetic copies may be transferred to Roblox friends in the experience, sub
 ### 4.2 Mutual offer agreement and five-second commit countdown
 
 1. The trade session opens only after the recipient explicitly accepts the invitation.
-2. Both players independently add/remove available copy quantities to their own offer. The server resolves each quantity to concrete CopyIds; clients never choose or assert trusted CopyIds.
-3. Every offer edit increments a server-owned `OfferRevision` and changes the canonical `OfferFingerprint`. It clears both players' prior Ready/Agree state.
-4. Each participant presses **Confirm Offer** to agree to the exact same OfferRevision and OfferFingerprint. One player's confirmation is not enough.
-5. Only when both current confirmations match the current immutable offer revision/fingerprint and all validation is green does the server enter `Countdown`.
-6. The server owns a fixed **five-second** countdown and sends a server-time deadline plus the offer revision/fingerprint. Both clients render the same countdown from that deadline; clients do not decide when the trade is accepted.
-7. During the countdown either participant may press **Cancel Trade**. Any offer edit, decline, disconnect, player departure, friendship change, policy denial/error, price-level mismatch/error, profile lease loss, CopyId no longer available, inventory revision conflict or other eligibility failure cancels the countdown and returns the session to a non-committed state or aborts it.
-8. At zero, the server performs final validation against both current profiles, policy responses, price levels when applicable, exact offer revision/fingerprint, item reservations and session membership. It then begins the durable transfer transaction.
-9. The five-second timer reaching zero is not itself proof of success. Clients show **Completing trade…** while the durable transfer coordinator resolves the commit. Show **Trade complete** only after the server reports the durable `Completed` state.
-10. If a durable commit may have happened but its result is unknown, show **Trade pending recovery** and reconcile the same TransferId. Never restart with a new TransferId or return escrowed items based only on a timeout.
+2. Both players add/remove Available stack quantities to their own offer. The server validates and reserves the exact CosmeticId/quantity lines; clients never choose or assert trusted CopyIds.
+3. Every offer edit increments a server-owned OfferRevision and changes the canonical OfferFingerprint. It clears both players' prior Ready/Agree state.
+4. Each participant presses Confirm Offer to agree to the exact same OfferRevision and OfferFingerprint. One player's confirmation is not enough.
+5. Only when both current confirmations match the current immutable offer revision/fingerprint and all validation is green does the server enter Countdown.
+6. The server owns a fixed five-second countdown and sends a server-time deadline plus the offer revision/fingerprint. Both clients render the same countdown from that deadline; clients do not decide when the trade is accepted.
+7. During the countdown either participant may press Cancel Trade. Any offer edit, decline, disconnect, player departure, friendship change, policy denial/error, price-level mismatch/error, profile lease loss, insufficient Available quantity, inventory revision conflict or other eligibility failure cancels the countdown and returns the session to a non-committed state or aborts it.
+8. At zero, the server performs final validation against both current profiles, policy responses, price levels when applicable, exact offer revision/fingerprint, exact reserved quantities and session membership. It then begins the durable transfer transaction.
+9. The five-second timer reaching zero is not itself proof of success. Clients show Completing trade… while the durable transfer coordinator resolves the commit. Show Trade complete only after the server reports the durable Completed state.
+10. If a durable commit may have happened but its result is unknown, show Trade pending recovery and reconcile the same TransferId. Never restart with a new TransferId or return escrowed quantities based only on a timeout.
 
 The offer must be fully visible to both players throughout review and countdown: exact item name, category and quantity on each side, clear give/receive labels, and the death-loss disclosure for Survivor outfits and Threat presentations. No hidden add-on, random selection, last-frame offer mutation or changing price/contents is permitted.
 
 **Canonical UX states:** InvitePending, InviteAccepted, InviteDeclined, InviteExpired, Negotiating, OfferUpdated, ReadyByOne, BothReady, Countdown, Completing, Completed, Cancelled, Rejected, Expired and RecoveryPending. The server owns every state transition; clients render server snapshots and submit bounded intent only.
-
 
 Roblox's PolicyService reference defines `IsPaidItemTradingAllowed`: when true, a player may trade virtual items purchased with in-experience currency or Robux. Its paid-item trading policy says users for whom the flag is not true must not access paid-item trading. [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) · [Paid random items and per-user policy](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
@@ -150,28 +149,28 @@ If Managed Pricing is not enabled, the experience must still enforce the PolicyS
 
 ## 6. Durable transfer transaction design
 
-A two-profile direct write is not an atomic trade. Do not implement trading as “remove item from A, then add to B” without a durable coordinator and recovery protocol.
+A two-profile direct write is not an atomic trade. Do not implement trading as “remove quantity from A, then add to B” without a durable coordinator and recovery protocol.
 
 Codex must design a transaction state machine with:
-1. Stable unique `TransferId` and immutable offer fingerprint/version.
-2. Validate both current profile leases, both players, friendship, paid-trading policy, price levels (when applicable), inventory ownership, item lifecycle and copy availability.
-3. Reserve all outgoing copies into TransferEscrow using idempotent per-profile operations. No copy is usable while escrowed.
-4. Persist a central durable transfer record with both parties, exact CopyIds/CosmeticIds, offer fingerprint, both reservation outcomes and the commit state.
-5. Commit the transfer only after every reservation is durably confirmed.
-6. Deliver incoming copies to each recipient with idempotent destination operations tied to TransferId and CopyId.
-7. Remove/retire source escrow records only after delivery is durably acknowledged, then mark the transfer Completed.
-8. Recover every intermediate state after disconnect, server shutdown, lease loss, throttling or ambiguous DataStore writes. Never refund a reserved copy to the sender after it has been committed to the recipient.
-9. Expire/cancel offers only before commit; cancellation must release every confirmed reservation exactly once.
+1. Stable unique TransferId and immutable offer fingerprint/version.
+2. Validate both current profile leases, both players, friendship, paid-trading policy, price levels (when applicable), inventory revision and sufficient AvailableCounts for every offer line.
+3. Reserve exact outgoing CosmeticId/quantity lines into TransferEscrow using idempotent per-profile operations. Escrowed quantity cannot be equipped, spent, offered again or transferred elsewhere.
+4. Persist a central durable transfer record with both parties, exact CosmeticId/quantity offer lines, offer fingerprint, both reservation outcomes and the commit state.
+5. Commit the transfer only after every outgoing quantity is durably escrowed.
+6. Deliver incoming quantities to each recipient with idempotent destination operations keyed by TransferId + recipient + offer-line/CosmeticId.
+7. Remove/close source escrow only after destination credit is durably acknowledged, then mark the transfer Completed.
+8. Recover every intermediate state after disconnect, server shutdown, lease loss, throttling or ambiguous DataStore writes. Never release source escrow after the CommitDecided boundary until forward delivery is proven or a separately audited compensation plan succeeds.
+9. Expire/cancel offers only before commit; cancellation must release every confirmed escrow quantity exactly once.
 10. Persist a sanitized audit trail and provide a support/reconciliation path for TransferId.
 
-The coordinator must be the sole owner of transfer state. PlayerDataService remains the sole profile mutation owner. Use profile lease fencing and per-user serialized mutation queues in a deterministic lock order to avoid deadlocks. MemoryStore may coordinate live presence/short-lived locks but is not the durable transfer ledger.
+The coordinator is the sole owner of transfer state. PlayerDataService remains the sole profile mutation owner. Use profile lease fencing and per-user serialized mutation queues in deterministic lock order to avoid deadlocks. MemoryStore may coordinate live presence/short-lived locks but is not the durable transfer ledger.
 
-Roblox explicitly documents item duplication from trade races where one player leaves and their save fails, and recommends validating all data, transaction-like commits, and rollback/error handling. See [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary).
+Roblox documents item duplication from trade races where one player leaves and their save fails, and recommends validating all data, transaction-like commits and rollback/error handling. See [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-security).
 
 ## 7. Receipt and inventory persistence requirements
 
 - Keep one server-side Developer Product receipt processor for each running server process and place configuration.
-- Every unique PurchaseId durably credits exactly one AvailableCounts[CosmeticId] unit and records a receipt tombstone containing ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint, grant operation identity and applied result.
+- Every unique PurchaseId durably increments AvailableCounts[CosmeticId] by exactly one and records a receipt tombstone containing ProductId, ProductKey, CosmeticId, catalog/grant versions, canonical payload fingerprint, grant operation identity and applied result.
 - Same PurchaseId replay returns the original committed outcome; it never increments quantity twice.
 - Concurrent callbacks, cross-server retries, player leave, profile-load delay, DataStore throttling and ambiguous writes must remain retryable and idempotent.
 - Never grant on PromptProductPurchaseFinished or any client signal. Never acknowledge PurchaseGranted until both the durable receipt marker and one-unit inventory credit are confirmed according to the chosen same-key atomic transaction or tested intent/apply/confirm protocol.
@@ -187,8 +186,8 @@ Roblox's player-data purchasing documentation states that ProcessReceipt must ve
 The current inspected Afterlife shop source uses schema-v2 `OwnedCosmetics[CosmeticId] = true` and `EquippedCosmetics[slot] = CosmeticId`. This Boolean permanent-ownership model cannot represent repeatable copies, transfer escrow or death consumption.
 
 Codex must plan and test a schema-v3 migration that:
-- Replaces the Boolean set with a copy-aware inventory model and explicit equipped/reserved CopyIds.
-- Migrates any existing true Boolean entry idempotently to one auditable legacy copy only after inspecting production use and existing entitlement/receipt records. Never invent purchase provenance.
+- Replaces the Boolean set with AvailableCounts by CosmeticId plus bounded active CopyId/ReservationId entries for equipped and reserved units.
+- Migrates any existing true Boolean entry idempotently to one Available unit for continuity only after inspecting production use and existing entitlement/receipt records. Never invent purchase provenance or fabricate a paid receipt.
 - Preserves legacy receipts and any verified permanent platform entitlements in an explicit compatibility/recovery map until a separately approved retirement/migration plan exists.
 - Supports staged rollout, old-server drain, rollback and dual-read/controlled migration where necessary.
 - Preserves current lease token, generation fencing, ordered per-user mutation queue, shutdown drain and PurchaseFingerprint guarantees.
