@@ -722,3 +722,39 @@ F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCo
 **Symptom:** Required objective completion may demand more than one contributor or remain uninitializable in a 1v1 match.
 **Control:** Encode RequiredPlayers=1 for every required V1 objective. Keep RequiredProgress/cooldowns/costs as TBD until separately approved.
 **Proof:** A one-Survivor sequential objective-graph test confirms every required objective accepts one contributor and does not wait for a second Survivor.
+
+### F58 — AssetService partial nested upload blindly retried
+**Cause:** Agent treats CreatePlatformContentAsync as atomic/idempotent and automatically repeats a failed model publish.  
+**Symptom:** Child mesh/image assets remain from the first attempt and are uploaded again, creating orphaned or duplicated dependencies.  
+**Control:** Track caller-generated PublishOperationId and immutable source hash; capture exact error fields; reconcile creator inventory/root/dependency references before any retry. RateLimited can occur after some child assets publish while the root is not uploaded.  
+**Proof:** Fault injection/controlled rate-limit run shows partial child assets reconciled and no duplicate retry; retry policy is manually authorized.
+
+### F59 — UploadFailed treated as definitive failure
+**Cause:** Agent ignores Structured Error Retryable semantics or retries after an uncertain status timeout.  
+**Symptom:** Backend may have accepted the upload, but the repeated call creates another root asset.  
+**Control:** UploadFailed.Retryable=false means the backend may have accepted; inspect Creator Inventory/asset state first. Even Retryable=true requires nested-child reconciliation. Capture Code, Message, Reason, RetryAfter and Retryable.  
+**Proof:** Unknown outcome and nested upload failure scenarios produce no blind retry and a complete asset operation ledger.
+
+### F60 — Root Content URI mistaken for completed Studio integration
+**Cause:** Agent assumes CreatePlatformContentAsync rewrites the original DataModel instance and returns every nested asset ID.  
+**Symptom:** Uploaded model points at published child assets while the source place still references local EditableMesh/EditableImage content; child dependencies are omitted from the ledger.  
+**Control:** API works on a copy and returns only root Content. Preserve the version-pinned root URI; inspect uploaded root and enumerate nested dependency closure; update original references as a separate reviewed edit.  
+**Proof:** Reopened published root, verified child IDs/versions, and Studio DataModel references explicitly show the approved pinned Content.
+
+### F61 — Derived-data warning ignored on an otherwise successful upload
+**Cause:** Agent treats a returned root Content as complete and ignores skipped hidden-surface, texture-pack, WrapDeformer or other derived data warnings.  
+**Symptom:** Model appears uploaded but a required surface/rig/derived representation is missing or degraded.  
+**Control:** Capture the full Studio Output and review each skipped derived-data warning. Essential missing derived data blocks acceptance even if root Content exists.  
+**Proof:** Expected derived-data list reconciles with uploaded asset and runtime appearance; no unresolved essential warning.
+
+### F62 — Generated R15 animation assumed compatible with every rig
+**Cause:** Agent uses generate_animation output on R6, Advanced R15, custom rig, skinned character or environmental Threat.  
+**Symptom:** Wrong limbs, stretching, unsupported animation playback or humanoid motion assigned to Tempest/Wildfire.  
+**Control:** Current generator produces standard R15 humanoid animations (up to 10 seconds) or converts R6 to R15; no direct Advanced R15/custom/non-humanoid support. Confirm exact rig and use other authoring for unsupported targets.  
+**Proof:** Rig identity captured; actual supported rig preview and two-client runtime playback pass; environment Threats use environment presentation only.
+
+### F63 — Studio Assistant edit-time changes mistaken for runtime logic
+**Cause:** Agent prompts "make this light switch off during blackout" without stating edit-time asset change versus runtime event behavior.  
+**Symptom:** Studio changes current light property once, but no server-owned blackout system controls it during a match.  
+**Control:** Classify each request as authored Studio-time content or runtime system behavior. For runtime behavior, implement a server-authoritative state/event contract and client presentation; for edit-time content, avoid adding unnecessary scripts.  
+**Proof:** Edit-mode result and Play-mode behavior tested separately; required state owner and server/client path are named.
