@@ -110,3 +110,29 @@ Do not infer that a PR is safe because GitHub says mergeable. Mergeable only des
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard]]
 - [[Production/Codex Reliability and Whole-Game Implementation/Codex Start Prompt — AFTERLIFE Whole-Game Source Reconciliation and Implementation]]
 - [[Production/Codex Reliability and Whole-Game Implementation/Implementation Blueprint - Copy Economy Trading and UI]]
+
+## 7. Asset and client-presentation source baseline — 27 December 2026
+
+A fresh read-only inspection of the actual private game repository main branch confirmed:
+- Repository: enginejank-arch/Afterlife
+- Main HEAD inspected: e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708
+- Recursive Git tree entries returned: 222
+- No `assets/` production asset library or imported mesh/texture/audio/animation file catalog appears in this inspected tree.
+- `Design/Client/AssetRequirements.md` is explicitly a design draft; it lists desired image/audio/animation UI assets and says no assets/source were created.
+- `prototypes/audio/README.md` states audio policies, cue catalogs, soundscape manifests, scheduling and directors remain prototypes and are not mapped into Roblox runtime services. The prototype source has placeholders and requires review.
+- `prototypes/client/animation/README.md` says the folder is reserved for presentation-side animation controllers/state adapters; it is not evidence of a production client animation controller.
+- `Research/36 - AFTERLIFE Animation Audio and Visual Effects Production Bible.md` remains an asset specification; no animation IDs, sound IDs or VFX assets are approved.
+- The main project mapping still does not establish a production client source tree or a Studio-authored/imported asset library.
+
+This is a Git repository tree observation only. It does not inspect any unpublished Studio DataModel, Creator Hub inventory, private uploaded assets or other branches. Codex must not turn this into the stronger claim that no such asset exists anywhere. Before asset work, refresh main/branch refs, enumerate Studio instances and inspect the actual target place's DataModel/Asset Manager.
+
+Current vault authority and required production sequence:
+1. Candidate/design key and source files.
+2. Rights/provenance and owner/group verification.
+3. Import/upload and moderation.
+4. Permission closure for exact target UniverseId(s).
+5. Studio runtime load and Output evidence.
+6. Visual/collision/LOD/rig/audio QA.
+7. Owner approval, integration, verification and release — separate states.
+
+See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19, [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]], [[Art/Ruined Season 3D Model Asset Catalog and Build Specifications]] and [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]].
