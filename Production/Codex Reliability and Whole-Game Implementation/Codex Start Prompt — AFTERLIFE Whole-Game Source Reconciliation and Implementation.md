@@ -198,3 +198,9 @@ For model/mesh/material/avatar/animation creation, load [[Research/2026-12-27 Ro
 - generate_animation creates standard R15 humanoid clips only, maximum 10 seconds; Advanced R15/custom/non-humanoid rigs are not directly supported. Tempest/Wildfire remain environmental systems.
 - When using CreatePlatformContentAsync, record PublishOperationId and source hash, preserve exact version-pinned Content URI, enumerate every nested child and inspect all Output warnings. Child assets can persist after a root failure; blindly replaying the same root can duplicate nested assets. Reconcile before retries.
 - The original Studio DataModel is not changed by publishing the copy. Update local references only through a separate reviewed edit.
+
+### Generated avatar and asset version handling
+
+generate_avatar is a creator-tool output for a rigged/animatable R15 candidate; it is not the approved AFTERLIFE survivor/Threat rig. Maintain the approved block-proportioned silhouette and exact rig compatibility. Capture generation prompt/tool/version/input provenance and asset outputs in [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §10.
+
+AssetService UpdateTarget uses the asset ID and ignores version query on the supplied Content URI. It does not branch from a historical asset version. Preserve the old pinned Content URI and require explicit owner approval for asset version replacement.
