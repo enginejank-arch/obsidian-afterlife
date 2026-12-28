@@ -144,3 +144,25 @@ This addendum supersedes the earlier open-population wording above. The previous
 The separate [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] is established under owner direction. It is a post-V1 register; its candidate concepts remain proposals.
 
 No owner decision or architecture document certifies implementation. Current source and runtime status remains governed by the implementation traceability matrix and open implementation issues.
+
+
+---
+
+## OD-071 — Match Client and Remote Protocol baseline — 2026-12-28
+
+**Status: APPROVED by owner.**
+
+Approve the existing [[API Contracts/Match Client and Remote Protocol - API Contract]] as the implementation baseline for the Survivor/client experience, including its exact identity/status/snapshot reconciliation (revision 1.1) and Ping/ItemUse route-readiness clarification (revision 1.2), as clarified in [[2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]].
+
+Approval covers:
+- MatchIntent, MatchSnapshot, MatchNotification, MatchStatusRequest and MatchStatusResponse names and directions.
+- Versioned intent, response, snapshot and notification envelope semantics.
+- Client RequestId correlation vs server-generated OperationId, stable retries, duplicate handling and status distinctions.
+- MatchId/MapVersion/PhaseRevision/domain-revision binding, stale-data rejection and safe reconnect/status recovery.
+- Server-authoritative routing, privacy boundaries and forbidden client setters.
+- Existing LobbyRequest/LobbyNotification compatibility; no lobby protocol migration.
+- Ping only when its owning service is composed, ready and enabled by pinned policy; generic ItemUse disabled until an approved owner/effect contract exists.
+
+**Explicitly not approved by implication:** guessed domain payload schemas, exact RequestId encoding/retention, numerical or rate limits, final reason-code registries, or unapproved domain mechanics. Those require canonical service-owner agreement and versioned contract updates. This decision does not itself create remotes, publish server snapshots, change Rojo mappings, or reassign ownership of shared services.
+
+**Implementation rule:** client UI may render only safe server-confirmed snapshots/events and submit bounded intents. Accepted/Pending/Unavailable are not success. No client action may set authoritative gameplay state.
