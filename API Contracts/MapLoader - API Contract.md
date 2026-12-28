@@ -363,3 +363,14 @@ The five versioned map manifests and SharedCatalog remain design-only. MapVersio
 ## Owner-approved art and material authority — OD-061/OD-062 — 27 December 2026
 
 The map-loading and map-package validation contract uses [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season visual authority. Reusable material-family and damage-state semantics are defined by [[Shared Systems/Material Surface and Damage-State Standards]]; game-specific palette, material assignments and map surface mappings are defined by [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Pin the applicable art/material mapping revision in the map package manifest alongside MapVersion and objective/catalog versions. This is a documentation authority rule; it does not imply the five map packages or their assets are implemented.
+
+
+## Source status update — current draft branches, not merged runtime
+
+The contract below describes the older source projection. PR #24/#35 now contain a mode-aware draft MapLoader with ControllerAnchor support for Disaster maps, eleven Survivor spawns, complete version-bundle checks and fail-closed readiness. PR #35 additionally calls MapManifestCompiler before cloning.
+
+PR #34/#35 implement a typed compiler over `MapManifestCatalog.lua`; it does not parse the authored YAML directly. A field-level generator/parity contract remains necessary between Obsidian YAML and the code-side projection.
+
+All of these are draft PR changes, not merged production readiness. The newer map source does not establish authored production templates, final geometry, approved catalog/version values, complete service composition or Studio runtime behavior.
+
+See [[Architecture/2026-12-27 Five-Map Code PR Stack and Source Reconciliation]].
