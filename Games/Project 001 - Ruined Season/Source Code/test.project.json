@@ -53,6 +53,15 @@
         },
         "RewardInboxDeliveryTest": {
           "$path": "tests/RewardInboxDeliveryTest.server.lua"
+        },
+        "RewardInboxStoreProviderTest": {
+          "$path": "tests/RewardInboxStoreProviderTest.server.lua"
+        },
+        "RewardDeliveryRuntimeTest": {
+          "$path": "tests/RewardDeliveryRuntimeTest.server.lua"
+        },
+        "MatchResultsInboxPublicationTest": {
+          "$path": "tests/MatchResultsInboxPublicationTest.server.lua"
         }
       }
     }
