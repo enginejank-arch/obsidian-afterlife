@@ -95,3 +95,8 @@ Greybox tests must measure region readability, route ambiguity, cue discriminati
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Bellman — Threat and Character Art Bible]] — character/prop identity, fair sound and mirror cue grammar, misdirection readability, animation, VFX/audio and Roblox production requirements.
+
+
+## Audio implementation cross-reference
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for RF region beds, objective cues, Tolling Bell/Mirror Lure/Ride Reversal/Showtime events and recipient rules. The inspected source catalog contains BELLMAN_FALSE_CALL and BELLMAN_RESONANCE_PULSE, but no approved one-to-one mapping to the four RF_* abilities; Ride Reversal and Showtime have no matching effect definitions in that catalog. Existing direct legacy Sound playback must be migrated or isolated behind the central audio registry, not duplicated.
