@@ -18,6 +18,8 @@
 - [[Production/Ruined Season Shop Catalog Expansion/Progression, Economy and Quest Balance Simulation and Adversarial Review]] — first-pass arithmetic/scenarios and second-pass failure/exploit review.
 - [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]] — exact 114-row ProductId/name/Robux/Salvage crosswalk.
 
+- [[Architecture/Ruined Season Progression and Salvage Integration Crosswalk - Existing Project Authority]] — explains how the new features fit the existing Project 001 service, persistence, match result, inventory, monetization and UI contracts.
+
 ## Authority and truth rules
 
 - Owner decisions OD-072 and OD-073 govern feature policy. Numeric values remain initial proposed tuning until telemetry review unless a decision explicitly says otherwise.
