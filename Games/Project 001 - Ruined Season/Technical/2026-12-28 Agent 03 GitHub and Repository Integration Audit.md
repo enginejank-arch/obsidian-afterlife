@@ -19,6 +19,8 @@ Latest live inventory:
 
 All open PRs returned in the current inventory are drafts. The game repository has 31 branches without an open PR head; the vault repository has 76. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
+The complete 196-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
+
 Main-branch commit snapshots inspected:
 
 - Afterlife main: 0016b9f2b93fc057196e621238bb911416a5853a
