@@ -30,8 +30,17 @@ controller:
   anchorMarkerId: FV_CONTROLLER_ANCHOR
   requiresEmbodiedThreatCharacter: false
 survivorSpawnCandidates:
-  - FV_SURVIVOR_SPAWN_TOWN_A
-  - FV_SURVIVOR_SPAWN_TOWN_B
+  - FV_SURVIVOR_SPAWN_01
+  - FV_SURVIVOR_SPAWN_02
+  - FV_SURVIVOR_SPAWN_03
+  - FV_SURVIVOR_SPAWN_04
+  - FV_SURVIVOR_SPAWN_05
+  - FV_SURVIVOR_SPAWN_06
+  - FV_SURVIVOR_SPAWN_07
+  - FV_SURVIVOR_SPAWN_08
+  - FV_SURVIVOR_SPAWN_09
+  - FV_SURVIVOR_SPAWN_10
+  - FV_SURVIVOR_SPAWN_11
 protectedVolumes:
   - FV_SPAWN_PROTECTION_VOLUME
   - FV_FIRST_OBJECTIVE_PROTECTION_VOLUME
@@ -102,6 +111,15 @@ objectives:
     - objectiveId: FV_RESTORE_BEACONS
       dependencies: [FV_RESTORE_POWER]
       gatesExtraction: false
+resourceNodeIds:
+  - FV_NODE_WOOD_01
+  - FV_NODE_SCRAP_01
+  - FV_NODE_METAL_01
+  - FV_NODE_CLOTH_01
+  - FV_NODE_FOOD_01
+  - FV_NODE_MEDICAL_01
+  - FV_NODE_ELECTRICAL_01
+  - FV_NODE_FUEL_01
 resources:
   - resourceId: FV_RESIDENTIAL_SUPPLIES
     regionId: FV_RESIDENTIAL_DISTRICT
@@ -128,16 +146,21 @@ resources:
     yield: TBD
     fallback: true
 shelterZones:
-  - zoneId: FV_HIGH_GROUND_SHELTER_A
-    regionId: FV_HIGH_GROUND_SHELTER_ZONES
-    allowedBuildables: [BUILDABLE_REINFORCED_SHELTER, BUILDABLE_EMERGENCY_LIGHT]
+  - zoneId: FV_SHELTER_RESIDENTIAL
+    regionId: FV_RESIDENTIAL_DISTRICT
+    candidateAllowedBuildables: [KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
     footprint: TBD
     structureLimit: TBD
-    aboveApprovedFloodThreshold: true
     excludesObjectivesAndRoutes: true
-  - zoneId: FV_HIGH_GROUND_SHELTER_B
-    regionId: FV_RESIDENTIAL_DISTRICT
-    allowedBuildables: [BUILDABLE_REINFORCED_SHELTER]
+  - zoneId: FV_SHELTER_HIGH_GROUND
+    regionId: FV_HIGH_GROUND_SHELTER_ZONES
+    candidateAllowedBuildables: [KIT_SIGNAL_BEACON, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+  - zoneId: FV_SHELTER_UNDERGROUND
+    regionId: FV_UNDERGROUND_SHELTER
+    candidateAllowedBuildables: [KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
@@ -147,6 +170,22 @@ extraction:
   readinessObjectiveId: FV_FINAL_EVAC
   perPlayerValidation: required
   physicalPresentation: TBD
+hazardZones:
+  - hazardId: FV_FLOOD_CORRIDOR
+    regionId: FV_FLOOD_CORRIDOR
+    hazardType: FloodZone
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: FV_CIVIC_STORM_FRONT
+    regionId: FV_CIVIC_EMERGENCY_DISTRICT
+    hazardType: StormZone
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: FV_UTILITY_GRID_ZONE
+    regionId: FV_UTILITY_DISTRICT
+    hazardType: PowerGridZone
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
 threatAbilities:
   - abilityId: FV_PRESSURE_FRONT
     telegraph: forecast-band-and-wind-direction
@@ -171,19 +210,31 @@ soloAcceptance:
   simultaneousPlayersRequired: 1
   aiThreatReplacement: false
   optionalObjectivesGateExtraction: false
+canonicalSourceRegister:
+  mapId: ForgottenValley
+  survivorSpawnCount: 11
+  objectiveInteractionCount: 6
+  resourceNodeIdentityCount: 8
+  shelterZoneCount: 3
+  hazardZoneCount: 3
+  mapVersion: TBD
+  runtimeReady: false
 assets:
   mapModel: TBD
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  expectedTemplateFolder: RuinedSeasonMaps
   currentMapLoaderRecognizesMapId: true
-  currentObjectiveServiceSupportsTrustedInteraction: false
-  currentRuntimePinsMapVersion: false
-  currentEscapeIsPerPlayer: false
-  manifestCompilerImplemented: false
-
-
+  currentObjectiveServiceSupportsTrustedInteraction: true
+  currentRuntimePinsMapVersion: true
+  currentEscapeIsPerPlayer: true
+  manifestCompilerImplemented: true
+  yamlManifestConsumedByCompiler: false
+  currentMapLoaderSupportsCanonicalShelterZones: true
+  currentMapRuntimeReady: false
+  studioTemplateInstalled: false
+  studioTemplateRegistrationValidated: false
+  navigationProbeExecuted: false
 fallbackPaths:
   - pathId: FV_POWER_REPAIR_FALLBACK
     type: guaranteed-alternate-source
