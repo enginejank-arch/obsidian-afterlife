@@ -269,3 +269,31 @@ Separate Roblox platform ceilings from AFTERLIFE's still-unapproved performance 
 - Use separate source/asset ledger rows for geometry, textures, rigged mesh and animation clips, even when authored/exported from one modeling project.
 
 The 20,000-triangle value is a generic mesh import ceiling, not a per-character/avatar marketplace approval budget and not an AFTERLIFE optimization target. See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 and [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
+
+## Studio AI model generation and safe publication workflow — 27 December 2026
+
+Roblox Assistant and Studio MCP can accelerate prop/model generation. This is an authoring aid, not production asset approval.
+
+### Candidate generation controls
+- Assistant /generate_mesh accepts either a text prompt or a reference/hint image in one request, not both.
+- Selecting a Part first uses its size and location as a generation bounding box. Use this as a preview constraint; confirm actual pivot, dimensions and collision in Studio.
+- The optional triangle count defaults to 10,000. This is a generation default, not the AFTERLIFE performance budget or general Mesh import ceiling.
+- Generated segmentation supports up to eight independent parts in one generation workflow. Use segments for meaningful subassemblies and separate material control; do not let segment boundaries become gameplay collision, hitbox, interaction or occlusion changes.
+- Assistant procedural-model generation supports editable parametric models and places output in a dedicated GeneratedFolder. Capture generator source/module, attributes/parameters, output hierarchy and revision separately. The 50-model-per-rolling-24-hour quota is for procedural model generation, not an asset upload quota.
+- Imported mesh segmentation is early preview and topology dependent. It accepts up to five part names per pass; repeated segmentation requires another pass. Do not apply it to approved production meshes without keeping a recoverable original.
+
+### AFTERLIFE workflow
+1. Generate one representative landmark/prop only in an isolated development place.
+2. Validate proportion, block-scale, pivot, material and palette against the exact model brief.
+3. Confirm the mesh is watertight and has no backface/zero-thickness defect.
+4. Separate render mesh from collision proxy; verify CollisionFidelity, route clearance, CanCollide/CanTouch/CanQuery and actual player traversal.
+5. Compare LOD and streaming with real map views. No Threat silhouette, landmark, objective affordance or hazard boundary may become ambiguous.
+6. Save editable source and generated output separately; rejected previews are not catalogued as assets.
+7. Publish through the approved creator-tool route only after review and permission checks.
+
+### Publishing caution
+For Model trees, AssetService:CreatePlatformContentAsync publishes nested EditableMesh/EditableImage content and derived data, but works on a copy and returns only root Content. The original model does not automatically switch away from local editable objects. Child uploads can remain when root publishing fails; retries can duplicate them. Follow [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §9 before publishing.
+
+The AI default triangle count, segmentation or procedural generator does not satisfy production collision, device-budget, map-readiness or owner-approval gates.
+
+Sources: [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12; [Assistant for Studio](https://create.roblox.com/docs/assistant/guide); [AssetService](https://create.roblox.com/docs/reference/engine/classes/AssetService).
