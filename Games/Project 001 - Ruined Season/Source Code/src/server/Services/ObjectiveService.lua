@@ -3,6 +3,8 @@
 -- Server-owned objective graph and progress state. World interaction validation
 -- belongs to trusted map/gameplay adapters before they call UpdateProgress.
 
+local PerformanceDiagnostics = require(script.Parent:WaitForChild("PerformanceDiagnostics"))
+
 local ObjectiveService = {}
 ObjectiveService.__index = ObjectiveService
 
@@ -95,18 +97,23 @@ function ObjectiveService:_getMatch(matchId: string)
 	return match, nil
 end
 
-function ObjectiveService:_unlockDependents(match: any)
-	for _, objective in pairs(match.Objectives) do
-		if objective.State == "Locked" then
-			local ready = true
-			for _, dependencyId in ipairs(objective.Dependencies) do
-				local dependency = match.Objectives[dependencyId]
-				if dependency == nil or dependency.State ~= "Completed" then
-					ready = false
-					break
-				end
-			end
-			if ready then
+function ObjectiveService:_unlockDependents(match: any, completedObjectiveId: string)
+	if not PerformanceDiagnostics.Enabled then
+		return self:_unlockDependentsCore(match, completedObjectiveId)
+	end
+	return PerformanceDiagnostics.Measure("ObjectiveService.UnlockDependents", function()
+		return self:_unlockDependentsCore(match, completedObjectiveId)
+	end)
+end
+
+function ObjectiveService:_unlockDependentsCore(match: any, completedObjectiveId: string)
+	local dependentIds = match.Dependents[completedObjectiveId]
+	if dependentIds == nil then return end
+	for _, dependentId in ipairs(dependentIds) do
+		local objective = match.Objectives[dependentId]
+		if objective ~= nil and objective.State == "Locked" then
+			objective.RemainingDependencyCount -= 1
+			if objective.RemainingDependencyCount == 0 then
 				objective.State = "Available"
 				self.ObjectiveChanged:Fire("Unlocked", match.MatchId, safeCopy(objective))
 			end
@@ -166,7 +173,10 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 			Dependencies = dependencies,
 			Contributors = {},
 			ProcessedInteractionIds = {},
+			ProcessedInteractionCounts = {},
 			ProcessedInteractionCount = 0,
+			ContributorCount = 0,
+			RemainingDependencyCount = #dependencies,
 			IsFinalEscape = isFinalEscape or objectiveType == "FinalEscape",
 			CreatedAt = self:_now(),
 			CompletedAt = nil,
@@ -175,12 +185,20 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 	end
 	if next(objectives) == nil then return false, "NoObjectivesDefined" end
 
+	local dependents = {}
+	for objectiveId in pairs(objectives) do
+		dependents[objectiveId] = {}
+	end
 	for objectiveId, objective in pairs(objectives) do
 		for _, dependencyId in ipairs(objective.Dependencies) do
 			if dependencyId == objectiveId or objectives[dependencyId] == nil then
 				return false, "InvalidObjectiveDependency"
 			end
+			table.insert(dependents[dependencyId], objectiveId)
 		end
+	end
+	for _, dependentIds in pairs(dependents) do
+		table.sort(dependentIds)
 	end
 
 	local visiting = {}
@@ -204,6 +222,7 @@ function ObjectiveService:InitializeObjectives(mapId: string, matchId: string)
 		MatchId = matchId,
 		MapId = mapId,
 		Objectives = objectives,
+		Dependents = dependents,
 		RosterUserIds = {},
 		FinalEscapeComplete = false,
 	}
@@ -227,6 +246,15 @@ function ObjectiveService:SetRoster(matchId: string, userIds: {number})
 end
 
 function ObjectiveService:UpdateProgress(player: any, objectiveId: string, amount: number, interactionId: string, matchId: string)
+	if not PerformanceDiagnostics.Enabled then
+		return self:_updateProgress(player, objectiveId, amount, interactionId, matchId)
+	end
+	return PerformanceDiagnostics.Measure("ObjectiveService.UpdateProgress", function()
+		return self:_updateProgress(player, objectiveId, amount, interactionId, matchId)
+	end)
+end
+
+function ObjectiveService:_updateProgress(player: any, objectiveId: string, amount: number, interactionId: string, matchId: string)
 	if self._destroyed then return false, nil, "ServiceUnavailable" end
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return false, nil, "InvalidPlayer"
@@ -250,10 +278,7 @@ function ObjectiveService:UpdateProgress(player: any, objectiveId: string, amoun
 	if playerInteractions ~= nil and playerInteractions[interactionId] then
 		return false, safeCopy(objective), "DuplicateInteraction"
 	end
-	local playerInteractionCount = 0
-	if playerInteractions ~= nil then
-		for _ in pairs(playerInteractions) do playerInteractionCount += 1 end
-	end
+	local playerInteractionCount = objective.ProcessedInteractionCounts[player.UserId] or 0
 	if playerInteractionCount >= MAX_INTERACTIONS_PER_PLAYER
 		or objective.ProcessedInteractionCount >= MAX_INTERACTIONS_PER_OBJECTIVE then
 		return false, safeCopy(objective), "InteractionLedgerFull"
@@ -264,23 +289,28 @@ function ObjectiveService:UpdateProgress(player: any, objectiveId: string, amoun
 		objective.ProcessedInteractionIds[player.UserId] = playerInteractions
 	end
 	playerInteractions[interactionId] = true
+	objective.ProcessedInteractionCounts[player.UserId] = playerInteractionCount + 1
 	objective.ProcessedInteractionCount += 1
-	objective.Contributors[player.UserId] = true
+	if objective.Contributors[player.UserId] ~= true then
+		objective.Contributors[player.UserId] = true
+		objective.ContributorCount += 1
+	end
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("ObjectiveService.AcceptedInteractions")
+	end
 	if objective.State == "Available" then objective.State = "InProgress" end
 	objective.CurrentProgress = math.min(
 		objective.RequiredProgress,
 		objective.CurrentProgress + amount
 	)
 
-	local contributorCount = 0
-	for _ in pairs(objective.Contributors) do contributorCount += 1 end
 	if objective.CurrentProgress >= objective.RequiredProgress
-		and contributorCount >= objective.RequiredPlayers then
+		and objective.ContributorCount >= objective.RequiredPlayers then
 		objective.State = "Completed"
 		objective.CompletedAt = self:_now()
 		if objective.IsFinalEscape then match.FinalEscapeComplete = true end
 		self.ObjectiveChanged:Fire("Completed", matchId, safeCopy(objective))
-		self:_unlockDependents(match)
+		self:_unlockDependents(match, objectiveId)
 	else
 		self.ObjectiveChanged:Fire("ProgressUpdated", matchId, safeCopy(objective))
 	end
@@ -296,14 +326,12 @@ function ObjectiveService:CompleteObjective(matchId: string, objectiveId: string
 	if objective.State ~= "InProgress" or objective.CurrentProgress < objective.RequiredProgress then
 		return false, nil, "ObjectiveRequirementsNotMet"
 	end
-	local contributorCount = 0
-	for _ in pairs(objective.Contributors) do contributorCount += 1 end
-	if contributorCount < objective.RequiredPlayers then return false, nil, "RequiredPlayersMissing" end
+	if objective.ContributorCount < objective.RequiredPlayers then return false, nil, "RequiredPlayersMissing" end
 	objective.State = "Completed"
 	objective.CompletedAt = self:_now()
 	if objective.IsFinalEscape then match.FinalEscapeComplete = true end
 	self.ObjectiveChanged:Fire("Completed", matchId, safeCopy(objective))
-	self:_unlockDependents(match)
+	self:_unlockDependents(match, objectiveId)
 	return true, safeCopy(objective), nil
 end
 
