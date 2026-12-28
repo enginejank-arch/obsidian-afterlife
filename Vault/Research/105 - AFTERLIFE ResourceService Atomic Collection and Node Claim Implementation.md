@@ -84,3 +84,10 @@ Current project blockers:
 ## 6. Official platform grounding already recorded
 
 See Research/104 for Roblox Creator Hub security references. The service follows the server/client security boundary, treats proximity/prompt activation as untrusted, verifies server-observed world context and uses stable idempotent operation identities. No DataStore or MemoryStore write is introduced by this match-local service; persistent player data remains outside resource-node ownership.
+
+
+## 7. Parallel resource/compiler stack reconciliation — 2026-12-27
+
+Open PR #59 introduces a second ResourceService/ObjectiveInteractionAdapter implementation on a separate MatchPlace composition stack. That ResourceService consumes `MapResourceDefinitionCompiler` output via `Initialize(matchContext,mapContext,definitions)`, clones source node Parts into `ResourceNodes`, and exposes a different snapshot/event API than PR #58's stricter manifest + live-node resolver + transaction reconciliation contract. PR #59 preserves ResourceId/RegionId and adds a candidate GameplayCatalog/compiler, but its resource flow still has a different claim/retry/MovementValidator integration contract.
+
+The two service files must not be overlaid or merged blindly. Build one reconciled ResourceService implementation with the map compiler's identity bridge, the stricter operation reconciliation/idempotency semantics from PR #58, the explicit MovementValidator gate from PR #57, and the final composition root. Resolve MapVersion's string-vs-integer mismatch and retain ResourceId/RegionId through snapshots/events. Current GameplayCatalog is OwnerReviewRequired/RuntimeReady=false and production yields/tuning remain TBD, so neither stack makes resources production-ready.
