@@ -487,3 +487,12 @@ The current effect handlers call `findRequired` for concrete target descendants 
 Add a versioned EffectAssetContract registry keyed by EffectDefinitionId, including exact target descendants/classes/counts/attributes, required shared HazardWarnings, anchoring/server ownership, cleanup behavior and provenance. Compile this registry into validator expectations and fail production template validation before match admission if any target is missing or empty.
 
 Cinderline Ridge requires a separate WildfireRegionSet: every HazardZones child must include non-negative FuelLoad, positive SpreadDelaySeconds and non-empty ConnectedRegions whose IDs exist. The current YAML does not fully specify that fire-spread graph; the greybox generator creates only RegionId, so WildfireSpreadService initialization will reject these prototype zone records. Do not infer ConnectedRegions from ordinary player traversal routes. Fire spread adjacency is a separate gameplay graph.
+
+
+## 17. Effect action semantics and mitigation-state ownership
+
+The effect asset registry is not enough by itself. See [[Development Intelligence/Deep Research - Five-Map Ability Effect Coverage and Controller Experience Audit]].
+
+The inspected Tempest/Wildfire effect handlers currently mutate ParticleEmitter/light/surface properties and a wildfire region spread ledger. They do not implement all implied gameplay consequences such as wind force, flood flow, Survivor heat/burn exposure, smoke visibility effects, structure damage or ember collision. Each ability therefore needs a separate approved GameplayConsequenceContract. Do not infer these from telegraph/counterplay prose.
+
+A concrete ownership gap exists for Cinderline firebreaks: DisasterControllerService and WildfireSpreadService read `FirebreakActive`, but no writer appears in the inspected runtime/map modules. The current objective adapter only increments objective progress. Add a server-owned firebreak/buildable transaction service that creates the state consumed by both ignition validation and spread. It must reserve/consume resources atomically and support rollback/cleanup. A completed objective must not be treated as proof that a firebreak exists.
