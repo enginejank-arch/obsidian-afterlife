@@ -1,4 +1,4 @@
-# Ruin Season — Agent 06 Landmark and Threat Visual Production Specification
+# Ruined Season — Agent 06 Landmark and Threat Visual Production Specification
 
 **Date:** 2026-12-28  
 **Owner:** Agent 06 — Art Direction & Visual Development  
