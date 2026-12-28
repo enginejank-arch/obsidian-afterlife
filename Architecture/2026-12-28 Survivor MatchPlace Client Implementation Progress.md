@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `9bcdccc8a03cc3b6be55cdbe00f6c5bc28fc3a3d`  
+Current implementation head: `c5882b1ce4b7070a52d7f532971b728b8838e7f7`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -17,6 +17,12 @@ Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 - `src/match/client/MatchClientState.lua`: validates the OD-071 snapshot, notification and response envelope baseline; rejects stale or mismatched identity/revision data; deduplicates notification EventIds; ignores duplicate domain snapshots; exposes opaque safe domain snapshots for later owner-approved presentation.
 - `src/match/client/MatchClientController.client.lua`: responsive map/phase HUD, exact remote-folder discovery, preferred-input hints and an accessibility-preferences panel.
 - `src/match/client/MatchClientSettings.lua`: local-only session settings for text scale, high contrast, captions, reduced motion, low effects and audio preferences. Settings are not persisted across sessions and are not yet connected to all downstream audio/effect/caption systems.
+
+### Server transport and self-only providers
+
+- `src/server/Services/SurvivorClientSnapshotProviders.lua`: registers service-owned self-only SurvivorState and Combat projections. Survivor state exposes participation state and revisions only; Combat exposes self health/max health, active status IDs/remaining time, participation state and revisions. Both fail closed on phase-revision mismatch.
+- `CombatService:GetParticipantCombatSnapshot(matchId, player)` validates the invoking player and omits internal UserId, PolicyVersion and SourceEffectId.
+- `SurvivorStateService:ApplyMatchPhase` and `CombatService:ApplyMatchPhase` now reconcile monotonic phase revisions idempotently. Survivor participant state revisions advance with phase changes. Combat effects/revives are gated to Active/Escalation/FinalObjective, and pending revives are cancelled on non-combat phase transitions.
 
 ### Server transport foundation
 
@@ -70,16 +76,16 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and currently reported mergeable to its declared base #37. It remains unmerged.
-- GitHub compare at the latest inspected head reports 52 commits ahead, 0 behind, and 13 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 60 commits ahead, 0 behind, and 14 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed.
-- The remote/publisher modules are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them and domain providers are registered.
+- The remote/publisher modules and self-only Survivor/Combat providers are not yet wired into MatchPlaceBootstrap; live snapshots will not arrive until Agent 1 composes them, forwards committed phase transitions and registers the providers.
 
 ## Re-evaluated next work order
 
-1. Agent 1 composes MatchRemoteProvisioner and MatchSnapshotPublisher into the canonical MatchPlace root after confirming lifecycle and dependency ordering.
-2. Domain owners provide versioned safe snapshot and notification projections for Match, Survivor state, Combat, Objectives, Inventory, Resources, Crafting, Shelter, Hazards and Escape.
+1. Agent 1 composes MatchRemoteProvisioner and MatchSnapshotPublisher into the canonical MatchPlace root after confirming lifecycle and dependency ordering; register the two self-only providers after SurvivorStateService and CombatService are ready.
+2. Domain owners provide versioned safe snapshot and notification projections for Objectives, Inventory, Resources, Crafting, Shelter, Hazards, Role, Escape, Results and Rewards. SurvivorState and Combat self-only projections are now implemented.
 3. Build Survivor HUD panels from those exact projections, preserving map-specific Monster/Disaster differences and privacy rules.
 4. Add MatchIntent and MatchStatusRequest handlers only after payload, authorization, retry, idempotency, reason-code and rate-limit contracts are finalized.
 5. Complete touch/gamepad/keyboard interaction, captions, audio, reduced-effects and focus navigation; connect session preferences to actual presentation systems.
