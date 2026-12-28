@@ -700,3 +700,32 @@ Codex MUST add these checks to the source-to-requirement traceability matrix:
 7. MicroProfiler, streaming minimum-radius traversal, low-end memory/performance and stream-out/revisit evidence.
 
 Before implementation, re-open current Roblox Creator Hub pages linked in the research delta. Documentation can change; record source access date and relevant property/API versions. Do not change Workspace streaming settings, server-authority model or asset streaming mode without profiling the existing game place.
+
+
+# 14. Latest spawn, topology and encounter-fairness research — mandatory
+
+Before generating or validating a map, read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]] and apply these requirements:
+
+- exactly 11 unique Survivor spawn markers per map for the 1–11 Survivor roster;
+- do not use a fixed lexical assignment that gives the lone Survivor marker `01` every match; author a server-seeded/reproducible unique spawn plan;
+- test every spawn position in 1v1 against the map's valid Threat start/ControllerAnchor, first task and opening-protection policy;
+- test all eleven positions simultaneously for full-roster spacing, exit circulation and camera/character collision;
+- record a versioned migration from legacy named A/B spawn candidates to numbered slots; don't silently change stable IDs;
+- distinguish objective DAG, abstract region route graph and physical traversal graph;
+- use Navigation Mesh visualization/pathfinding diagnostics as preflight, then physically traverse every required route with actual character rigs and inputs;
+- measure spawn-to-first-action, objective travel time, route choice, exposure, chokepoint control, reprieve windows, hazard route integrity and escape approach;
+- do not set numeric route/traversal/exposure thresholds until greybox baseline and owner-approved playtest evidence exist.
+
+## 15. Current implementation branch reconciliation — mandatory before code changes
+
+The map implementation is now split across multiple draft PR lineages. Codex must inspect current head SHA and base relationship before editing or merging:
+- Greybox/manifest: PR #16 → #21 → #33 → #34.
+- Loader/readiness: PR #17 → #24; compiler-integration path also has PR #35 on a separate party-continuity stack.
+- Participant/combat/threat: PR #35 → #36 → #37 → #40.
+- MatchPlace composition contract: PR #50 is documentation-only; #51 addresses admission departures. Neither proves a complete composition root.
+
+PR #24 and PR #35 have mode-aware ControllerAnchor/ThreatSpawn logic and eleven-spawn validation in their own source branches. They are draft and not automatically integrated with the manifest/greybox branch. Compare diffs; choose one canonical chain. Do not merge duplicate MapLoader/MapCatalog/MatchPlace bootstrap variants blindly.
+
+The PR #34/#35 compiler compiles typed Luau `MapManifestCatalog` data; it is not a raw YAML parser. Ensure Obsidian YAML and code-side projection have a versioned source-generation/parity test so they cannot silently diverge.
+
+The Disaster Controller Strategic Command Deck is currently a proposal. Implement bounded map camera, region board, ability console, controller-private payload and safe teardown before claiming Tempest/Wildfire player experience complete.
