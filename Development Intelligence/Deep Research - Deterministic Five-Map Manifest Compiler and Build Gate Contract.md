@@ -544,3 +544,15 @@ A direct join of the PR #21 map manifests' Interaction records and ObjectivePoin
 - CinderlineRidge: 1/6 correct, 5 misbound.
 
 15/30 ObjectivePoints are semantically wrong. All individual referenced IDs still exist, so the current validator's uniqueness/definition/known-region checks are insufficient. The validator must join PointId to its Interaction record and compare exact ObjectiveId, RegionId, WorldInstanceId and prompt contract. Add a negative fixture for every field, including substitutions to another valid ObjectiveId or valid RegionId.
+
+
+## 21. PR #21 objective graph fields still diverge from the generator
+
+The PR #21 audit in [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]] found:
+- RF_RESTORE_PUBLIC_LIGHTS has a dependency on RF_RESTORE_FAIR_POWER in both the vault and PR #21 YAML, but PR #21's generator and validator encode no dependency.
+- AF_RESTORE_SAFETY_LIGHTS has a dependency on AF_LOCATE_CONTROL_STATION in both manifests, but PR #21's generator and validator encode no dependency.
+- The validator duplicates the generator's expected table, so it is not an independent manifest comparison.
+
+Compile the objective graph from one source and compare generated output against the exact normalized YAML dependencies. Optional status does not permit dropping a dependency; it only means the node does not gate extraction.
+
+Every PR #21 manifest also leaves `RequiredPlayers` as `TBD_POSITIVE_INTEGER`. This conflicts with the approved one-Survivor completion floor. Require RequiredPlayers=1 on every required node in Production and Prototype semantic validation; do not relax this into a guessed value because the solo rule is already approved. RequiredProgress and other numerical tuning remain separate TBD blockers.
