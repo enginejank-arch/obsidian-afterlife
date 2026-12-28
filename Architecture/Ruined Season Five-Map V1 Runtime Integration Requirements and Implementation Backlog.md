@@ -301,3 +301,8 @@ Detailed evidence:
 - [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]
 
 All related PRs remain draft/unmerged. No Studio execution, tests, audio assets, map runtime readiness or release verification is claimed.
+
+
+### P0 — controller-mode loader reconciliation
+
+The greybox-authoring MapLoader requires ThreatSpawn and unconditionally places a physical Threat. This is incompatible with Forgotten Valley/Tempest and Cinderline Ridge/Wildfire. The runtime-registration branch contains the mode-aware loader using `EnvironmentController`/ControllerAnchor versus `EmbodiedHunter`/ThreatSpawn. The greybox branch's `EnvironmentalSystem` enum differs. Reconcile on one internal enum, normalize manifest values explicitly, and retain the full version-bundle check. See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
