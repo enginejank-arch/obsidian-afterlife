@@ -220,7 +220,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 		return self._objectiveInteractions:BindMatch(matchRecord.MatchId, mapData.Model)
 	end)
 	if not bindCallOk or interactionsBound ~= true then
-		self._objectiveInteractions:UnbindMatch(matchRecord.MatchId)
+		pcall(function() self._objectiveInteractions:UnbindMatch(matchRecord.MatchId) end)
 		self._roles:ClearAssignments(matchRecord.MatchId)
 		self._objectives:ClearObjectives(matchRecord.MatchId)
 		self._mapLoader:DestroyMap(matchRecord.MatchId)
