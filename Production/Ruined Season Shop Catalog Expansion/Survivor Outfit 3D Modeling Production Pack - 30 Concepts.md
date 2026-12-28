@@ -468,3 +468,8 @@ Suggested folder convention (not a claim that these folders/assets exist):
 This pack does not create or approve actual 3D models, meshes, textures, Roblox asset IDs, prices, Product IDs, grant definitions, acquisition routes or live catalog entries. It does not enable commerce. The live MonetizationCatalog remains empty for these candidates until the existing owner, rights, implementation and release gates are independently satisfied.
 
 **Collection status:** 30 revised modeling briefs authored; 30 owner decisions remain REVISE; 0 approved for sale.
+
+
+## Codex execution prompts
+
+The Codex-ready design and asset-build prompts for all 30 canonical Survivor outfits are maintained in [[Production/Ruined Season Shop Catalog Expansion/Codex Design and Asset-Build Prompts - 30 Survivor Outfits]]. These prompts operationalize this modeling pack; they do not change any owner decision or commercial approval status.
