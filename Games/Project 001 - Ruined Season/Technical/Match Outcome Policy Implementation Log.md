@@ -88,3 +88,15 @@ The active source review target is now [Afterlife PR #46](https://github.com/eng
 - No Roblox Studio run, automated test execution, live DataStore/Profile/Teleport test, publishing, deployment or multiplayer acceptance is claimed.
 
 The release verdict remains **not launch ready** despite 43/43 module presence.
+
+
+### Durable reward ambiguity hardening — latest source update
+
+The consolidated PR #46 RewardService now distinguishes known retryable profile failures from unclassified outcomes:
+
+- Only explicitly recognized transient profile failures release the matching durable claim to Pending.
+- An unclassified/ambiguous profile transaction outcome retains its claim until the configured lease expires.
+- The retry interval must cover the claim lease; after expiry the same immutable GrantId and PayloadFingerprint are replayed through PlayerDataService's idempotent grant path.
+- A regression test advances a deterministic fake clock past the lease and proves the same reward becomes Applied after replay. The RewardService suite now contains ten authored cases; none has been run in Studio.
+
+This avoids falsely declaring an ambiguous profile operation unapplied and releasing it while the write may already have committed.
