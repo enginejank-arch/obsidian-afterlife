@@ -26,7 +26,7 @@ The adapter is deliberately a server-side module. It listens to server-observed 
 8. Per-marker cooldown and per-player token-bucket limits permit the interaction.
 9. Progress amount, objective ID, marker ID and action ID are read from server-authored attributes, never from client arguments.
 
-Interaction IDs are generated server-side. The adapter rejects markers that specify a required item because the inventory transaction service is not yet implemented and a required-item action must not be allowed to grant progress without consuming its cost.
+Interaction IDs are generated server-side. The adapter rejects markers that specify a required item because InventoryService now exists as a separate source module but is not yet composed with an approved item catalog or a resource/crafting action flow. A required-item action must not grant progress without consuming its cost.
 
 
 ## 2. Atomic match-local inventory implementation
@@ -115,7 +115,7 @@ The implementation follows and narrows the existing project contract:
 | MapLoader API matched | Static match | Uses `GetLoadedMap(matchId)` |
 | MatchPlace bootstrap composition | Not done | Bootstrap still lacks MatchService, ObjectiveService, MapLoader, RoleService, RewardService and policy construction |
 | Authored map markers | Missing | No authored runtime map templates/assets are present in the inspected source tree |
-| Required-item interactions | Blocked | InventoryService transaction module not implemented |
+| Required-item interactions | Blocked | InventoryService source exists, but approved item catalog, service composition and resource/crafting flows remain incomplete |
 | Individual escape | Not implemented | Requires EscapeCoordinator and SurvivorStateService |
 | Luau typecheck / runtime tests | Not run | No Roblox Studio MCP session was available in this implementation pass |
 | Movement-integrity validation | Missing | Character network ownership means server-observed position is not automatically cheat-proof; define and implement movement validation or approved server authority before release |\n| Studio multiplayer verification | Not run | Requires the connected Roblox Studio workflow and authored map assets |
@@ -128,7 +128,7 @@ Do not describe this module as an integrated feature or playable gameplay loop y
 2. Implement versioned RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy behind explicit owner-approval gates; do not silently approve provisional values.
 3. Add immutable match result and durable reward outbox ownership before profile release.
 4. Implement individual survivor state and trusted extraction/escape flow.
-5. Implement InventoryService transaction core, then ResourceService, CraftingService and ShelterService against Research/89.
+5. Integrate and verify the new InventoryService against approved item definitions and capacity rules; then implement ResourceService, CraftingService and ShelterService against Research/89.
 6. Add authored map marker sets and versioned objective graph manifests for Forgotten Valley and Hollow Forest.
 7. Add client/shared source, remote snapshots and UI/input/accessibility systems from the current vault contracts.
 8. Integrate and verify the full graph in Roblox Studio; do not equate GitHub source commits with Studio verification.
