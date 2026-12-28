@@ -107,3 +107,5 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Art/Production/2026-12-28 Agent06 Animation SVG Concept Source Technical Audit]] and [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] — 38 source SVGs and pack-note mapping.
 
 All Agent 06 landmark/Threat models remain Proposed / PrototypeOnly. The Studio utilities have not been executed, and no map is RuntimeReady.
+
+- [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] — material-family and damage-state implementation guidance for all five maps.
