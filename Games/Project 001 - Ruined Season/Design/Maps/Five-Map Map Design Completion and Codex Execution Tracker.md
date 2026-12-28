@@ -218,3 +218,27 @@ Required validator updates:
 - retain mandatory navmesh and actual-character traversal review.
 
 A structural validator PASS must never be represented as a physical geometry, gameplay, accessibility, performance or runtime PASS.
+
+
+# 22. Objective point mapping and interaction-stage source parity — mandatory
+
+Before implementing map interactions, read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]].
+
+The PR #21 YAML's Rookery, Ashglass and Cinderline `objectivePoints` arrays currently assign every point to the first objective and the first region:
+- Rookery: all six point rows are RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL.
+- Ashglass: all six are AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT.
+- Cinderline: all six are CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK.
+
+Hollow Forest and Forgotten Valley mappings are mostly correct. HF_PREPARE_EXTRACTION requires a decision on Radio Room vs external antenna target.
+
+Codex must fix the map YAML and create a parity test against:
+1. objective definitions;
+2. interaction registry;
+3. point/target marker data;
+4. RegionId ownership;
+5. code-side MapManifestCatalog projection;
+6. generated prototype marker attributes.
+
+Add separate `InteractionPointId`, `InteractionId`, `ObjectiveId`, `RegionId`, and stage/commit identity. A physical station may host multiple validated interactions. Never let a client choose a stage or submit progress delta.
+
+Stop production compile while any point maps to an incorrect ObjectiveId/RegionId or any required/optional interaction remains unresolved.
