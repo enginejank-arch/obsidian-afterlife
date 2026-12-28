@@ -84,7 +84,7 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - OD-067/068: intact 2/3-player Survivor parties, controlled backfill, and opt-in post-match continuation with fresh roles/MatchIds.
 - OD-063/064: V1 remains the five approved pairings and every map supports 1v1.
 - Extra Threat & Map Expansion Register is post-V1 only. Its candidates are proposals, not approved content or runtime-ready maps.
-- OD-069 is an unapproved draft proposal and is not part of the 68 approved owner decisions.
+- OD-069 is approved with modification and is part of the 69 approved owner decisions. Matchmaking is unified/population-first; players cannot choose/request roles or use role tickets/preferences; RoleService assigns exactly one Threat Controller and the remaining players as Survivors.
 
 
 ## Shop and monetization handoff
