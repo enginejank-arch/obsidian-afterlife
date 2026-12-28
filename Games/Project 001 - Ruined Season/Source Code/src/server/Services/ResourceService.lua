@@ -115,7 +115,8 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 	local previous = self._requests[requestKey]
 	if previous ~= nil then
 		if previous.NodeInstanceId ~= nodeInstanceId then return "Conflict", copy(previous), "RequestPayloadMismatch" end
-		return previous.Status, copy(previous), previous.Reason
+		local replayStatus = if previous.Status == "Succeeded" then "AlreadyApplied" else previous.Status
+		return replayStatus, copy(previous), previous.Reason
 	end
 	local node = self._nodes[nodeInstanceId]
 	if node == nil then return "Rejected", nil, "ResourceNodeNotFound" end
@@ -132,11 +133,20 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 	local generation = node.Generation
 	local operationId = self._matchId .. ":resource:" .. node.NodeInstanceId .. ":"
 		.. tostring(generation) .. ":" .. tostring(player.UserId)
+	local outputs = { { ItemId = node.ItemId, Quantity = node.Quantity } }
+	local relatedContext = { ResourceNodeId = node.NodeInstanceId, CollectionGeneration = generation }
 	local status, updatedInventory, result = self._inventory:ApplyInventoryTransaction(
-		player, operationId, inventorySnapshot.Revision, {},
-		{ { ItemId = node.ItemId, Quantity = node.Quantity, Metadata = {} } },
-		"ResourceService", { ResourceNodeId = node.NodeInstanceId, CollectionGeneration = generation }
+		player, operationId, inventorySnapshot.Revision, {}, outputs,
+		"ResourceService", relatedContext
 	)
+	if status == "Conflict" then
+		local refreshed = self._inventory:GetInventorySnapshot(player)
+		if refreshed ~= nil then
+			status, updatedInventory, result = self._inventory:ApplyInventoryTransaction(
+				player, operationId, refreshed.Revision, {}, outputs, "ResourceService", relatedContext
+			)
+		end
+	end
 	local record = {
 		MatchId = self._matchId, UserId = player.UserId, ClientRequestId = clientRequestId,
 		CollectionOperationId = operationId, NodeInstanceId = node.NodeInstanceId,
@@ -175,6 +185,39 @@ function ResourceService:GetCollectionStatus(matchId: string, userId: number, co
 		end
 	end
 	return "Rejected", nil, "OperationNotFound"
+end
+
+function ResourceService:ReconcilePendingCollections()
+	local reconciled = {}
+	for _, record in pairs(self._requests) do
+		if record.Status == "Pending" or record.Status == "Unavailable" or record.Status == "Conflict" then
+			local player = self._players:GetPlayerByUserId(record.UserId)
+			local node = self._nodes[record.NodeInstanceId]
+			if player ~= nil and node ~= nil then
+				local status, snapshot, result = self._inventory:GetTransactionStatus(player, record.CollectionOperationId)
+				if status == "Succeeded" or status == "AlreadyApplied" then
+					node.State = "Depleted"
+					node.Revision += 1
+					record.Status = "Succeeded"
+					record.InventoryRevision = if snapshot then snapshot.Revision else record.InventoryRevision
+					record.Reason = nil
+					self.ResourceChanged:Fire("ResourceCollected", {
+						MatchId = self._matchId, MapId = self._context.MapId, MapVersion = self._context.MapVersion,
+						NodeInstanceId = node.NodeInstanceId, PlayerUserId = record.UserId,
+						ItemId = node.ItemId, Quantity = node.Quantity, NodeRevision = node.Revision,
+						OperationId = record.CollectionOperationId, CollectionGeneration = record.CollectionGeneration,
+					})
+				elseif status == "Rejected" and result ~= "OperationNotFound" then
+					node.State = "Available"
+					node.Revision += 1
+					record.Status = "Rejected"
+					record.Reason = result
+				end
+				table.insert(reconciled, copy(record))
+			end
+		end
+	end
+	return reconciled, nil
 end
 
 function ResourceService:ApplyPhaseModifier(matchId: string, phase: string, configRevision: number)
