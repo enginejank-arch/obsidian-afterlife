@@ -258,7 +258,7 @@ On failure:
 - provide a clear return/retry path;
 - never display a fake successful transfer.
 
-The UI does not assign the Threat Controller or guarantee a role based on a player's local selection. Role preference and fairness follow the canonical RoleService policy.
+The UI does not assign roles. Players cannot select, request or express a preference for Survivor or Threat Controller. RoleService assigns exactly one human Threat Controller and all remaining participants as Survivors; the UI may display the committed server assignment as read-only information.
 
 ## 8. Social presence and ambient behavior
 
