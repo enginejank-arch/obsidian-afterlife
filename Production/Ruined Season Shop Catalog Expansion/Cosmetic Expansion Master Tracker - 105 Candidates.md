@@ -75,3 +75,10 @@ The prompt pack includes a master Codex reconnaissance/build prompt and 25 candi
 The prompt pack includes a master Codex reconnaissance/build prompt and 25 candidate-specific artwork prompts. Required outputs include editable layered sources, high-resolution masters, verified runtime exports, responsive crops based on actual profile UI geometry, thumbnails, light/dark composites, grayscale proofs, provenance manifests and QA evidence. Banners remain static 2D artwork; no runtime 3D models or animation are authorized for this family.
 
 These documents are written handoffs only. Actual generation, export, import, runtime integration and validation must be executed in the real development workspace and verified before status changes.
+
+
+## Pricing and monetization research
+
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Research and Pricing Strategy]]
+
+The 105 retained concepts are not 105 approved launch listings. The current launch recommendation remains a curated 18-item target from the canonical Shop Catalog Proposal, subject to asset readiness and transaction QA. Proposed price bands are research inputs only; exact SKU prices and ID mappings await the owner's current placeholder inventory. No live product catalog or commerce setting is changed by this research.
