@@ -1,0 +1,110 @@
+# 2026-12-28 Agent 4 Client Experience Audit and Completion
+
+**Owner:** Agent 4 — Client Experience and Presentation Engineer  
+**Implementation repository:** `enginejank-arch/Afterlife`  
+**Implementation branch:** `codex/agent4-client-experience-completion-2026-12-28`  
+**Base stack:** PR #62 → PR #65; Agent 1's runtime integration currently continues through PR #67/#69.  
+**Status:** First client restoration and reliability tranche committed; full experience remains gated by runtime composition and service-owner projections.
+
+## Executive result
+
+The current source was re-fetched rather than trusting PR summaries. PR #62 contains the richer Survivor client controller, while PR #65 replaced it with a minimal map/phase/role display as it added the snapshot publisher. The Agent 4 continuation restores the richer controller on a child branch of PR #65 and corrects the contracts that prevented it from functioning reliably.
+
+The client remains a read-only presentation consumer unless a specific owner-approved transaction contract exists. It never authoritatively decides roles, objective progress, damage, resource costs, inventory mutations, Threat ability results, extraction, rewards or transfer completion.
+
+## Source changes committed
+
+- Restored PR #62's Survivor client presentation controller over the simplified PR #65 version.
+- Role reveal consumes recipient-only `Match.Payload.OwnRole`, with self SurvivorState.Role fallback; no other participant's role is exposed.
+- Accepted phase notifications now trigger a full render, so Results/Returning/Closed phase changes immediately hide in-play panels.
+- Notification presentation reads DomainType, matching the actual MatchClientState LastNotification structure rather than the nonexistent EventType field.
+- Validated MatchStatusResponse values are surfaced as status text; no success is inferred.
+- Snapshot DomainRevision now accepts non-negative integer values, including revision zero for initial empty Inventory. Notifications remain positive-revision only.
+- Unknown match phases are rejected; known phases are Lobby, Preparation, Active, Escalation, FinalObjective, Results, Returning and Closed.
+- MatchSnapshotPublisher now uses `ReplicatedStorage/RuinedSeasonRemotes`, matching the existing MatchRemoteProvisioner and rich client contract.
+- Captions are no longer exposed as an inert toggle; the settings surface explicitly says captions are unavailable until an approved cue provider is connected.
+- Session text scale combines with Roblox PreferredTextSize; major panel transparency follows PreferredTransparency; reduced motion honors the Roblox preference; low-effects/reduced-motion suppress role-reveal animation.
+- MicroGamepad receives a distinct input hint.
+- HUD, settings, inventory, objective and shelter panels adapt to viewport height; HUD/settings scroll and list panels retain nested scrolling.
+
+## Player journey and state crosswalk
+
+| Journey | Current client behavior | Dependency / owner |
+|---|---|---|
+| Junction entry, party, queue | Lobby remains separate; no client queue action enabled. | Agent 1; queue admission remains fail-closed until dispatch consumer exists (PR #69). |
+| Transfer/loading/admission | Connecting/waiting presentation; local loading is not admission. | Agent 1; explicit transfer/admission projection and complete MatchPlace composition. |
+| Match arrival / role reveal | Server snapshot identity and recipient-only OwnRole; one-time reveal. | Agent 1; publisher must start before admission. |
+| Preparation / Active / Escalation / FinalObjective | Server phase label; Survivor panels gated by self role/state and phase. | Agent 1/2 phase fan-out and safe domain providers. |
+| Objectives | Filtered, read-only Survivor objective board. | Objective owner; interaction transaction remains disabled. |
+| Resources / crafting | No speculative resource count, recipe preview or mutation controls. | Agent 1/3 resource marker mapping; crafting catalog/transaction provider. |
+| Inventory | Read-only item stacks and carry weight. | Inventory owner; equip/unequip/use/drop remain disabled. |
+| Shelter | Read-only self-owned shelter board only. | Agent 3 review of region allowlist/marker references; placement/repair remain disabled. |
+| Combat / Downed | Self health/status; Downed only when server-confirmed. | Agent 2; revive eligibility/progress contract not yet exposed. |
+| Survivor threat warnings | No hidden controller intelligence or raw Threat telemetry. | Agent 2 sanitized telegraph/hazard/counterplay projection. |
+| Threat abilities | Separate Agent 2 ThreatController exists on PR #69 branch. | Agent 2 owns behavior and request/result schema; final composition/reconciliation required. |
+| Individual extraction | No client attempt or success claim. | Agent 2 EscapeCoordinator self-only status/transaction contract. |
+| Results / rewards | Truthful waiting placeholders; no fabricated result or grant. | Agent 2 durable result/reward projections. |
+| Returning | Truthful waiting-for-hub-handoff placeholder. | Agent 1/2 return attempt, destination, retry and arrival contract. |
+| Recovery | Fresh PlayerAdded snapshot can rehydrate a new client; stale/duplicate messages fenced. | Agent 1 MatchStatusRequest handler and approved RequestId/reason/retry contract. |
+| Errors / unavailable | Channel incomplete, waiting snapshot, per-domain waiting and validated responses distinguished. | Agent 1 provider readiness/availability projection and safe reason-code allowlist. |
+
+The detailed companion crosswalk is [[Design/Agent4 Client Experience Crosswalk]].
+
+## Snapshot and notification contract
+
+- Canonical remote folder: `ReplicatedStorage/RuinedSeasonRemotes`.
+- Match identity is fenced by ProtocolVersion, MatchId, MapId, MapVersion and MatchConfigVersion.
+- PhaseRevision is positive and monotonic.
+- Snapshot DomainRevision is non-negative; notification DomainRevision remains positive.
+- The Match snapshot does not imply every domain provider is ready. Domain snapshots publish independently and missing domains remain in an honest waiting state.
+- Duplicate EventIds, stale phase/domain revisions, identity mismatches and unknown phases fail closed.
+- Snapshots may skip phase revisions during reconnect; requiring adjacent revisions would break valid recovery.
+- The client does not create remotes and never treats a local animation/button click as authoritative success.
+
+## Accessibility and input
+
+- Session TextScale and Roblox PreferredTextSize are combined.
+- High contrast changes surfaces and text; PreferredTransparency changes panel opacity.
+- Reduced motion uses both session preference and GuiService.ReducedMotionEnabled.
+- Low-effects currently suppresses role-reveal animation only. Threat/environment effect reductions require Agent 2's presentation hook.
+- Music/SFX preferences apply to SoundGroups named Music/SFX when present.
+- Captions remain unavailable until a real approved cue source exists; do not expose an inert control.
+- PreferredInput is observed dynamically. Keyboard/mouse, touch, standard gamepad and MicroGamepad receive distinct hints.
+- Gamepad focus is assigned for modal screens and ScrollingFrames are selectable.
+- Viewport height controls panel height; scroll containers preserve access to content.
+
+## Official Roblox platform references reviewed
+
+- UserInputService / PreferredInput: https://create.roblox.com/docs/reference/engine/classes/UserInputService
+- PreferredInput enum incl. MicroGamepad: https://create.roblox.com/docs/reference/engine/enums/PreferredInput
+- GuiService / PreferredTextSize / PreferredTransparency / ReducedMotionEnabled: https://create.roblox.com/docs/reference/engine/classes/GuiService
+- Accessibility guidelines: https://create.roblox.com/docs/production/publishing/accessibility
+- GuiObject.Selectable: https://create.roblox.com/docs/reference/engine/classes/GuiObject
+- RemoteEvent semantics: https://create.roblox.com/docs/reference/engine/classes/RemoteEvent
+- Client-server security: https://create.roblox.com/docs/scripting/security/client-server-boundary
+- Client-server runtime: https://create.roblox.com/docs/projects/client-server
+
+## Verification and remaining work
+
+| Verification | Status |
+|---|---|
+| Source edits and GitHub read-back | Committed to Agent 4 branch |
+| Client state tests | Extended/registered; not executed |
+| Accessibility settings tests | Existing/registered; not executed |
+| Luau compile / Rojo build | Pending PR CI |
+| Roblox Studio / TestEZ | Not run |
+| Device emulator / physical touch/gamepad | Not run |
+| Multiplayer / reserved server | Not run |
+| Live DataStore / MessagingService / TeleportService | Not run |
+| Publish / deployment | Not run |
+
+Next work:
+1. Reconcile this branch with Agent 1 PR #67/#69 and port the remote-folder fix.
+2. Integrate Agent 2 ThreatController without duplicating server mutation behavior.
+3. Add provider availability/readiness and MatchStatusRequest recovery after Agent 1 approves the exact protocol.
+4. Add approved resource/crafting/extraction/results/reward/return projections as service owners publish them.
+5. Connect captions and low-effects to real cue/effect pipelines.
+6. Add role-visibility, partial-publication, reconnect, terminal phase, input/focus and viewport tests.
+7. Run CI, then Studio/TestEZ, device and multiplayer verification when integrations are available.
+
+No Studio, device, multiplayer or deployment success is claimed. GitHub vault repository updates are a version-controlled vault mirror; this does not independently verify a local Obsidian app sync.
