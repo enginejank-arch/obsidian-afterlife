@@ -110,6 +110,7 @@ For canonical reading order, evidence ownership, current synthesis and supersede
 - [[Research/2026-12-26 Ruined Season Map Catalog Crosswalk Table and Open Definitions]]
 - [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Platform Product and Systems Research]]
 - [[Research/Ruined Season December 2026 Horror Competitor Snapshot and Design Implications]]
+- [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]] — implementation and official Roblox platform cross-reference for OD-069; records the current queue policy/repository code and explicitly distinguishes authored code from unexecuted runtime work.
 
 ## 7. Additional dated evidence and research deliverables
 
@@ -186,3 +187,10 @@ The complete current Research root corpus and its historical archive have now re
 - The current root Research folder therefore contains 151 Markdown paths (96 substantive + 55 compatibility stubs); the separate historical archive contains 54 Markdown files (52 source notes plus two archive index/disposition documents).
 
 This closes wiki-link resolution for the Research domain only. It does not establish Markdown local-link, external URL, embed, attachment, citation freshness, semantic claim, metadata, or live Obsidian sync completeness. Preserve the 52-note historical archive as provenance; do not silently promote its old proposals to current requirements.
+
+
+## Incremental addition after the 2026-12-26 corpus audit — 2026-12-27
+
+- Added [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]] as a new substantive project-specific research record.
+- This note post-dates the 2026-12-26 path inventory and wiki-link integrity snapshot above. The historical counts in that snapshot are retained as dated audit evidence; they are not silently rewritten to imply that the new file was included in the earlier scan.
+- The new note is indexed here and in [[Games/Project 001 - Ruined Season/Project 001 - Current Specification Index]].
