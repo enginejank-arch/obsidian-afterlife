@@ -24,7 +24,7 @@ A UI prompt or platform callback alone is not proof of durable ownership.
 ## 2. Verified current source baseline
 
 The inspected main-branch source contains:
-- `MonetizationService.lua`: one ProcessReceipt owner, developer-product catalog validation, profile-session wait, PlayerDataService grant call, and server-side gamepass ownership checks.
+- `MonetizationService.lua`: one legacy ProcessReceipt owner in the inspected main baseline, developer-product catalog validation, profile-session wait, PlayerDataService grant call, and server-side gamepass ownership checks. Current Creator Hub also documents BindReceiptHandler for DeveloperProduct receipts; that is an alternative that Codex must evaluate against the deployed Studio engine, not an automatic second handler.
 - `MonetizationCatalog.lua`: intentionally empty `DeveloperProducts` and `GamePasses` tables.
 - `PlayerDataService.lua`: versioned profiles, Currency, Experience, OwnedCosmetics, EquippedCosmetics, RewardTransactions and Receipts, plus profile session leases.
 - Lobby and MatchPlace bootstraps that construct monetization services.
