@@ -179,3 +179,8 @@ Build this order: Forest Edge → two woodland routes → Facility Exterior → 
 8. Stop on missing API, unresolved item definition, route graph mismatch, unknown asset provenance or missing Studio access. Report the blocker; do not fake completion.
 
 **Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/01 - Hollow Forest Map Specification]] · [[Art/Threat Bibles/Warden — Threat and Character Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+
+
+## Shared asset production inventory
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] for the full environment modular kit, landmark, objective prop, world-state variant, audio, VFX, HUD icon, LOD/streaming and provenance checklist for this map.
