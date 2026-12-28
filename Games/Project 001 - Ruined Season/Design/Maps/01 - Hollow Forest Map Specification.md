@@ -108,3 +108,6 @@ Measure spawn-to-first-action time, path-time between required nodes, route choi
 Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts/yields/respawn, required progress, inventory capacity, recipe costs, shelter footprints/health, Warden energy/cooldowns/range/damage, exact extraction fiction, asset IDs, animation/audio/VFX timing and MapVersion remain TBD.
 
 **Implementation status:** design specification only. Current MapLoader supports the MapId but no approved map template or manifest compiler integration exists. Current ObjectiveService still needs trusted interaction, version pinning, ledger strategy and per-player escape integration.
+
+## Owning Threat art bible
+[[Art/Threat Bibles/Warden — Threat and Character Art Bible]] — silhouette, anatomy, trace-reading poses, attack tells, materials, animation, VFX/audio and Roblox production requirements.
