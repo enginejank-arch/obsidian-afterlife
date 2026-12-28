@@ -249,3 +249,16 @@ A further source comparison found three non-identical representations:
 The compiler copies a unique, non-empty SurvivorSpawnCandidates array but does not enforce exactly eleven candidates. MapLoader separately enforces eleven template BaseParts, but the inspected path does not compare their name set with the compiled candidate array. This leaves YAML/projection/template marker parity unproven.
 
 The code-side SharedCatalog manifest also has incomplete map-specific definitions relative to the five map YAMLs. Similar KIT_ names cannot be assumed to map to vault KitItemId/BuildableId/RecipeId triples. A versioned source-generation/parity pipeline and typed item crosswalk are now production blockers.
+
+
+## 12. Threat ability ID parity — 21 of 21 identifiers match
+
+A direct ID comparison between the PR #40 `ThreatAbilityCatalog.lua` and the vault's `Five-Map Interaction and World-State Registry.md` found all 21 current V1 AbilityIds represented on both sides:
+
+- Hollow Forest: HF_SCENT_TRACE, HF_POUNCE, HF_ROOT_SNARE, HF_ECHO_HOWL, HF_SHADOW_STEP.
+- Forgotten Valley: FV_PRESSURE_FRONT, FV_FLASH_FLOOD, FV_GRID_BLACKOUT, FV_STRUCTURAL_SHOCK.
+- Rookery Fairgrounds: RF_TOLLING_BELL, RF_MIRROR_LURE, RF_RIDE_REVERSAL, RF_SHOWTIME.
+- Ashglass Foundry: AF_GROUNDING_BLOW, AF_RIPPER_CHARGE, AF_FORGE_LOCK, AF_TEMPERED_HIDE.
+- Cinderline Ridge: CR_WIND_SHIFT, CR_SPOT_FIRE, CR_SMOKE_SURGE, CR_FALLING_TIMBER.
+
+This is **identifier parity only**, not full semantic/config parity. The source catalog still labels definitions DesignOnly and NumericTuningApproved=false; actual effect runtime, range, warning/cooldown, costs, concurrency, animation/audio/VFX and acceptance testing remain open. The Rookery Showtime description has been aligned in the vault to the source catalog's localized activity-sector pressure, bounded spotlight/announcer event and cover/silence/leave-area counterplay. Mirror Lure remains a non-damaging bounded decoy presentation, not a real player identity.
