@@ -30,3 +30,8 @@
 
 ## Migration note
 The root API Contracts collection remains canonical during Phase 1. A later migration must move bounded contracts and update all source/architecture backlinks together.
+
+
+## Progression and economy contract
+
+- [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — one profile writer, Salvage spend/grant atomicity, match reward and quest idempotency, Prestige validation and safe remote boundary.
