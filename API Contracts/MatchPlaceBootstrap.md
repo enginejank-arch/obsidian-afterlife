@@ -492,3 +492,16 @@ The target composition order must subscribe both consumers before arrival starts
 7. Keep arrivals non-interactive until roster/profile/map/service readiness commits for the same MatchId and context revision.
 
 This is a target design, not an implementation claim. The current source still has no complete gameplay graph or production client/shared layer. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Match lifecycle causality and branch integration audit — 27 December 2026
+
+See [[../Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Recovery and Branch Stack Audit]].
+
+Key requirements for implementation:
+- RosterCompleted, PlayerAdmitted, ProfileLoaded, MapReady, RoleAssignmentCommitted, RuntimeReady and Active are distinct milestones. MatchArrivalService consumer subscription must exist before arrival Start.
+- Handle pre-start PlayerRemoving and profile failure. Invalidate a lifecycle generation across every yielding initializer; clean partial state and create approved durable abort/return obligations. Do not use roster shrink or Kick-only failure.
+- PR #14's five-map MatchPlace composition is a separate draft stack; it correctly starts runtime before arrival but has no durable result/reward/return/shutdown integration and its maps remain DesignOnly.
+- Do not call a ReservedServer transfer record Completed a completed gameplay match. Transfer record is only the initial cross-place admission handoff.
+- One ShutdownCoordinator owns BindToClose; it freezes admission/mutations, drains or hands off ledgers in order, and releases exact profile lease ownership.
+- Keep constructor dependencies and policy interfaces aligned on one chosen source branch; PR #14 currently expects RewardPolicy and DisconnectPolicy interfaces not supplied by its patch.
