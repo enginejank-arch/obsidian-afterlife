@@ -627,3 +627,17 @@ Stop and report rather than guess if:
 | Cinderline Ridge | Disaster | Controller-only | Fuel graph, wind, firebreak, suppression and smoke routing | Design handoff |
 
 **Current truth:** this document is a design and Codex handoff. It does not mean any new map geometry, runtime service, gameplay code, Roblox asset, Studio test or playable build has been produced.
+
+
+## 10. Known game-repository target and verified source mismatches
+
+The connected GitHub account exposes a separate Roblox game-code repository: **`enginejank-arch/Afterlife`**. A relevant existing branch is **`feature/ruined-season-five-map-runtime-foundation`**. These are repository-discovery facts, not authorization to overwrite, merge or deploy. Codex must inspect the live branch tip and confirm the owner intends that branch before writing.
+
+Static inspection of that branch's current files found these concrete integration constraints:
+
+- `src/server/Services/MapLoader.lua` (blob `2fa0f32808f7f6edabbd164262f2673f24a3a6ff`) requires a `SurvivorSpawns` folder, a physical `ThreatSpawn` BasePart, `ObjectiveDefinitions`, `ResourceSpawns` and `ShelterZones`. It removes those server-only folders from the replicated clone but returns their references to the server. This physical ThreatSpawn contract is incompatible with Tempest/Wildfire unless the loader/context is explicitly revised to support controller-only mode.
+- `src/server/Services/ObjectiveService.lua` (blob `6cf58331294e03b98fd484dea1b0fa542c2a438e`) hardcodes only `ForgottenValley` and `HollowForest` in `InitializeObjectives`. It accepts progress amounts through `UpdateProgress`, relying on a trusted adapter to validate world interactions before the call. The code still stores a match-level `FinalEscapeComplete` boolean; do not use it as an individual escape ledger.
+- The repository README states that actual map assets are absent and the full MatchPlace gameplay runtime is not integrated. The map work must not be represented as playable merely because modules or templates are authored.
+- The map catalog, objective interaction adapter, resource/inventory/crafting/shelter services, controller abilities, environment hazard owner, client HUD and complete MatchPlace composition must be checked against current branch-tip source before implementation. Names in this prompt are responsibilities, not proof that matching modules/APIs exist.
+
+**Codex must reconcile these source facts with the latest API contracts and the live branch tip.** If source has advanced since this inspection, prefer current source and record the difference. Do not blindly copy these older blob-level observations into implementation assumptions.
