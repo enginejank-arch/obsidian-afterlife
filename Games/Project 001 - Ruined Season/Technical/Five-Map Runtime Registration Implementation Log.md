@@ -696,3 +696,23 @@ A fresh source-only cross-check compared all five YAML manifests with MapManifes
 All listed IDs match exactly between YAML, generator and validator; Survivor spawn IDs also match the runtime catalog. Extraction region/required-objective pairs match across YAML, generator and validator. MapLoader uses the canonical AfterlifeMaps folder and checks compiled spawn candidate names.
 
 The source report was updated in commit `3ecdc05acc46c9bda199abe7eefc780d3b2dc5ae`. This is not executed test evidence. Studio traversal/collision, hazard behavior, objective playability, solo completion, eleven-Survivor/full-roster matches and human playtesting remain outstanding.
+
+
+## Implementation wave 8 — spatially separated five-map semantic markers
+
+**Date:** 2026-12-28  
+**Source branch:** `agent3/five-map-production-content`  
+**Status:** Source authoring logic updated; Studio execution outstanding.
+
+The previous greybox generator placed multiple objective prompts at their region center. In some regions, objectives and extraction therefore shared identical coordinates. Fixed resource marker offsets could also approach the eleven-player Survivor spawn ring.
+
+The updated generator now:
+- allocates all eleven Survivor spawn positions and each map's ThreatSpawn or EnvironmentController anchor using a deterministic 24-candidate perimeter search;
+- rejects candidate locations whose 8×6×8-stud placement volume overlaps collidable greybox geometry;
+- enforces at least 10 studs between semantic markers within a region;
+- sorts objective points by canonical marker ID before allocation, followed by extraction, resource and shelter markers;
+- fails generation rather than silently stacking a marker when no free candidate remains.
+
+The Studio validator independently verifies RegionVolume containment, geometry clearance and cross-category marker separation. This advances the prototype authoring workflow; it does not certify production maps.
+
+**Verification:** source changes and static structural checks only. The generator and validator were not executed in Roblox Studio. Avatar collision, traversal, prompt accessibility, solo completion, eleven-Survivor multiplayer, imported production assets and human playtesting remain outstanding. All five maps remain `RuntimeReady=false`.
