@@ -411,3 +411,14 @@ The field-level source comparison is maintained in [[Development Intelligence/De
 One important contract gap: the design above requires the trusted interaction boundary to validate item requirements, but the inspected greybox-authoring branch's ObjectiveInteractionAdapter currently derives progress from the ObjectivePoint and calls ObjectiveService.UpdateProgress; it does not validate or consume the manifest's itemRequirements or execute fallbackPaths. Do not treat the design requirement as an implemented capability. A future production adapter needs an authoritative atomic inventory/objective operation with stable idempotency.
 
 The audit also records marker-field mismatches, objective enum drift, missing ability-to-effect mappings, two optional-objective dependency drifts, and template-folder disagreement. The YAML manifest remains the canonical content authority; MapManifestCatalog, the embedded Studio generator map table and validator expected table must not become independent sources of truth. The manifest/compiler/adapter contracts must be reconciled before a map is called authored or runtime-ready.
+
+
+## Compiler, greybox layout and version bundle reconciliation
+
+See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest Compiler and Build Gate Contract]].
+
+The five YAML manifests and SharedCatalog remain canonical gameplay/content inputs. The Studio generator's provisional coordinates, landmark categories and blockout geometry should move into separate per-map GreyboxLayoutProfiles, each tied to an exact source manifest digest and marked PrototypeOnly. This prevents provisional spatial guesses from being mistaken for approved map dimensions, traversal times or final gameplay geometry.
+
+The compiler should generate the Luau projection, Studio authoring input, validator expectations and version/hash lock from one normalized typed IR. Prototype and Production compilation must be distinct; production compilation fails on any required TBD, while successful compilation alone never sets RuntimeReady.
+
+A new loader compatibility gap is recorded: MapCatalog readiness requires all nine version fields, but the inspected five-map MapLoader compares only the template MapVersion. The template and catalog must be matched across the complete bundle before the map can be loaded.
