@@ -169,3 +169,15 @@ See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, 
 ## Optional activities and lore
 
 The complete non-blocking optional task steps, risk/reward, failure behavior and InteractionIds are defined in [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]]. Every optional task remains outside the extraction dependency graph.
+
+
+## 12. Platform research integration — environment state and streaming
+
+- Waterline, flow, flood passability and route state must come from one server-owned region state. The water visual is a projection, not the collision/route authority.
+- Grid, comms and structural state changes use reliable revisions/snapshots. Decorative rain, cloud movement, lightning and particle variation may use ephemeral presentation channels.
+- Controller commands reference registered RegionIds/AbilityIds and bounded target envelopes. They never accept arbitrary client world coordinates or object references.
+- Drainage gate, barriers and structural debris use anchored/discrete server state transitions unless server-controlled physics is specifically required and validated.
+- Ensure the high-ground route/shelter invariant is evaluated against server state, not client raycasts or streamed geometry.
+- Test flood/blackout/structure state after stream-out/revisit, and under audio-muted/reduced-motion/preferred-text-size settings.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
