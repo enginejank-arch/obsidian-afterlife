@@ -467,3 +467,19 @@ The latest inspected game source branch is `codex/rs-enforce-five-map-runtime-re
 The source branch also uses MatchRecordRepository behind MatchBackend as the transfer-record persistence facade; retain one persistence owner and do not reintroduce a second writer.
 
 For the exact source SHA inventory, queue worker lifecycle, separate StartLobby path, storage scaling assessment, MatchPlace barrier and client contract implications, see [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]].
+
+
+---
+
+## Queue-worker branch truth correction — 2026-12-27
+
+The source register must distinguish the separate v5 worker prototype from the later party-aware schema-v2 branch.
+
+- `codex/rs-durable-matchmaking-queue-v5` contains and composes MatchmakingQueueWorker and MatchmakingQueueDispatchService. Its GitHub Actions run #52173721526 passed 33 Luau compilations, 23 deterministic contract cases and three Rojo builds.
+- v5 is not the current party-aware queue implementation. It treats the whole lobby as one ticket, lacks PartyService role-eligibility semantics, supports two maps, and uses schema-v1 per-map repository APIs.
+- The newer PartyService/schema-v2 branch (and later runtime-readiness branch) encodes the approved party/solo grouping and durable source-lock acknowledgement protocol but has no composed queue worker/dispatch consumer in its WaitingRoomBootstrap.
+- The two source lines are divergent. Do not describe a v5 worker as already integrated into the newer schema-v2 branch, and do not cherry-pick v5 without redesigning admission, role eligibility, source locking, transfer and result integration.
+
+The v5 source also exposes a completion reliability gap: PartyArrived is published after the durable arrival update but the source lobby completion has no durable notification outbox/polling recovery; MessagingService is best effort. Same-AttemptId sequential duplicate dispatch can pass the source's process-local in-flight guard and repeat TeleportAsync. The companion research addendum records these details and the required v2 implementation plan.
+
+See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]].
