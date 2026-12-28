@@ -888,3 +888,15 @@ The worker is composed but must not be treated as operational matchmaking: actua
 - PR #68 is a separate draft five-map readiness-gate change stacked on PR #59. PR #69 is a separate draft runtime-factory integration stacked on PR #67. Both remain unmerged.
 
 **Status remains Critical partial.** The factory is fail-closed against the current incomplete transfer record and unapproved runtime configuration. It must not be described as a complete, constructible production runtime until the transfer tuple is approved/implemented, the core bootstrap graph is wired, the map/interaction interfaces are complete, and executable/runtime verification is obtained.
+
+
+### Additional P0 composition conflict — results and return interfaces
+
+A fresh constructor audit of the live PR #67 integration stack found that the return graph is not currently constructible even when its modules exist:
+
+- `ReturnToHubCoordinator.new` requires `TransferBackend.ReconcileReturnAttempt`, but the current `ReturnTransferBackend` does not expose that method.
+- `ReturnArrivalService.new` requires `DestinationPolicy.ValidateArrival`, but the current `ReturnDestinationPolicy` exposes `ResolveDestination` and no arrival validator.
+- `ReturnArrivalService` invokes the retry callback with a per-player user ID and return-attempt identity, while `ReturnRetryScheduler.GetCallback` exposes a match-scoped matchId/numeric-attempt callback signature.
+- MatchService depends on ReturnToHubCoordinator, so these mismatches block the complete MatchService and MatchPlace composition graph.
+
+Agent 1 has recorded this as C8 in PR #69's conflict register. The reconciliation must preserve one durable return attempt identity, bounded retries and idempotent completion; no new return schema or PlaceId policy is being invented. The core bootstrap remains blocked until the existing owner contracts are reconciled.
