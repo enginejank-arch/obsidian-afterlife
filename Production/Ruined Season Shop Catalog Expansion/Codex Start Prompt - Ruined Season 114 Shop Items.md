@@ -100,3 +100,14 @@ Asset Privacy only changes default access for newly created Images, Decals and M
 Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
 
 A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
+
+### Mesh, animation and package build rules
+
+Before producing a model, outfit, rig, animation or reusable package, classify the exact Roblox asset class and load [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §21 plus [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]].
+
+- The 20,000-triangle ceiling is for each general Mesh; avatar body/accessory classes have separate budgets. Do not treat 20,000 as a target or apply it as an avatar-item approval limit.
+- Rigged mesh exports must meet current transform/root/influence constraints. Separate every animation clip as its own export if using FBX; one FBX mesh/model export contains one animation track.
+- Animation Editor Save is local KeyframeSequence data. Use Export/Publish for cloud asset ID; select the group Creator for group-owned game assets.
+- Packages require owner, version, PackageLink, AutoUpdate and dependency records. Do not update across maps without child diff and regression.
+- Do not archive referenced assets. Migrate and verify all dependencies first.
+- Use the asset ledger; never invent asset IDs or claim publish/runtime proof from local editor state.
