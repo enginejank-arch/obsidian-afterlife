@@ -79,3 +79,10 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Animation Editor Save is local KeyframeSequence data; only cloud Publish supplies the runtime asset ID. Select the group Creator for group-owned game assets.
 - One FBX mesh/model export has one animation track. Track each clip separately.
 - Record package owner/version/PackageLink/AutoUpdate/dependencies. Review changed package children before promotion; never archive referenced assets.
+
+## Studio MCP and source delivery
+- Before any Studio write, verify studio_id, PlaceId, UniverseId, place mode, repo branch/commit, Rojo mapping and MCP scopes using live read-only tools. Re-list after a place switch.
+- save_place does not publish. Record saved Version History version separately from playtest and release.
+- Use least-privilege MCP scopes and approved upload folders. DataStore/MemoryStore writes go to real game stores; use a separate development UniverseId.
+- Follow the Studio MCP Session Preflight checklist and Open Cloud Assets API route matrix. Do not batch-import without a representative asset proof.
+- Prefer the proposed partially managed split (Git code/config; Studio authored maps/terrain/UI/packages) until owner approves otherwise. Rojo Syncback is one-time and destructive; use a scoped disposable branch, dry-run and round-trip.
