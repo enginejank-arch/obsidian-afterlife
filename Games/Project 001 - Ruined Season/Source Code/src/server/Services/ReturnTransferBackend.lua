@@ -164,6 +164,13 @@ function Backend:GetAttemptStatus(returnId: string, returnAttemptId: string)
 	return "Found", table.clone(active.Snapshot), nil
 end
 
+function Backend:ReconcileReturnAttempt(returnId: string, returnAttemptId: string)
+	-- Compatibility name required by ReturnToHubCoordinator's transport contract.
+	-- This is an in-process observation only; NotFound after restart remains ambiguous
+	-- because the durable ReturnLedger is authoritative and must not be relaunched blindly.
+	return self:GetAttemptStatus(returnId, returnAttemptId)
+end
+
 function Backend:OnTeleportInitFailed(player: any, teleportOptions: any, errorMessage: string, placeId: number, teleportResult: any?)
 	if player == nil or not positiveInteger(player.UserId) then return "StaleEvent", "InvalidPlayer" end
 	local key = self._attemptKeyByUserId[player.UserId]
