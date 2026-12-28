@@ -220,3 +220,8 @@ Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five
 ## 14. Current greybox generator geometry — review boundary
 
 The current Studio generator provides one flat shared ground plane, 78×68 region tiles and straight center-to-center route strips. Its eleven numbered Survivor markers are a provisional ring inside the Forest Edge tile. This does not yet model the forest's intended looping trails, creek crossings, facility floorplan, underground stairs, cover breaks or distinct extraction approaches. Replace/refine the prototype route strips with a physical trail/facility topology before navigation or fairness review. Validate every spawn against Warden start, forest edge, first access clue and pounce/trap exclusion. The generator's opening-protection parts are review markers only, not functional Threat ability exclusions. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
+
+
+## Threat ability runtime parity research
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]]. Keep Warden's trace, pounce, snare, howl and shadow-step tells separate and counterable. Do not treat catalog EffectRoute or AbilityId as implemented behavior. Confirm the canonical controller pipeline and phase allowlist before tuning; every ability needs telegraph, server effect, counterplay, recovery and cleanup evidence.
