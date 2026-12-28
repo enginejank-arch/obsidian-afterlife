@@ -105,11 +105,11 @@ The canonical owner-decision register currently records OD-001 through OD-069 as
 
 The source implementation authorization recorded in the canonical register permits canonical vault source edits for already-approved requirements, together with related contracts, traceability and source-manifest updates. It does not authorize invented unresolved parameters, Studio/live-place execution, publishing, deployment or playtesting.
 
-Agent 02's unmerged branch agent02/canon-reconstruction-od001-072-2026-12-28 (tip 2542cb50bd7f300c78085fdf9536e85a2cb8246d) records OD-070, OD-071 and OD-072 as owner-approved synchronization additions. It is 7 commits ahead of main and not diverged. Supporting draft PRs are #107 (OD-070) and #132 (OD-071); OD-072 is recorded from the latest owner instruction. However, Agent 01's later forward-audit branch explicitly disputes OD-070 approval and says the current mobilization request does not restate that role-policy change. The canonical main register still ends at OD-069. This is conflicting owner-approval evidence, not a settled authority update. Obtain direct owner confirmation before changing runtime role policy or promoting OD-070. The latest reconstructed title is Ruin Season; main still uses Ruined Season. Keep both naming states visible until OD-072 is formally synchronized.
+Agent 02's current draft PR #141 (branch agent02/canon-reconstruction-od001-072-2026-12-28, tip a25d49f8fbc3409af2595aed342da674740118ce) records OD-070, OD-071 and OD-072 as owner-approved. It is 12 commits ahead / 1 behind main and changes six canonical documentation files. The current Agent 01 PR #69 source branch has subsequently added Design/OD-070-PartyRoleEligibilityReconciliation.md and implements OD-070 across matchmaking, result validation and party continuity. Agent 08's QA branch adds focused OD-070 tests. Agent 01's 10:43 Research/108 audit still describes OD-070 as unsupported, but that file predates the later PR #69 source reconciliation and PR #141; treat that specific status as stale. The canonical vault main register still ends at OD-069, so the remaining issue is controlled authority/source synchronization, not absence of approval evidence. OD-072 records Ruin Season as the current title; main still uses Ruined Season.
 
-OD-070 is recorded as owner-approved by Agent 02's unmerged OD-001–OD-072 reconstruction branch and supporting draft PR #107, but Agent 01's audit explicitly disputes that approval and the canonical main register still ends at OD-069. OD-070 would permit any member of an admitted party to become the match's sole Threat Controller during initial formation, with the other party members remaining Survivors in the same MatchId. It would supersede OD-067's initial Survivor-only party-role restriction while retaining party atomicity and Survivor-only active backfill. Until the owner resolves the conflicting approval evidence, OD-067 remains the current canonical-main rule and production code must not silently switch to OD-070.
+OD-070 is recorded as owner-approved in PR #141 and the Agent 02 decision reconstruction; the current Agent 01 PR #69 source branch implements it. Any member of an admitted intact party may become the match's sole Threat Controller during initial formation, with the other party members remaining Survivors in the same MatchId. It supersedes OD-067's initial Survivor-only party-role restriction while retaining party atomicity and Survivor-only active backfill. The older Agent 01 Research/108 audit still says approval is unsupported, but its 10:43 status predates PR #141 and the later PR #69 source reconciliation. The canonical vault main register and source tree have not yet been synchronized, so implementation on the Afterlife draft branch is not canonical-vault implementation or release verification.
 
-OD-071 is recorded as owner-approved by Agent 02's reconstruction branch and draft PR #132, but remains unmerged and requires controlled canonical synchronization. It approves the existing Match Client and Remote Protocol baseline while leaving final per-domain payload schemas, RequestId retention/encoding, numeric rate limits and reason-code registry to service-owner coordination. OD-072 records the current title as Ruin Season; it does not authorize bulk path, repository, asset or persistent storage renames. The title discrepancy likewise requires controlled canon synchronization.
+OD-071 is recorded as owner-approved in PR #141 and its supporting PR #132, but remains unmerged and requires controlled canonical synchronization. It approves the existing Match Client and Remote Protocol baseline while leaving final per-domain payload schemas, RequestId retention/encoding, numeric rate limits and reason-code registry to service-owner coordination. OD-072 records the current title as Ruin Season; it does not authorize bulk path, repository, asset or persistent storage renames. The title discrepancy likewise requires controlled canon synchronization.
 
 ## 4. High-risk game repository PR and branch families
 
@@ -118,12 +118,12 @@ OD-071 is recorded as owner-approved by Agent 02's reconstruction branch and dra
 PR #69: https://github.com/enginejank-arch/Afterlife/pull/69
 
 - Head: codex/agent1-gameplay-runtime-factory-20261228
-- Head SHA inspected: b95797ff2a63658eebf19751b50757c97416fa20
+- Head SHA inspected: 68e6f9f6c75071b91ca282c3a8e47ba144ac9af4
 - Base: codex/afterlife-policy-results-port-v1
 - Draft, open, unmerged.
 - GitHub reports the branch mergeable against its declared base.
-- Latest Luau syntax and project validation check passed; the latest AFTERLIFE QA workflow on this head was cancelled, so no current full QA pass is established.
-- Compare against main: 864 commits ahead and 11 behind, 251 changed files.
+- Latest Luau syntax and project validation check passed; the AFTERLIFE QA workflow is queued on this head, so no current full QA result is established.
+- Compare against main: 902 commits ahead and 11 behind, 254 changed files.
 
 This is a large stacked integration branch, not a small standalone PR. It includes MatchPlace startup coordination, GameplayRuntimeFactory, MatchRuntimeService, durable transfer-attempt work, selected matchmaking worker modules and imports from Agent 02.
 
@@ -153,7 +153,7 @@ PR #79: https://github.com/enginejank-arch/Afterlife/pull/79
 - Head SHA inspected: f0b5c3f987d2189526a64683a27e3ed05fdb21b7
 - Base: codex/agent1-gameplay-runtime-factory-20261228 at an older base SHA.
 - Draft, open; no check runs were returned for the current head.
-- Compared with the current PR #69 head: 112 commits ahead and 175 behind, 29 changed files. GitHub currently reports this PR branch non-mergeable.
+- Compared with the current PR #69 head: 123 commits ahead and 213 behind, 29 changed files. GitHub currently reports this PR branch non-mergeable.
 
 The PR adds a large map-content tranche: map manifest projection, compiler, resource definition compiler, interaction resolver, MapLoader validation, Studio greybox authoring scripts and associated tests. It does not provide physical Roblox map assets or Studio verification.
 
@@ -166,9 +166,9 @@ The PR body explicitly states that all five maps remain DesignOnly, MapVersion i
 PR #71: https://github.com/enginejank-arch/Afterlife/pull/71
 
 - Head: codex/agent4-client-experience-completion-2026-12-28
-- Head SHA inspected: bd4c12c362cc328fc5a226d650b61cc741d8ab9f
+- Head SHA inspected: e065d53d71355601e9441b4f60a05b06f26a6bdf
 - Draft, open.
-- Compare against main: 528 commits ahead and 11 behind, 129 changed files.
+- Compare against main: 533 commits ahead and 11 behind, 129 changed files; 151 ahead / 520 behind current Agent 01 head, 31 changed files.
 - Latest observed compile checks passed.
 
 The branch contains Survivor and Threat client experience, role-reveal, notification and state-fencing improvements. The vault traceability record says the latest client work still needs integration into Agent 01's MatchPlace composition, including remote provisioning, providers and publication bridge setup.
@@ -182,7 +182,7 @@ PR #78: https://github.com/enginejank-arch/Afterlife/pull/78
 - Head: qa/agent5-release-validation-20261228
 - Head SHA inspected: 91c6c7bccecf0dbc781cbc100446975fd7a31035
 - Draft, open.
-- Compared with current PR #69 head: 0 commits ahead and 99 behind; this QA branch is a stale snapshot of Agent 01 integration.
+- Compared with current PR #69 head: 0 commits ahead and 137 behind; this QA branch is a stale snapshot of Agent 01 integration.
 
 Latest observed checks:
 - Rojo mapping and registered-test inventory: passed.
@@ -226,24 +226,30 @@ PR #80: https://github.com/enginejank-arch/Afterlife/pull/80
 
 This branch must be reconciled with the existing Phase A transfer-attempt identity and the still-unresolved Phase B durable map/roster identity tuple. Do not overwrite or re-key existing transfer data.
 
-## 4.8 Unlinked active-agent branches and additional branch families
+## 4.8 Current parallel-agent PRs and branch families
 
-Several current agent branches have no open PR head and must not be overlooked:
+The latest open draft PR graph now includes parallel agent deliverables:
 
-| Agent branch | Main comparison | Observed work | Treatment |
+| PR | Owner | Current branch comparison | Evidence and treatment |
 |---|---|---|---|
-| Agent 01 — agent01/live-swarm-integration-audit-2026-12-28 | 3 ahead / 0 behind; 3 files | Forward runtime integration audit and OD-069 existing-Forming-match research | Current, non-diverged audit branch; coordinate into the main integration plan |
-| Agent 02 — agent02/canon-reconstruction-od001-072-2026-12-28 | 7 ahead / 0 behind; 6 files | Owner-decision reconstruction OD-001–OD-072, current title correction and project index updates | High-priority canon synchronization candidate; not yet in main |
-| Agent 05 — agent05/gameplay-reconciliation-implementation-handoff-2026-12-28 | 1 ahead / 0 behind; 1 file | Gameplay reconciliation and implementation handoff | Design handoff only; no source authority change |
-| Agent 06 — agent06/visual-asset-reconciliation-2026-12-28 | 3 ahead / 0 behind; 2 files | Visual asset backlog and UI token/contrast review | Useful design evidence; not production assets or token approval |
-| Agent 08 — agent-8/canonical-performance-implementation | 42 ahead / 6 behind; 24 files | Disabled-by-default PerformanceDiagnostics, bounded 120-sample telemetry, ObjectiveService scan/index changes, public lobby discovery indexing, queue head/tail cursor changes and six local regression/stress tests | Source branch requires rebase and review; no measured runtime performance or Studio test evidence |
-| Agent 08 — agent-8/performance-ops-handoff | 0 ahead / 12 behind; 0 changed files | No unique changes against main | Stale branch; preserve until provenance and replacement are recorded |
+| Obsidian #141 | Agent 02 | 12 ahead / 1 behind main; 6 files | OD-070–OD-072 owner-decision reconstruction. Main sync pending; current authority update candidate. |
+| Obsidian #142 | Agent 01 | 8 ahead / 0 behind main; 3 files | Live integration audit. Its Research/108 file still carries the 10:43 OD-070-unsupported status and predates PR #141 and current PR #69 source reconciliation; update before treating it as current. |
+| Obsidian #144 | Agent 06 | 52 ahead / 1 behind main; 16 files | Visual asset reconciliation, Studio-only landmark/Threat prototype builders and validator, visual safety contract. No production model package or Studio execution evidence. |
+| Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 285-row branch inventory and 14-item blocker register. Draft, not merged. |
+| Obsidian #146 | Agent 08 | 38 ahead / 1 behind main; 24 files | Performance diagnostics, objective/lobby indexing and operational instrumentation. Tests authored, not executed; no measured performance baseline. Queue service remains unintegrated. |
+| Obsidian #147 | Agent 05 | 1 ahead / 1 behind main; 1 file | Five-map objective parity and runtime gameplay contract. Explicitly a handoff proposal, not canon amendment or test authorization. |
+| Afterlife #92 | Agent 08 QA | 7 ahead / 28 behind current PR #69; 6 files | OD-070 focused test/document changes. The run tested older source head c349b3c; rebase and rerun against current PR #69. |
 
-The Afterlife repository also has an unlinked agent-8/performance-baseline-objective-index branch (21 ahead / 0 behind main, 8 changed files). Its PerformanceDiagnostics, ObjectiveService, LobbyService and PerformanceBaseline blobs differ from the corresponding files in the vault's agent-8/canonical-performance-implementation branch (42 ahead / 6 behind main, 24 changed files). The differing blob SHAs and line counts establish that these are not synchronized exports; reconcile source provenance before exporting either performance implementation.
+The Agent 02 PR #141 register records 72 approved decisions and zero known rejected decisions. Agent 01's Research/108 file in PR #142 still says OD-070 is unsupported, but its latest content is timestamped 10:43 and predates the later PR #69 source reconciliation and PR #141. Treat the stale audit paragraph as a documentation update task, not a current policy veto.
 
-The Agent 01 forward-audit branch is a useful research source but its older inventory snapshot (172 vault branches / 35 open PRs; 93 game branches / 61 open PRs) is stale relative to the live inventory above, and its OD-070 status predates Agent 02's later OD-001–OD-072 reconstruction branch. Use its technical findings where still current, but do not reuse its counts or decision status without reconciliation.
+### Agent 08 performance branch lineage
 
-Agent 08's PerformanceDiagnostics is disabled by default and bounded. The branch's PerformanceBaseline explicitly states that no server frame time, client FPS, memory, clone duration, network throughput, DataStore latency or live concurrency target has been measured. The branch is a useful implementation candidate, not performance certification. The same branch also contains a 767-line MatchmakingQueueService copied from the party-group queue family, but WaitingRoomBootstrap does not require, construct or start it; it instead constructs MatchCoordinator and passes that directly to WaitingRoomServer. The branch tree does not contain MatchmakingQueueRepository, MatchmakingAllocator or CompositeMatchTransfer. Treat that queue service as unintegrated/dead code until its full dependency graph is supplied and wired.
+- Earlier unlinked branch agent-8/canonical-performance-implementation: 42 ahead / 7 behind main, 24 files.
+- Current PR #146 branch agent-8/canonical-performance-implementation-v2: 38 ahead / 1 behind main, 24 files.
+- Compared with the earlier branch, v2 is 44 ahead / 42 behind with 27 changed files (8 added, 19 modified). This is not a simple fast-forward.
+- Afterlife's unlinked agent-8/performance-baseline-objective-index branch is 21 ahead / 0 behind main, 8 files. Its PerformanceDiagnostics, ObjectiveService, LobbyService and PerformanceBaseline blob SHAs differ from the vault Agent 08 versions. The performance code is not synchronized across repositories.
+
+Agent 08's PerformanceDiagnostics is disabled by default and bounded. The canonical handoff explicitly says no server frame time, client FPS, memory, clone duration, network throughput, DataStore latency or live concurrency target has been measured. The v2 branch also contains a 767-line MatchmakingQueueService, but WaitingRoomBootstrap does not require, construct or start it; it constructs MatchCoordinator and passes that directly to WaitingRoomServer. The branch does not include MatchmakingQueueRepository, MatchmakingAllocator or CompositeMatchTransfer. Treat the queue service as unintegrated until its full dependency graph is supplied and wired.
 
 ### Unlinked QA tooling branch
 
