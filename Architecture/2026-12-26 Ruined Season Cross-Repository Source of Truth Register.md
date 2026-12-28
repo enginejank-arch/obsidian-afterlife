@@ -301,3 +301,14 @@ See [[Games/Project 001 - Ruined Season/Source Code/README]], [[Development Inte
 The former source/contract mismatch is partially resolved. The canonical source now has `MatchRecordRepository.lua`, injected by both WaitingRoomBootstrap and MatchPlaceBootstrap. MatchBackend remains the only public transfer facade and delegates reads/writes; the repository owns `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>`, GetAsync/UpdateAsync and same-LobbyId in-process FIFO serialization. The original table and C1/C2 findings above are historical pre-extraction evidence.
 
 Remaining contract/source gaps: MatchBackend still defines transform callbacks; repository named transition API, ordered retry, RecordRevision, exact attempt correlation, LaunchUnknown/partial recovery and process-restart reconciliation are incomplete. No tests or live runtime verification were performed.
+
+
+## Party queue implementation source reconciliation — 28 December 2026
+
+The project runtime repository now contains a new implementation increment on `enginejank-arch/Afterlife`, branch `codex/rs-party-queue-admission`, commit `05ff8c6131237c7cc63e44016f90e2f54e298f1d`, draft stacked PR [#15](https://github.com/enginejank-arch/Afterlife/pull/15). It adds MatchmakingQueueAdmissionService, WaitingRoomServer queue actions, queue admission rate limits, stable queue LobbyRevision handling, and eight authored/registered deterministic service-double tests.
+
+This branch is based on the existing OD-065/OD-067 integration branch, which supplies PartyService, MatchmakingPolicy and MatchmakingQueueRepository. It is not a merge to project-repository `main`; the PR remains draft. Queue worker/dispatch, cross-lobby transfer, MatchPlace composition, immutable result/reward/return and party-aware requeue are not completed by this increment.
+
+**Verification boundary:** the eight new tests are not executed. The previously reported 23 passing tests are deterministic service-double contract/source checks, not live Roblox multiplayer verification. No Studio, live DataStore, MessagingService, TeleportService or multiplayer evidence is claimed.
+
+**Vault/source snapshot discrepancy:** the current tracked Obsidian Source Code tree does not yet contain PartyService or MatchmakingQueueRepository, while the project-repository implementation branch does. The vault contains both an explicit vault-canonical-code policy and a separate semantic authority conclusion that the Project 001 source repository establishes committed implementation facts. Do not silently treat these statements as reconciled or claim that the vault's canonical source snapshot has been synchronized to this branch. Preserve the conflict for owner-level source-authority reconciliation.
