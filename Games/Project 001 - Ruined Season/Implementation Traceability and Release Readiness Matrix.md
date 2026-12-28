@@ -905,3 +905,16 @@ Agent 1 has recorded this as C8 in PR #69's conflict register. The reconciliatio
 ### Owner-decision integrity check — PR #32 OD-070 claim
 
 PR #32's description calls its PartyGroups/member-generation implementation an owner-approved OD-070 contract. A fresh search of the canonical Obsidian decision register found approved decisions through OD-069 and no approved OD-070 entry. The PR claim is therefore not accepted as design authority. Agent 1 posted a clarification request on PR #32 and recorded this as C9 in PR #69's conflict register. Until the exact approved vault decision path/commit is supplied or the PR claim is corrected, party continuity remains governed by OD-065, OD-067 and OD-068; no OD-070 behavior or additional MatchRecord schema is treated as approved.
+
+
+### OD-069 queue and Phase A transfer integration update
+
+Agent 1's PR #69 branch now selectively integrates PR #56's OD-069 `MatchmakingPolicy.SelectExistingFormingMatch`, `MatchmakingQueueRepository.OpenFormingReservation/AppendReservationGroups`, durable queue worker and MessagingService adapter, plus their tests. The policy enforces whole-party fit, SurvivorOnly for premade groups and ControllerOrSurvivor for solo groups. The queue worker writes a durable dispatch outbox but does not consume it; it is not started in WaitingRoomBootstrap because the current MatchCoordinator is lobby-scoped and the Phase B composite MatchId/transfer schema is not approved.
+
+The same branch integrates Phase A MatchRecordRepository injection into both WaitingRoomBootstrap and MatchPlaceBootstrap and per-player LaunchAttemptId tracking/retry from PR #56. MatchArrivalService now requires LaunchAttemptId and MatchBackend.RecordArrival checks it against the durable per-player attempt map, rejecting stale arrivals. Duplicate arrivals using the current attempt remain idempotent. The durable record still does not contain MapVersion, MapVersionBundle or RosterRevision; the factory therefore fails closed until the exact Phase B tuple is approved and implemented.
+
+### OD-067 role invariant follow-up
+
+A source audit found ResultValidator still contains an explicit rule/comment permitting a party group to contain the Threat Controller. This conflicts with OD-067 and is not supported by the vault (no OD-070 exists). Agent 1 updated PartyContinuityPolicy to version `RS_PARTY_CONTINUITY_V2`, requiring every member of an intact premade party to have Role == Survivor before party requeue; solo requeue remains independent. Agent 1 posted a coordination request on PR #66 for Agent 2 to align ResultValidator. Agent 1 has not modified Agent 2's ResultValidator.
+
+**Status remains Critical partial.** Durable queue reservation and per-player Phase A transfer are integrated as code, but dispatch consumption, the Phase B transfer tuple, full bootstrap composition, result policy reconciliation, production map/config readiness and runtime verification remain blockers.
