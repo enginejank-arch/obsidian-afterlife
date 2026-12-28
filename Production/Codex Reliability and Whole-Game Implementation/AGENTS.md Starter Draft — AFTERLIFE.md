@@ -72,3 +72,5 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Never assign MeshPart.MeshId from Luau; use imported asset or documented AssetService APIs with failure handling.
 - Render mesh is not collision truth. Inspect collision fidelity in Studio; test routes/cover/doors using actual player rig. Precise collision is costly and not exact.
 - No asset ID/upload/permission/runtime success may be claimed without evidence.
+
+- For every Roblox asset and dependency, use [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] to track exact IDs, rights, moderation, permissions, UniverseId, runtime load and release approvals. The template is not evidence that assets exist.
