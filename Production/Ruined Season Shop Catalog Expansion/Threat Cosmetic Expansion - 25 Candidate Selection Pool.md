@@ -166,3 +166,11 @@ For environmental Threat presentations (Tempest, Wildfire), require forecast/war
 For all 25, require provenance/rights, owner concept approval, cosmetic-only verification and final acceptance evidence before any catalog or commerce work. No prices, Product IDs or grant definitions are created in this phase.
 
 **Collection status:** 25 candidate concepts authored; 25 retained by owner for detailed design; 0 approved for production acceptance or sale. Any unselected/future candidates remain awaiting owner review.
+
+
+## 6. Detailed design and build handoffs
+
+- **Revision design brief:** [[Production/Ruined Season Shop Catalog Expansion/Threat Cosmetic Revision Design Brief - 25 Concepts]] — all 25 owner-KEEP concepts have individual visual directions, identity guardrails and acceptance evidence requirements.
+- **Codex asset-build prompt pack:** [[Production/Ruined Season Shop Catalog Expansion/Codex Design and Asset-Build Prompts - 25 Threat Cosmetics]] — master repository reconnaissance/build workflow plus 25 candidate-specific prompts. Execution remains pending; these prompts do not mean assets have been generated.
+
+**Current workstream state:** Selection recorded (25/25 KEEP); revision brief committed; Codex prompt pack committed; asset generation/build and QA not yet executed. Character and environmental asset tracks remain separate. Commerce remains disabled.
