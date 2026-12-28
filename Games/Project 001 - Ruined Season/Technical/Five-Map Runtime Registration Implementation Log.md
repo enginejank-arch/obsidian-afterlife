@@ -365,3 +365,14 @@ Expanded the generator beyond generic region pads with map-specific greybox land
 - Cinderline Ridge: firebreak clearing, ridge road/guardrails, campground shelter and evacuation staging.
 
 Every region now receives a distinct named floor and landmark base tagged with its RegionId and LandmarkKind. The Studio validator requires those region-to-landmark references alongside the hazard volumes. All generated dimensions and placements remain provisional, and visual inspection/traversal has not occurred.
+
+
+## Implementation wave 15 — branch stack and PR status reconciliation
+
+Latest GitHub state:
+- **PR #16 — greybox authoring:** draft/open, branch `implementation/five-map-greybox-authoring`, based directly on PR #10's current head. Compare is 28 commits ahead / 0 behind; GitHub reports mergeable. Eight files changed. This is the clean authoring-tool stack and preserves PR #10's newer matchmaking/shop source.
+- **PR #14 — five-map runtime integration:** draft/open, branch `implementation/five-map-runtime-registration`, based on `main`. GitHub reports mergeable at the latest PR metadata read, but compare shows it diverged from PR #10 (110 ahead / 194 behind) and PR #13 (110 ahead / 211 behind). It must not be merged directly over those active branches; port/reconcile backend changes deliberately.
+- PR #16 contains the Studio generator, validator, map authoring contract, review checklist, MapLoader readiness guard and readiness regression test. The generator remains unexecuted in Studio.
+- PR #14 contains the server-side controller/effect/objective/match runtime integration. It remains untested in Roblox Studio.
+
+The two PRs are intentionally separate: PR #16 is stacked on the matchmaking/shop line for safe authoring workflow integration; PR #14 remains a standalone runtime integration branch awaiting a deliberate multi-branch reconciliation. Neither is production completion.
