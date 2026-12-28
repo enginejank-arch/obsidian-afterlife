@@ -317,3 +317,12 @@ Agent 3's draft PR #72 now extends MapManifestCatalog and MapManifestCompiler to
 The compiler deliberately does not invent RequiredProgress, ProgressAmount, MaxDistance or CooldownSeconds. These fields remain unset in authoring manifests and are required for Production compilation. Resource, Crafting and Shelter interaction targets still require their respective approved definitions and physical marker references; the current six-per-map projection covers objective interactions only.
 
 No source PR or passing unit test constitutes approval of this API contract or RuntimeReady status.
+
+
+## 2026-12-28 current-head integration correction
+
+The current source implementation is consolidated in Afterlife PR #79. It now includes the stable interaction resolver, compiled objective Interactions dictionary, exact canonical spawn and ProtectedVolumes checks, and the five-map authoring pipeline.
+
+The previous addendum's statement that MapManifestCompiler / MapManifestCatalog still needed to emit Interactions is superseded: draft PR #79 supplies that projection. Numeric objective/interaction tuning remains unset and production compilation rejects missing values. Resource/Crafting/Shelter interactions still require approved catalog definitions and physical marker references.
+
+MapVersion is now consistently TBD across MapCatalog, MapManifestCatalog, YAML manifests and generated greybox templates. The compiler rejects manifest/runtime MapVersion mismatches even in authoring mode. This is not a production version pin and does not change the Proposed / owner-approval-pending status of this API contract.
