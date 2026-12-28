@@ -310,3 +310,8 @@ The detail panel now supports local 3D preview Models and Survivor-compatible Ac
 ### Accessory try-on implementation correction — 27 December 2026
 
 The source now supports preview-only attachment of an approved Accessory to a local clone of the player's avatar. It requires `Compatibility.Survivor = true`, a valid Accessory Handle Attachment, and a matching Attachment on the cloned avatar. It does not equip the item or modify the live character/profile. See [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] for the asset contract. No approved preview assets exist yet, so this capability is implemented but not content-validated.
+
+
+## Audio event contract cross-reference
+
+See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
