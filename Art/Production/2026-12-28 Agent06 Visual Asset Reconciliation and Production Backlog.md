@@ -350,3 +350,7 @@ All 38 SVG files and all 13 pack notes were individually fetched. The 38 unique 
 - No Roblox Studio execution, asset upload, human playtest, runtime integration or release verification has been performed.
 
 All 5 maps remain RuntimeReady=false. New silhouettes remain prototypes, not owner-approved final concepts.
+
+### Generated Asset Packs count reconciliation
+
+The current canonical index records 99 Markdown files under Generated Asset Packs: 56 canonical pack documents (43 root-level briefs + 13 nested animation-prototype notes), 40 former-title compatibility stubs and three navigation/index documents. Earlier 54-pack / 41-root-brief / 95-Markdown figures are historical snapshots, not the current count. The 38 SVGs are concept-source studies within the animation note set, not additional pack documents or finished Roblox assets. The current Product Authority and Asset Lifecycle Map and semantic authority audit now record the corrected 56/99 count.
