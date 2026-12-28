@@ -587,3 +587,16 @@ See [[Development Intelligence/Deep Research - Deterministic Five-Map Manifest C
 
 
 F48/F49 apply to both ObjectiveInteractionAdapter objective markers and EscapeCoordinator extraction markers. Codex must not fix only ObjectiveInteractionAdapter. Both Triggered callbacks must check the server-side prompt.Enabled property, exact active-map marker identity and server-owned target integrity. Both ObjectivePoint and ExtractionPoint BaseParts must be anchored or have an explicit server-authority movement policy validated by the template validator.
+
+
+### F50 — Effect asset dependencies are discovered only after first ability use
+**Cause:** Codex treats a non-empty HazardZones folder/RegionVolume as proof that the effect has all required objects.
+**Symptom:** Controller/ability initialization appears to work, but MapHazardService rejects the first application because the effect handler cannot find HazardWarnings, FloodSurface, WindEffects, RootSnareTraps or another required descendant.
+**Control:** Versioned EffectAssetContract keyed by EffectDefinitionId; exact required descendant/class/count/attribute/provenance/anchoring/cleanup validation before RuntimeReady. Greybox output may carry labeled nonfunctional placeholders only.
+**Proof:** Missing and empty assets fail template validation; all effect warnings/active/clear cycles pass on approved fixtures.
+
+### F51 — Fire spread reuses player route topology
+**Cause:** Codex assumes ConnectedRegions for wildfire can be copied from the normal traversal route links.
+**Symptom:** Fire jumps across walls or fails to spread through fuel corridors because player traversal and fire propagation are not the same network.
+**Control:** Dedicated versioned WildfireRegionSet with FuelLoad, SpreadDelaySeconds, ConnectedRegions, firebreak and fuel-consumed policy. Validate every neighbor ID independently from Routes.
+**Proof:** Deterministic spread graph tests include firebreaks, consumed fuel, no-fuel regions, invalid neighbors, expiry and match cleanup.
