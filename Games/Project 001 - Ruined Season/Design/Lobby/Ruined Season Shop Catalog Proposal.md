@@ -96,3 +96,12 @@ See [[Production/Ruined Season Shop Catalog Expansion/Roblox Monetization Resear
 - [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
 
 The owner-supplied inventory contains 114 unique Product IDs and all 114 source prices were 1. The crosswalk preserves the original 100 row mappings and prices and adds 14 extension IDs: five IDs map the remaining retained banners RS-BANNER-021–025, while nine IDs have draft concept proposals (two Survivor outfits, five Threat presentations and two emotes). Those nine concepts are not part of the owner-selected 105-candidate pool. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 includes source-name alias `name`. All 114 IDs are intended Developer Products per owner direction, but exact Creator Hub listing identity/type/experience remains unverified. The revised one-copy-per-SKU proposed price total is 7,086 Robux, not a sales forecast or live price change. See the crosswalk for exact item names, IDs and proposed prices. No live listing, platform price, game source catalog or commerce setting has been changed.
+
+
+## Salvage price cross-reference — OD-072
+
+The proposed default Robux price for each mapped SKU now also has a proposed earned-currency price at exactly 100× that default. The 114-row crosswalk lists both values. This does not change the existing 18-item curated launch target or approve the nine new extension concepts for sale. Product type, Creator Hub identity, final assets, grant definitions and SKU-level release gates remain unresolved until verified.
+
+Salvage is one non-premium earned currency. A Salvage purchase is an in-experience EconomyService transaction, not a Developer Product paid through MarketplaceService. The Robux route remains the repeatable Developer Product path. Both routes grant the same copy and preserve the copy/death-loss/trade policy.
+
+Use [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]], [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] and [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]] for exact rules and pricing.
