@@ -139,9 +139,6 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		"ObjectiveDefinitions",
 		"ResourceSpawns",
 		"ShelterZones",
-		"ProtectedVolumes",
-		"ExtractionMarkers",
-		"HazardRegions",
 	}) do
 		local serverOnlyChild = clone:FindFirstChild(serverOnlyName)
 		if serverOnlyChild ~= nil then serverOnlyChild:Destroy() end
@@ -149,6 +146,16 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 	if definition.ControllerAnchorMarkerId ~= nil then
 		local anchor = clone:FindFirstChild(definition.ControllerAnchorMarkerId)
 		if anchor ~= nil then anchor:Destroy() end
+	end
+	local loadedProtectedVolumes = clone:FindFirstChild("ProtectedVolumes")
+	local loadedExtractionMarkers = clone:FindFirstChild("ExtractionMarkers")
+	local loadedExtractionMarker = findBasePart(loadedExtractionMarkers, manifest.ExtractionMarkerId)
+	local loadedHazardRegions = if hazardRegions ~= nil
+		then clone:FindFirstChild(manifest.HazardRegionFolder or "HazardRegions")
+		else nil
+	if loadedProtectedVolumes == nil or loadedExtractionMarkers == nil or loadedExtractionMarker == nil then
+		clone:Destroy()
+		return false, nil, "ClonedMapMarkerContextMissing"
 	end
 	clone.Parent = self._workspace
 	self._loaded[matchId] = clone
@@ -163,10 +170,10 @@ function MapLoader:LoadMap(mapId: string, matchId: string)
 		SurvivorSpawns = survivorSpawns,
 		ThreatSpawn = threatSpawn,
 		ControllerAnchor = controllerAnchor,
-		ProtectedVolumes = protectedVolumes,
-		ExtractionMarkers = extractionMarkers,
-		ExtractionMarker = extractionMarker,
-		HazardRegions = hazardRegions,
+		ProtectedVolumes = loadedProtectedVolumes,
+		ExtractionMarkers = loadedExtractionMarkers,
+		ExtractionMarker = loadedExtractionMarker,
+		HazardRegions = loadedHazardRegions,
 		ObjectiveDefinitions = objectiveDefinitions,
 		ResourceSpawns = resourceSpawns,
 		ShelterZones = shelterZones,
