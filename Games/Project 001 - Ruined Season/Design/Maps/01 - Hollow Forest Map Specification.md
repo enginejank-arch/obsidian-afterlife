@@ -107,7 +107,24 @@ Measure spawn-to-first-action time, path-time between required nodes, route choi
 
 Map dimensions, coordinates, lighting/fog settings, spawn count, resource counts/yields/respawn, required progress, inventory capacity, recipe costs, shelter footprints/health, Warden energy/cooldowns/range/damage, exact extraction fiction, asset IDs, animation/audio/VFX timing and MapVersion remain TBD.
 
-**Implementation status:** design specification only. Current MapLoader supports the MapId but no approved map template or manifest compiler integration exists. Current ObjectiveService still needs trusted interaction, version pinning, ledger strategy and per-player escape integration.
+**Implementation status (updated 2026-12-28):** canonical five-map manifest catalog/compiler and MapLoader template contract are now authored in draft Afterlife PRs #70/#72. This remains design-only and prototype-only: no approved production map template, imported production asset pack, Studio inspection or RuntimeReady status exists. Current ObjectiveService still needs trusted interaction, version pinning, ledger strategy and per-player escape integration.
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Warden — Threat and Character Art Bible]] — silhouette, anatomy, trace-reading poses, attack tells, materials, animation, VFX/audio and Roblox production requirements.
+
+
+## Implementation evidence — canonical world references (2026-12-28)
+
+- MapId: CinderlineRidge.
+- Controller mode: EmbodiedHunter; authored start/anchor identity: HF_WARDEN_START_DEN.
+- Survivor spawn identities: HollowForest_SURVIVOR_SPAWN_01 through HollowForest_SURVIVOR_SPAWN_11 (exact eleven-name set).
+- ProtectedVolumes identities: HF_SPAWN_PROTECTION_VOLUME, HF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
+- Objective interaction identities: INT_HF_FACILITY_ACCESS, INT_HF_FACILITY_SYSTEM, INT_HF_EXTRACTION_PREP, INT_HF_EXTRACTION_ACTIVATE, INT_HF_RESEARCH_CACHE, INT_HF_SAFE_ROUTE.
+- Extraction marker identity: HF_EXTRACTION_MARKER_01.
+- Resource node identities: HF_NODE_WOOD_01, HF_NODE_SCRAP_01, HF_NODE_METAL_01, HF_NODE_CLOTH_01, HF_NODE_MEDICAL_01, HF_NODE_ELECTRICAL_01, HF_NODE_RESEARCH_01.
+- Shelter zone identities: HF_SHELTER_FOREST_EDGE, HF_SHELTER_CLEARING.
+- Hazard identities: HF_WARDEN_TERRITORY, HF_ROOT_SNARE_FIELD.
+- Threat ability identities: HF_SCENT_TRACE, HF_POUNCE, HF_ROOT_SNARE, HF_ECHO_HOWL, HF_SHADOW_STEP.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
+
+The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.

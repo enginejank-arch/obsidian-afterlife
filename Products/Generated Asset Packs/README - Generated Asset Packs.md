@@ -1,6 +1,6 @@
 # Ruined Season — Generated Asset Packs Index
 
-**Scope:** Project 001 written briefs, generation prompts and animation concept studies. This subtree contains 56 pack documents, 40 former-title compatibility stubs and three navigation/index documents (99 Markdown files total). A pack is not automatically a finished, licensed, imported or runtime-integrated asset.
+**Scope:** Project 001 written briefs, generation prompts and animation concept studies. This subtree contains 59 pack documents, 40 former-title compatibility stubs and three navigation/index documents (102 Markdown files total). A pack is not automatically a finished, licensed, imported or runtime-integrated asset.
 
 ## How to use this index
 
@@ -53,6 +53,9 @@ See [[Products/Ruined Season Product Authority and Asset Lifecycle Map]] for the
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Ranger Station and Research Outpost Interior Dressing Model Batch 020]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Floodwater Surface and Shoreline Transition Model Batch 020]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Forgotten Valley Civic and Commercial Frontage Model Batch 021]]
+- [[Products/Generated Asset Packs/2026-12-28 Ruined Season 3D Rookery Fairgrounds Environment Model Batch 027]]
+- [[Products/Generated Asset Packs/2026-12-28 Ruined Season 3D Ashglass Foundry Environment Model Batch 028]]
+- [[Products/Generated Asset Packs/2026-12-28 Ruined Season 3D Cinderline Ridge Environment Model Batch 029]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Survivor Personal Keepsake and Identity Dressing Model Batch 021]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season 3D Shared Door Gate and Hatch Component Model Batch 022]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Core Threat Readability and Warden Silhouette Asset Pack Batch 017]]

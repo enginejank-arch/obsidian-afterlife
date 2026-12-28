@@ -91,7 +91,24 @@ RF_EXTRACTION_READY activates the perimeter extraction marker. Individual escape
 
 Greybox tests must measure region readability, route ambiguity, cue discrimination, lure false-positive rate, Bellman reposition time, attack telegraph comprehension, and extraction path survival. Exact map dimensions, attractions, spawn coordinates, route travel times, item quantities, ability range/duration/cooldown, animation timing, sound levels, assets and MapVersion remain TBD.
 
-**Status:** design-only. No map models, assets, manifest compiler, runtime ID registration or tests are present.
+**Implementation status (updated 2026-12-28):** canonical five-map manifest catalog/compiler and MapLoader template contract are now authored in draft Afterlife PRs #70/#72. This remains design-only and prototype-only: no approved production map template, imported production asset pack, Studio inspection or RuntimeReady status exists.
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Bellman — Threat and Character Art Bible]] — character/prop identity, fair sound and mirror cue grammar, misdirection readability, animation, VFX/audio and Roblox production requirements.
+
+
+## Implementation evidence — canonical world references (2026-12-28)
+
+- MapId: CinderlineRidge.
+- Controller mode: EmbodiedHunter; authored start/anchor identity: RF_BELLMAN_START_SERVICE.
+- Survivor spawn identities: RookeryFairgrounds_SURVIVOR_SPAWN_01 through RookeryFairgrounds_SURVIVOR_SPAWN_11 (exact eleven-name set).
+- ProtectedVolumes identities: RF_SPAWN_PROTECTION_VOLUME, RF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
+- Objective interaction identities: INT_RF_MAINTENANCE_ACCESS, INT_RF_POWER_CONTROL, INT_RF_PERIMETER_RELEASE, INT_RF_RESCUE_SIGNAL, INT_RF_INCIDENT_LEDGER, INT_RF_PUBLIC_LIGHTS.
+- Extraction marker identity: RF_EXTRACTION_MARKER_01.
+- Resource node identities: RF_NODE_WOOD_01, RF_NODE_SCRAP_01, RF_NODE_METAL_01, RF_NODE_CLOTH_01, RF_NODE_MEDICAL_01, RF_NODE_ELECTRICAL_01, RF_NODE_LEDGER_01.
+- Shelter zone identities: RF_SHELTER_MAIN, RF_SHELTER_SERVICE.
+- Hazard identities: RF_RESONANCE_MIDWAY, RF_MIRROR_LURE_FIELD.
+- Threat ability identities: RF_TOLLING_BELL, RF_MIRROR_LURE, RF_RIDE_REVERSAL, RF_SHOWTIME.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
+
+The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.

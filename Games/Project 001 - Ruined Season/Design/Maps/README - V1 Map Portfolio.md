@@ -169,3 +169,49 @@ The shared social hub's player experience, environment and five-destination pres
 - Matchmaking targets 12 participants over an approximately 30-second fill window; a valid full roster starts immediately, and a valid underfilled roster of at least 2 may start at expiry.
 - Whole queued groups remain indivisible under OD-065. Approved parties of 2 or 3 remain intact Survivor groups under OD-067. Post-match continuation is opt-in under OD-068.
 - The V1 lobby has exactly these five destination pairings. Additional threats/maps are tracked separately in [[Games/Project 001 - Ruined Season/Design/Extra Threat and Map Expansion Register]] and are not V1 destinations or runtime-ready content.
+
+
+## 2026-12-28 — Canonical ProtectedVolumes identities
+
+The runtime catalog and Agent 1 PR #69 require two stable protected-volume references per map. Agent 3 has aligned the greybox authoring source with these exact IDs:
+
+| MapId | Survivor opening volume | First-objective volume |
+|---|---|---|
+| HollowForest | HF_SPAWN_PROTECTION_VOLUME | HF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| ForgottenValley | FV_SPAWN_PROTECTION_VOLUME | FV_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| RookeryFairgrounds | RF_SPAWN_PROTECTION_VOLUME | RF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| AshglassFoundry | AF_SPAWN_PROTECTION_VOLUME | AF_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+| CinderlineRidge | CR_SPAWN_PROTECTION_VOLUME | CR_FIRST_OBJECTIVE_PROTECTION_VOLUME |
+
+These IDs identify prototype-only BaseParts generated from the existing opening region and first-objective region centers. They do not approve the current greybox dimensions, establish live gameplay protection, or satisfy physical clearance review. All map versions and RuntimeReady flags remain unapproved/false.
+
+
+## 2026-12-28 — canonical resource node identity register and readiness boundary
+
+The runtime catalog, YAML manifests and greybox authoring pipeline now share these exact design-time resource node identity sets:
+
+| MapId | Canonical ResourceNodeIds |
+|---|---|
+| HollowForest | HF_NODE_WOOD_01, HF_NODE_SCRAP_01, HF_NODE_METAL_01, HF_NODE_CLOTH_01, HF_NODE_MEDICAL_01, HF_NODE_ELECTRICAL_01, HF_NODE_RESEARCH_01 |
+| ForgottenValley | FV_NODE_WOOD_01, FV_NODE_SCRAP_01, FV_NODE_METAL_01, FV_NODE_CLOTH_01, FV_NODE_FOOD_01, FV_NODE_MEDICAL_01, FV_NODE_ELECTRICAL_01, FV_NODE_FUEL_01 |
+| RookeryFairgrounds | RF_NODE_WOOD_01, RF_NODE_SCRAP_01, RF_NODE_METAL_01, RF_NODE_CLOTH_01, RF_NODE_MEDICAL_01, RF_NODE_ELECTRICAL_01, RF_NODE_LEDGER_01 |
+| AshglassFoundry | AF_NODE_WOOD_01, AF_NODE_SCRAP_01, AF_NODE_METAL_01, AF_NODE_CLOTH_01, AF_NODE_MEDICAL_01, AF_NODE_ELECTRICAL_01, AF_NODE_FUEL_01 |
+| CinderlineRidge | CR_NODE_WOOD_01, CR_NODE_SCRAP_01, CR_NODE_METAL_01, CR_NODE_CLOTH_01, CR_NODE_FOOD_01, CR_NODE_MEDICAL_01, CR_NODE_FUEL_01, CR_NODE_ELECTRICAL_01 |
+
+The generator sets NodeInstanceId equal to ManifestNodeId and labels it CanonicalDesignIdentityOnly. This is a stable design identity, not a runtime resource definition. ResourceId and Quantity remain unset pending owner approval. The resource compiler requires the physical node's RegionId to match its ResourceId group's RegionId and rejects node IDs not in the canonical set.
+
+See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]] for the map-by-map resource, crafting, shelter, hazard, Threat, lighting and physical verification gaps. All five maps remain MapVersion=TBD, DesignOnly and RuntimeReady=false.
+
+
+## 2026-12-28 — hazard region volume contract
+
+MapLoader now requires the HazardZones folder to contain exactly one region folder for every compiled RegionId. Each folder's Name and RegionId attribute must match, and it must contain an anchored positive-size RegionVolume BasePart. This establishes spatial references for MapHazardService; it does not implement the hazard effect lifecycle. HazardWarnings/HazardEffects assets and wildfire FuelLoad/SpreadDelaySeconds/ConnectedRegions remain open. See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
+
+
+Static source comparison on 2026-12-28 confirms that BuildFiveMapGreyboxes.lua region tuples exactly match MapManifestCatalog.Regions for all five maps (7, 7, 8, 8 and 8 regions). MapLoader now validates the same region set against HazardZones folders and RegionVolume parts. This does not replace Studio inspection of the actual generated bounds.
+
+
+MapLoader also validates the exact per-map ThreatAbilities identity set against the server-only ThreatAbilityDefinitions Configurations (Name=AbilityId). This closes the map identity boundary for Agent 2, but does not provide AllowedRegionIds, target eligibility, effect assets or numeric ability tuning.
+
+
+Full static source parity is now confirmed for ResourceNodeIds, ThreatAbilities, Regions, ProtectedVolumes, Threat/controller start anchors, extraction marker IDs and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua. This does not establish physical Studio correctness.

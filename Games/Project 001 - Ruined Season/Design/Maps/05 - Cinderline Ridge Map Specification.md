@@ -97,7 +97,24 @@ CR_EXTRACTION_READY activates CR_EXTRACTION_MARKER_01. Each Survivor independent
 
 Greybox testing must measure fireline route integrity, response to wind/spot-fire cues, smoke navigation success, water-source redundancy, hazard/route overlap, controller action choice and individual escape completion. Exact spread rules, wind strength, smoke density, suppression quantities, objective progress, firebreak width, hazard durations, coordinates, spawn counts, models, VFX/audio timing, MapVersion and catalog values remain TBD.
 
-**Status:** design-only; no model assets, manifest compiler or runtime map template exists. Current MapLoader does not recognize CinderlineRidge and current runtime has no complete disaster-controller context.
+**Implementation status (updated 2026-12-28):** canonical five-map manifest catalog/compiler and MapLoader template contract are now authored in draft Afterlife PRs #70/#72. This remains design-only and prototype-only: no approved production map template, imported production asset pack, Studio inspection or RuntimeReady status exists.
 
 ## Owning environmental Threat art bible
 [[Art/Threat Bibles/Wildfire — Environmental Threat and Art Bible]] — wind, fireline, spot-fire, smoke, firebreak and falling-timber visual grammar. Wildfire is an environmental controller, not a monster/avatar.
+
+
+## Implementation evidence — canonical world references (2026-12-28)
+
+- MapId: CinderlineRidge.
+- Controller mode: EnvironmentController; authored start/anchor identity: CR_CONTROLLER_ANCHOR.
+- Survivor spawn identities: CinderlineRidge_SURVIVOR_SPAWN_01 through CinderlineRidge_SURVIVOR_SPAWN_11 (exact eleven-name set).
+- ProtectedVolumes identities: CR_SPAWN_PROTECTION_VOLUME, CR_FIRST_OBJECTIVE_PROTECTION_VOLUME.
+- Objective interaction identities: INT_CR_WATER_PUMP, INT_CR_FIREBREAK, INT_CR_RIDGE_ROUTE, INT_CR_EVAC_SIGNAL, INT_CR_RESCUE_CAMPERS, INT_CR_LOOKOUT_BEACON.
+- Extraction marker identity: CR_EXTRACTION_MARKER_01.
+- Resource node identities: CR_NODE_WOOD_01, CR_NODE_SCRAP_01, CR_NODE_METAL_01, CR_NODE_CLOTH_01, CR_NODE_FOOD_01, CR_NODE_MEDICAL_01, CR_NODE_FUEL_01, CR_NODE_ELECTRICAL_01.
+- Shelter zone identities: CR_SHELTER_CAMPGROUND, CR_SHELTER_RANGER.
+- Hazard identities: CR_RANGER_FUEL_ZONE, CR_QUARRY_FUEL_ZONE, CR_RIDGE_FIREBREAK.
+- Threat ability identities: CR_WIND_SHIFT, CR_SPOT_FIRE, CR_SMOKE_SURGE, CR_FALLING_TIMBER.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
+
+The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.

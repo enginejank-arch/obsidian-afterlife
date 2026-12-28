@@ -6,6 +6,8 @@
 ## Current project research
 - [[Development Intelligence/Deep Research - Ruined Season Five-Map V1 Scope Expansion 2026-12-27]] — five-map scope, 1v1 acceptance contract, map differentiation, official platform requirements and implementation gaps.
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]] — proposed per-map test matrix and greybox measurement plan.
+- [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streaming Collision and Spatial Validation]] — official Roblox guidance cross-referenced against map streaming, server-only map references, collision/query behavior and spatial validation.
+- [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]] — repository/vault crosswalk of exact per-map resource, crafting, shelter, hazard, Threat, lighting and physical-verification blockers.
 - [[Games/Project 001 - Ruined Season/Research/00 - Deep Research Navigation]] — detailed project-scoped decision route for platform, competitor, visual/audio, retention, experiments and animation research.
 - [[Research/2026-12-26 Ruined Season Market and Platform Research Delta]] — current Roblox market/platform and technical-source update.
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]] — direct and adjacent competitors, community-friction signals and differentiator hypotheses.

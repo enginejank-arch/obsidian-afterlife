@@ -93,7 +93,24 @@ AF_EXTRACTION_READY enables AF_EXTRACTION_MARKER_01. Each Survivor's escape is i
 
 Greybox tests must measure attack-lane readability, heavy-attack response windows, cover effectiveness, vertical-route accessibility, objective-region path times, shelter value and whether the Breaker can camp without risk. Exact dimensions, elevation, geometry, spawn coordinates, machine model list, item/recipe quantities, attack cooldowns/ranges/damage, heat exposure, extraction presentation, audio/VFX timing and MapVersion remain TBD.
 
-**Status:** design-only; no map assets or runtime template exist. Existing MapLoader does not recognize AshglassFoundry.
+**Implementation status (updated 2026-12-28):** canonical five-map manifest catalog/compiler and MapLoader template contract are now authored in draft Afterlife PRs #70/#72. This remains design-only and prototype-only: no approved production map template, imported production asset pack, Studio inspection or RuntimeReady status exists.
 
 ## Owning Threat art bible
 [[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] — heavy silhouette, committed attack poses, impact/charge telegraphs, materials, animation, VFX/audio and Roblox production requirements.
+
+
+## Implementation evidence — canonical world references (2026-12-28)
+
+- MapId: CinderlineRidge.
+- Controller mode: EmbodiedHunter; authored start/anchor identity: AF_BREAKER_START_FURNACE.
+- Survivor spawn identities: AshglassFoundry_SURVIVOR_SPAWN_01 through AshglassFoundry_SURVIVOR_SPAWN_11 (exact eleven-name set).
+- ProtectedVolumes identities: AF_SPAWN_PROTECTION_VOLUME, AF_FIRST_OBJECTIVE_PROTECTION_VOLUME.
+- Objective interaction identities: INT_AF_CONTROL_STATION, INT_AF_FURNACE_STABILIZE, INT_AF_CLEAR_SHIPPING, INT_AF_SHIPPING_GATE, INT_AF_SAFETY_LIGHTS, INT_AF_SHIFT_RECORDS.
+- Extraction marker identity: AF_EXTRACTION_MARKER_01.
+- Resource node identities: AF_NODE_WOOD_01, AF_NODE_SCRAP_01, AF_NODE_METAL_01, AF_NODE_CLOTH_01, AF_NODE_MEDICAL_01, AF_NODE_ELECTRICAL_01, AF_NODE_FUEL_01.
+- Shelter zone identities: AF_SHELTER_BREAKROOM, AF_SHELTER_CONTROL.
+- Hazard identities: AF_FURNACE_PERIMETER, AF_SHIPPING_BREACH_FIELD.
+- Threat ability identities: AF_GROUNDING_BLOW, AF_RIPPER_CHARGE, AF_FORGE_LOCK, AF_TEMPERED_HIDE.
+- MapVersion remains TBD and must match MapCatalog; no production version is approved.
+
+The interaction compiler projection is source-authored, but RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Resource/Crafting/Shelter bindings remain subject to shared catalog reconciliation. The generated ProtectedVolumes are prototype-only and do not implement safe-zone effects. No physical model, collision/traversal, streaming, accessibility, playtest or Studio evidence is claimed. RuntimeReady remains false.

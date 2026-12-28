@@ -1,13 +1,13 @@
 # Ruined Season — MapManifestCompiler and Catalog Registry API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Proposed contract — owner approval pending; partial source implementation in draft PR #79  
 **System:** Versioned Map Content / Runtime Projection / Catalog Validation  
-**Execution boundary:** Design only. No compiler, source implementation, map assets, tests, Studio/runtime execution, publishing or deployment.
+**Execution boundary:** The contract remains design-only and owner approval is pending. Partial source implementation exists in Afterlife PR #79; no Studio execution, physical asset verification, Luau test execution, publishing or deployment is claimed.
 
 ## 1. Purpose
 
-MapManifestCompiler validates the authored versioned YAML map manifests and compiles them into the exact server-owned runtime structures and catalog snapshots consumed by MapLoader, ObjectiveService, ResourceService, CraftingService, ShelterService, ThreatService and trusted interaction adapters.
+MapManifestCompiler validates the canonical Lua MapManifestCatalog runtime projection and compiles it into server-owned structures consumed by MapLoader, ObjectiveService, ResourceService, CraftingService, ShelterService, ThreatService and trusted interaction adapters. The five YAML manifests remain the design-authoring crosswalk; no YAML parser is currently wired into the Roblox runtime, so static parity must be maintained.
 
 The compiler is the only projection boundary between rich authoring manifests and current Roblox runtime templates. A manifest is not runtime-ready merely because it parses.
 
@@ -44,7 +44,7 @@ Required:
 - spawn marker IDs;
 - regions;
 - ObjectiveGraphVersion and objective definitions;
-- ResourceNodeSetVersion and resource definitions;
+- ResourceNodeSetVersion, exact ResourceNodeIds and resource definitions;
 - ShelterRegionSetVersion and buildable/zone references;
 - RecipeCatalogVersion;
 - ItemCatalogVersion;
@@ -292,3 +292,78 @@ The current source YAML drafts are design-only/runtimeReady=false. They contain 
 - [ ] Verification separately authorized.
 
 No source files, map assets, compiler code or tests were created.
+
+
+## 2026-12-28 implementation evidence addendum — Agent 3 resolver
+
+This addendum records a draft source implementation; it does not change this contract's Proposed / owner-approval-pending status.
+
+Afterlife PR #69 requires an explicit ResolveInteractionManifest(mapData, manifest) factory binding. Agent 3 has implemented the resolver in draft child PR #70:
+- Source module: src/server/Services/MapInteractionManifestResolver.lua.
+- Contract: Design/MapInteractionManifestResolverContract.md.
+- Entry point: MapInteractionManifestResolver.Resolve(mapData, compiledManifest).
+
+The resolver returns a dictionary keyed by InteractionId, with each definition carrying the fields consumed by TrustedInteractionAdapter. It binds active world instances by unique MarkerId attributes, not by names. Resource interactions are checked against server-only NodeInstanceId source markers and are later resolved to active instances by ResourceService.
+
+**Outstanding:** MapManifestCompiler / MapManifestCatalog still need to emit the nonempty compiled Interactions dictionary. Numeric progress/range/cooldown values and recipe/buildable/station references remain owner-approved inputs, not Agent 3 defaults. No production interaction manifest or RuntimeReady grant is implied.
+
+
+## 2026-12-28 implementation evidence addendum — compiled interactions
+
+This addendum records draft source implementation only; the contract remains Proposed / owner approval pending.
+
+Agent 3's draft PR #72 now extends MapManifestCatalog and MapManifestCompiler to emit the keyed Interactions dictionary consumed by TrustedInteractionAdapter and MapInteractionManifestResolver. It includes six objective interaction identities per map, exact target/objective/region references, role/phase allowlists and strict objective coverage. Agent 3's draft PR #70 provides the stable MarkerId-to-instance resolver.
+
+The compiler deliberately does not invent RequiredProgress, ProgressAmount, MaxDistance or CooldownSeconds. These fields remain unset in authoring manifests and are required for Production compilation. Resource, Crafting and Shelter interaction targets still require their respective approved definitions and physical marker references; the current six-per-map projection covers objective interactions only.
+
+No source PR or passing unit test constitutes approval of this API contract or RuntimeReady status.
+
+
+## 2026-12-28 current-head integration correction
+
+The current source implementation is consolidated in Afterlife PR #79. It now includes the stable interaction resolver, compiled objective Interactions dictionary, exact canonical spawn and ProtectedVolumes checks, and the five-map authoring pipeline.
+
+The previous addendum's statement that MapManifestCompiler / MapManifestCatalog still needed to emit Interactions is superseded: draft PR #79 supplies that projection. Numeric objective/interaction tuning remains unset and production compilation rejects missing values. Resource/Crafting/Shelter interactions still require approved catalog definitions and physical marker references.
+
+MapVersion is now consistently TBD across MapCatalog, MapManifestCatalog, YAML manifests and generated greybox templates. The compiler rejects manifest/runtime MapVersion mismatches even in authoring mode. This is not a production version pin and does not change the Proposed / owner-approval-pending status of this API contract.
+
+
+## 2026-12-28 implementation state — resource identity, typed interactions and fail-closed world gates
+
+Draft PR #79 now implements the following source contracts:
+
+- `ResourceNodeIds` is an exact per-map identity set shared by YAML, MapManifestCatalog, the compiled manifest and MapLoader. Each generated ResourceSpawns BasePart has `Name = ManifestNodeId = NodeInstanceId` and `NodeIdentityStatus=CanonicalDesignIdentityOnly`. ResourceId and Quantity remain unset.
+- MapResourceDefinitionCompiler rejects NodeInstanceIds outside the canonical set and rejects a physical node RegionId that does not match its ResourceId group's RegionId.
+- The compiled interaction schema supports Objective, Resource, Craft, CraftBegin, CraftCommit, ShelterPlace, ShelterCommit and ShelterRepair. The five maps currently author only the six objective interactions per map; resource/crafting/shelter interactions are not fabricated.
+- Hazard compilation preserves HazardId, RegionId and HazardType but strips unapproved FuelLoad, FloodEligible and FirebreakActive fields. Production requires an effect definition ID/version and RuntimeEffectImplemented=true.
+- Shelter zones remain PrototypeOnly until AllowedBuildables and PlacementValidationImplemented=true are authored and approved.
+- Resource groups remain PrototypeOnly until ResourceDefinitionStatus=Approved. Production compilation fails closed on missing resource approval, hazard effects or shelter placement definitions.
+- MapVersion is TBD consistently across MapCatalog, MapManifestCatalog, YAML and generated templates. Compiler equality is enforced even in authoring mode.
+
+The per-map source/content gaps are recorded in [Five-Map Runtime Content Deficiency Report](https://github.com/enginejank-arch/Afterlife/blob/agent3/map-content-runtime-integration-20261228/Design/FiveMapRuntimeContentDeficiencyReport.md). The API contract remains Proposed and no map is RuntimeReady.
+
+
+## Hazard region volume runtime contract — 2026-12-28
+
+MapLoader now validates the exact compiled manifest Regions set against the physical HazardZones hierarchy. Every region must resolve to one uniquely named child folder whose RegionId attribute matches and which contains an anchored, positive-size RegionVolume BasePart. This rejects missing, duplicate, unexpected and unbounded region references before the template is admitted.
+
+This is spatial reference validation only. It does not imply HazardWarnings/HazardEffects exist or that disaster/wildfire effects can run. Production hazard readiness still requires approved effect definition IDs/versions, runtime effect implementation and wildfire connectivity/tuning where applicable.
+
+
+## Threat ability identity validation — 2026-12-28
+
+MapLoader now validates that the server-only ThreatAbilityDefinitions folder contains exactly one Configuration for every compiled manifest ThreatAbilities entry. Name must equal the AbilityId attribute; missing, duplicate and unexpected ability identities reject the template.
+
+This does not imply target eligibility or effect implementation. AllowedRegionIds, approved per-map ability profiles, telegraph/effect definition IDs and numeric ability tuning remain Agent 2/catalog-owner requirements.
+
+
+## Objective interaction marker identity — 2026-12-28
+
+The generated ObjectivePoints marker for each compiled Objective interaction must have MarkerId=TargetStableId and matching ObjectiveId and RegionId. The resolver verifies unique stable marker identity in the active map clone. Static source parity confirms all 30 Objective interaction ID/objective/region tuples match the five greybox generator definitions.
+
+
+## Streaming and collision verification boundary — 2026-12-28
+
+The active map clone is loaded into Workspace from a ServerStorage template. Workspace.StreamingEnabled is a Studio-only property and cannot be set from an ordinary Script. ModelStreamingBehavior, streaming radii/integrity, model decomposition and device performance must be verified in the actual MatchPlace.
+
+Collision, touch and query behavior are independent: CanCollide, CanTouch and CanQuery must be audited separately. Server-side spatial checks must use bounded query parameters and stable IDs; client Touched/ProximityPrompt signals are not authoritative. No Workspace streaming configuration, collision-group setup or physical traversal verification is claimed by the source-only PR.
