@@ -167,6 +167,7 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 		})
 	elseif status == "Rejected" then
 		node.State = "Available"
+		node.Generation += 1
 		node.Revision += 1
 	elseif status == "Conflict" or status == "Pending" or status == "Unavailable" then
 		node.State = "Claimed"
@@ -209,6 +210,7 @@ function ResourceService:ReconcilePendingCollections()
 					})
 				elseif status == "Rejected" and result ~= "OperationNotFound" then
 					node.State = "Available"
+					node.Generation += 1
 					node.Revision += 1
 					record.Status = "Rejected"
 					record.Reason = result
