@@ -41,6 +41,9 @@
         },
         "MatchCoordinatorPartyGroupTransferTest": {
           "$path": "tests/MatchCoordinatorPartyGroupTransferTest.server.lua"
+        },
+        "MatchmakingQueueServiceTest": {
+          "$path": "tests/MatchmakingQueueServiceTest.server.lua"
         }
       }
     }
