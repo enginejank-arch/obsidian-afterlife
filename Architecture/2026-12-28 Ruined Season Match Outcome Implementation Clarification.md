@@ -81,4 +81,4 @@ The injected scheduler contract is `ScheduleDisconnectRecoveryRetry(key, attempt
 
 This is implementation work against OD-021/022/023 semantics, not approval of the candidate DisconnectPolicy or a numeric grace interval. The production provider must continue rejecting `RS_DISCONNECT_CANDIDATE_V1`.
 
-The Agent 2 branch now registers 51 server test suites, including pending-disconnect retry, scheduler exhaustion/manual recovery, grace-expiry retry and early-timer re-arm. Tests are authored and registered only; no execution has been verified.
+The Agent 2 branch now registers 52 server test suites, including pending-disconnect retry, scheduler exhaustion/manual recovery, grace-expiry retry and early-timer re-arm. Tests are authored and registered only; no TestEZ execution has been verified. GitHub Actions run [#52269965975](https://github.com/enginejank-arch/Afterlife/actions/runs/52269965975) passed the pinned Luau CLI 0.751 compilation, all three Rojo 7.8.1 project builds, and unique registration/path validation for 52 suites at source head `3ad48fd9dccfc9e99867a709488d562201ab1022`. This is static/build validation, not Roblox Studio or gameplay testing.
