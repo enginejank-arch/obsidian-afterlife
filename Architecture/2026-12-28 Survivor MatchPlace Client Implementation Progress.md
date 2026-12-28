@@ -8,7 +8,7 @@
 
 Game repository: `enginejank-arch/Afterlife`  
 Implementation branch: `codex/rs-survivor-client-experience`  
-Current implementation head: `54d0148ccacfc38f5fb5675fbaa14c4a565deb15`  
+Current implementation head: `3bb42c67de54b06481bc43f95611cde596692fc7`  
 Draft PR: https://github.com/enginejank-arch/Afterlife/pull/62  
 Parent stack: PR #37 (`codex/rs-combat-service`), itself stacked on PR #36.
 
@@ -78,7 +78,7 @@ These are design requirements/research findings, not proof that the maps or corr
 ## Verification status
 
 - PR #62 is open draft and unmerged. GitHub's mergeability flag has fluctuated between true and false; latest inspection reports false while compare still shows 0 commits behind the declared #37 parent. Recheck after stack reconciliation; this is not test or runtime evidence.
-- GitHub compare at the latest inspected head reports 223 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
+- GitHub compare at the latest inspected head reports 234 commits ahead, 0 behind, and 19 changed files (including the #36/#37 parent stack).
 - No GitHub status checks or workflow runs have been reported for the latest inspected head. PR #62 remains draft; GitHub currently reports it mergeable against its declared #37 parent branch.
 - No Luau execution, Rojo build, Studio run, multiplayer session, cross-device playtest or human playtest has been performed.
 - The authored and registered contract tests have not been executed. No pass is claimed. `test.project.json` parses with 31 unique test entries and no duplicate test paths; all Agent 4 test scripts are registered.
@@ -183,3 +183,20 @@ Latest objective-board validation checkpoint:
 - Test project JSON parses with 32 unique registered test entries, no duplicate paths; the Objective provider suite is registered.
 - GitHub combined status contains no entries and the pull-request workflow query returns no runs. No CI pass is claimed.
 - No Luau execution, Rojo build or Roblox Studio run has occurred.
+
+
+Participation-state UI refinement:
+- Active/Revived/Downed Survivors retain health/status and read-only inventory/objective panels.
+- Eliminated/Escaped Survivors retain their server-confirmed state label but lose in-play inventory/objective/health panels.
+- Objective Board is limited to Preparation/Active/Escalation/FinalObjective. No revive eligibility/progress overlay or escape-attempt UI is invented.
+
+Combat branch reconciliation:
+- #62 now requires contiguous PhaseRevision advancement (current + 1) in both SurvivorStateService and CombatService; skipped revisions return PhaseRevisionGap.
+- CommitRevive re-reads both participants immediately before commit, checks matching phase revisions, Survivor roles and active reviver/downed target states; effects, BeginRevive, CommitRevive and self snapshots fail closed during Survivor-first fan-out.
+- Agent 2's canonical Threat/results branch (#40, `codex/agent2-threat-runtime-match-completion`) has a newer CombatService/MatchService than #62 and does not yet contain these Agent 4 service deltas. A detailed port request is posted on PR #40. Do not merge the #62 CombatService copy over the newer Agent 2 branch.
+- Agent 1 PR #69 also contains older divergent ThreatAbilityRuntime/ThreatMovementService/MatchService copies; Agent 2 requested final composition be based on the Agent 2 branch after service reconciliation. Agent 4 posted the publisher/provider integration API handoff on PR #69.
+
+Latest checkpoint:
+- #62 compare: 234 commits ahead, 0 behind its declared #37 parent, 21 changed files.
+- Test project parses with 32 unique entries and no duplicate paths; all eight Agent 4 test suites are registered.
+- Combined status has no entries and the pull-request workflow query returns no runs. No CI pass, Luau execution, Rojo build or Roblox Studio run is claimed.
