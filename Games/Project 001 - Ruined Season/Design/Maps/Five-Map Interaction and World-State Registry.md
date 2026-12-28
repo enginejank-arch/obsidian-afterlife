@@ -265,3 +265,16 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Trusted In
 The legacy ObjectiveInteractionAdapter is the path wired into MatchService; TrustedInteractionAdapter is present but not wired and its manifest/policy requirements are not currently satisfied. The schema must add compiled Interactions/TargetStableId/StageId, and the composition root must use one canonical mutation path only.
 
 The current ObjectiveService RequiredProgress/CurrentProgress counter has no ordered stage state. Add server expected-stage/prerequisite state; reject Stage N until the previous stage is committed. RequiredProgress=1 in Luau is a non-production placeholder and cannot be treated as proof that multi-stage task steps exist.
+
+
+## 12. Canonical adapter and TargetStableId requirements
+
+The current source has two adapters; use one canonical mutation path. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+For every stage:
+- unique TargetStableId = TGT_ + InteractionId;
+- TargetStableId resolves to a server-owned point/target;
+- several stage targets may share one physical station;
+- server ExpectedStageId policy controls which target may commit;
+- only one adapter can mutate ObjectiveService;
+- adapter policy/context injection and remote gateway must be constructed by MatchPlace composition, not inferred from module presence.
