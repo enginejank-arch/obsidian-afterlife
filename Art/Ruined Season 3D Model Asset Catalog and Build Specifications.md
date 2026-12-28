@@ -225,3 +225,20 @@ These values must not be silently guessed or treated as approved. Align future a
 - [[Architecture/Ruined Season Map Resource Item Recipe and Shelter Catalog Handoff]]
 - [[Architecture/Ruined Season Objective Interaction Adapter and Map Graph Design Handoff]]
 - [[Architecture/Design Reconciliation and Owner Decisions]]
+
+## Roblox import, rights and runtime-permission gate — 27 December 2026
+
+This catalog remains a design specification; the following requirements apply before any model is imported or promoted toward production:
+
+1. Every candidate model ID (MOD-xxx/OBJ_*/RES_*/BLD_*) remains a design key, never a Roblox asset ID.
+2. Register the exact mesh asset and every image/texture/SurfaceAppearance/decal dependency, with asset type, Roblox ID, owner/group, source creator, license/provenance, moderation status, privacy/access mode and target UniverseId permission.
+3. Asset Privacy opt-in only changes defaults for newly created Images, Decals and Meshes; it does not manage Audio, Animation, Model, MeshPart, Package or Video access. Verify each actual asset through its relevant permission workflow.
+4. Restricted assets require explicit experience permission before runtime use. Collaborator insertion permission alone is not enough. Production UniverseId grants are permanent; do not test permission changes in a valuable production experience. Validate in an isolated development universe first.
+5. Inspect all Creator Store model scripts and child dependencies. Disable unreviewed scripts; reject composite assets with unauthorized Restricted dependencies or unclear provenance.
+6. Every asset has separate render geometry, collision proxy and interaction attachments. Record CollisionFidelity/CollisionPrecision and RenderFidelity, inspect collision visualization, and validate physical traversal at the real player scale.
+7. PreciseConvexDecomposition is not exact visual collision and incurs the highest mesh collision cost. Prefer simple proxy geometry for decoration and custom invisible helpers for large complex critical geometry when profiling supports it.
+8. Never generate Luau that assigns MeshPart.MeshId; it is not script-writable. Use imported MeshPart instances or a documented AssetService creation workflow with failure handling.
+9. Confirm far-distance LOD does not erase a landmark, Threat silhouette, objective affordance or hazard boundary.
+10. Runtime load evidence must include the target experience, client/server context, Output errors, missing-asset fallback, device and streaming state.
+
+Detailed primary references and failure tests: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19.
