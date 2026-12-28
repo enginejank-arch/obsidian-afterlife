@@ -9,6 +9,8 @@
 - [[Design/Client/Ruined Season UI Design System and Screen Concepts]] — UI grammar and screen concepts.
 - [[Design/Client/Ruined Season HUD Design System and Screen Concepts]] — core in-match HUD system and six foundational HUD concepts.
 - [[Design/Client/Ruined Season HUD Screen Concepts Expansion]] — extends the HUD state set with lobby, loading, downed, spectator, settings and failure/recovery screens.
+- [[Design/Client/Ruined Season Complete UI and HUD Production Specification]] — consolidated screen-by-screen production contract and Codex implementation sequence for every lobby, match, economy, social, results and accessibility screen.
+- [[Production/Codex Start Prompt - Complete Ruined Season UI and HUD]] — paste-ready Codex execution prompt requiring Studio MCP reconnaissance, phased implementation and evidence.
 
 - [[Design/Client/Ruined Season HUD Concepts - Field Intelligence and Moment-to-Moment Clarity]]
 - [[Design/Client/Ruined Season HUD Concepts - Tactical Readability and Team Flow]]
