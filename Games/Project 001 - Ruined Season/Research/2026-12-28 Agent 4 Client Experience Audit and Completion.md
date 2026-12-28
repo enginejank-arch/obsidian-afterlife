@@ -63,7 +63,7 @@ The detailed companion crosswalk is [[Design/Agent4 Client Experience Crosswalk]
 
 ## Accessibility and input
 
-- Session TextScale and Roblox PreferredTextSize are combined.
+- Session TextScale adjusts base sizes; Roblox PreferredTextSize is applied natively by the engine.
 - High contrast changes surfaces and text; PreferredTransparency changes panel opacity.
 - Reduced motion uses both session preference and GuiService.ReducedMotionEnabled.
 - Low-effects currently suppresses role-reveal animation only. Threat/environment effect reductions require Agent 2's presentation hook.
