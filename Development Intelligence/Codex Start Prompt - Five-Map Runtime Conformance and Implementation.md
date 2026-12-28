@@ -1,0 +1,160 @@
+# Codex Start Prompt — Five-Map Runtime Conformance and Implementation
+
+**Project:** Ruined Season / AFTERLIFE  
+**Status:** Reusable engineering handoff. It does not grant permission to publish, deploy, bypass readiness gates or alter unapproved game rules.  
+**Primary evidence:** [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]] and [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]].
+
+## Mission
+
+Reconcile and implement the five approved V1 map contracts so Codex can safely author, validate and integrate them through Roblox Studio MCP. Build from the canonical vault specifications into one versioned manifest pipeline and one integrated runtime source branch.
+
+Do not start by editing five separate map definitions. First establish which source branch is authoritative for the current task, resolve the duplicated data sources, and create a deterministic manifest-to-runtime projection.
+
+## Hard invariants
+
+1. V1 has exactly five map/threat combinations:
+   - HollowForest — Warden — EmbodiedHunter.
+   - RookeryFairgrounds — Bellman — EmbodiedHunter.
+   - AshglassFoundry — Breaker — EmbodiedHunter.
+   - ForgottenValley — Tempest — EnvironmentController.
+   - CinderlineRidge — Wildfire — EnvironmentController.
+2. Every map must support one Survivor against one human-controlled controller (1v1) as its minimum playable match. Every required objective is sequentially completable by one Survivor.
+3. Tempest and Wildfire are controller-only environmental systems. Do not create a monster avatar, melee ThreatSpawn or invisible humanoid fallback for them.
+4. Keep all maps non-runtime-ready while required manifest/catalog versions, numeric values, assets, rights/provenance, adapter dependencies or test evidence are unresolved.
+5. Never replace TBD with guessed dimensions, coordinates, progress, cooldowns, yields, costs, spread rules, asset IDs, PlaceIds or other tuning.
+6. Extraction readiness is not individual escape. Each Survivor's escape is separately validated and recorded server-side.
+7. Optional objectives never gate extraction. Required resources must have deterministic fallback paths.
+8. Do not equate a source edit, test file, validator result or successful MCP call with runtime correctness.
+
+## Required context — load progressively
+
+**Always load first:**
+- [[Games/Project 001 - Ruined Season/Design/Maps/README - V1 Map Portfolio]]
+- [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]]
+- [[API Contracts/MapLoader - API Contract]]
+- [[Development Intelligence/Deep Research - Five-Map Source Branch Reconciliation and Runtime Readiness]]
+- [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]
+
+**For the active map only, load:**
+- Its YAML manifest from [[Games/Project 001 - Ruined Season/Design/Maps/Manifests]]
+- Its map specification under [[Games/Project 001 - Ruined Season/Design/Maps]]
+- Its controller art/ability bible.
+- The specific objective, resource, shelter, hazard or controller API contracts the task touches.
+
+Do not bulk-load unrelated cosmetic candidates, shop briefs or all 105 shop asset prompts during a map task. Preserve all applicable cross-cutting invariants.
+
+## Phase 0 — read-only repository and Studio preflight
+
+Before any write:
+1. Inspect the exact `enginejank-arch/Afterlife` branch, head SHA, open PRs and parent/base relationship.
+2. Compare `main`, `implementation/five-map-runtime-registration` and `implementation/five-map-greybox-authoring`. They are distinct, diverged source states; do not assume their file contents are combined.
+3. Fetch the actual current versions of MapLoader, MapCatalog, MapManifestCatalog, ObjectiveService, ObjectiveInteractionAdapter, EscapeCoordinator, both controller services/effect catalogs, MatchPlaceBootstrap, MatchRuntimeService, generator and validator.
+4. Record which branch supplies each service and identify overlapping edits before creating an integration branch.
+5. Verify the current Studio MCP instance, `studio_id`, universe/place identity, test environment, active DataModel, Rojo mapping and repository commit. Reacquire identifiers after Studio reopen.
+6. If Roblox Studio MCP is not connected, continue with static research and code only; do not claim Studio execution.
+
+## Phase 1 — establish one canonical manifest pipeline
+
+The YAML manifests are the design content authority. The following are currently duplicated sources and must not be independently edited as competing truth:
+- Five YAML manifests and SharedCatalog.
+- MapManifestCatalog.lua.
+- Embedded map data in BuildFiveMapGreyboxes.lua.
+- Embedded expected data in ValidateFiveMapGreyboxes.lua.
+
+Implement or specify a deterministic build-time compiler which:
+- Parses and schema-validates all five YAML manifests plus SharedCatalog.
+- Validates unique IDs and every cross-reference.
+- Validates objective DAGs, required/optional separation, final extraction readiness, solo semantics and failure propagation.
+- Validates named route endpoints, region adjacency, objective-region assignments and extraction connectivity.
+- Validates item/kit/buildable/recipe/resource references and deterministic fallback paths.
+- Validates ability/action/effect mappings, allowed phases/regions, warnings, active/recovery timing and cleanup.
+- Emits a canonical normalized manifest hash and version bundle.
+- Generates the Luau projection and Studio authoring input from the same parsed object.
+- Generates validator expectations from that same compiled object, not from manually copied tables.
+- Fails closed on missing/duplicate IDs, invalid enums, unresolved required TBDs, incomplete effect mappings or unapproved numeric values.
+
+Record compiler version, input manifest hashes and output hashes. Do not call MapManifestCatalog a production compiler until it proves lossless coverage of the required schema.
+
+## Phase 2 — close confirmed field-level mismatches
+
+The current static audit records these issues. Re-fetch the current source before fixing; do not assume an older line is unchanged.
+
+1. **Template folder:** greybox-authoring MapLoader defaults to `RuinedSeasonMaps`; runtime-registration MapLoader defaults to `AfterlifeMaps`; manifests/authoring contract/generator instructions disagree. Select one canonical folder value and apply it through the integration branch, source config, authoring docs and tests.
+2. **ObjectiveType:** MapManifestCatalog.node defaults to `RequiredObjective`, which ObjectiveService does not accept. Use a shared enum: Primary, Secondary, Preparation, FinalEscape, Threat (or a separately approved versioned migration).
+3. **RequiredProgress:** production ObjectiveDefinitions require a finite positive value; do not use the generator's omitted/TBD placeholder as production content.
+4. **ObjectivePoint:** runtime adapter requires ObjectiveId, server-resolved region, approved ProgressAmount, approved InteractionCooldownSeconds and ProximityPrompt. Generator output currently lacks progress/cooldown attributes.
+5. **ExtractionPoint:** EscapeCoordinator requires ExtractionMarkerId, InteractionCooldownSeconds and ProximityPrompt. Generator output currently uses ExtractionId and lacks cooldown.
+6. **Ability definition:** controller services require AbilityId, EffectDefinitionId (except recognized intel actions), CooldownSeconds, WarningSeconds, ActiveSeconds, AllowedPhases and AllowedRegionIds. Warden Pounce/Root Snare also require their approved target movement value.
+7. **Ability ID binding:** map-prefixed IDs must explicitly map to archetype effect IDs or intel/action types. WARDEN_SCENT_TRACE/WARDEN_ECHO_HOWL aliases do not currently match HF_SCENT_TRACE/HF_ECHO_HOWL. Do not infer names.
+8. **Objective items:** current ObjectiveInteractionAdapter advances objective progress without enforcing YAML itemRequirements/fallbackPaths. Define an authoritative atomic operation joining inventory consumption and progress, keyed by a stable OperationId.
+9. **Objective dependency drift:** fix the YAML/generator/validator mismatches:
+   - RF_RESTORE_PUBLIC_LIGHTS depends on RF_RESTORE_FAIR_POWER in YAML, not empty.
+   - AF_RESTORE_SAFETY_LIGHTS depends on AF_LOCATE_CONTROL_STATION in YAML, not empty.
+10. **Branch composition:** the inspected greybox-authoring MatchPlaceBootstrap does not contain the gameplay composition present on the separate runtime-registration branch. Reconcile the full graph explicitly; do not mix partial source states.
+11. **Map version:** generated prototype revisions are not approved MapVersion/catalog versions. Keep RuntimeReady=false and all production version fields TBD until approved.
+
+## Phase 3 — build a narrow end-to-end vertical slice
+
+Do not generate five production maps simultaneously. First prove one map per controller mode:
+- One embodied hunter slice, beginning with the map and Threat selected by the owner/implementation backlog.
+- One environmental controller slice, beginning with the corresponding disaster map.
+
+Each vertical slice must prove:
+- match admission at 1 Survivor + 1 correct human controller;
+- profile/session readiness before match start;
+- map template/version validation and correct spawn/controller mode;
+- objective definitions and every objective point resolve;
+- item requirements and fallbacks work atomically;
+- ability/effect definitions initialize, validate region and phase, warn, apply, recover and clean up;
+- individual escape works independently from extraction readiness;
+- match result, reward/return and disconnect cleanup remain consistent;
+- client HUD/controller UI represents authoritative snapshots without claiming uncommitted success.
+
+Only after independent review of both controller modes should five-map batch authoring begin.
+
+## Phase 4 — Studio generation and physical review
+
+Greybox scripts write prototype models to Workspace and intentionally keep them PrototypeOnly/RuntimeReady=false. Run them only after:
+- correct Studio instance and isolated test place are confirmed;
+- the generator revision/commit is recorded;
+- a safe backup/rollback path is available;
+- the task is read-only until owner-approved authoring execution.
+
+After generation:
+- run the semantic validator;
+- inspect the model hierarchy and exact marker attributes;
+- walk all main and alternate routes with real Survivor and controller rigs;
+- test spawn/first-objective protection and spawn separation;
+- test shelter placement exclusions;
+- inspect objective/escape prompts on client and server;
+- test smoke/rain/fog/fire/flood and Threat telegraphs for route/UI visibility;
+- profile frame time, memory, network and streaming on representative devices;
+- record screenshots/video and raw logs.
+
+A connected metadata graph is not physical traversal proof. A passing semantic validator is not playability proof.
+
+## Phase 5 — branch integration and release gates
+
+- Create one integration branch from the approved current base.
+- Port the chosen change sets in dependency order; resolve overlapping MapLoader/MatchService/ObjectiveService/RoleService/MatchPlaceBootstrap edits.
+- Verify startup constructs all gameplay services before MatchArrivalService begins admission.
+- Verify reverse-order cleanup on failed startup and shutdown.
+- Keep Studio generator tooling and tests out of production Rojo mappings unless deliberately required.
+- Do not merge a branch merely because GitHub labels it mergeable.
+- Do not change MapCatalog RuntimeReady or version fields until all authored content and runtime gates pass.
+- Do not publish or deploy without explicit owner approval.
+
+## Required deliverables for each Codex work slice
+
+1. Branch/head SHA and comparison against integration base.
+2. Exact files changed and owning modules.
+3. Manifest IDs and version fields affected.
+4. Schema/conformance report (including unresolved IDs/TBDs).
+5. Runtime dependency graph and server/client ownership notes.
+6. Test commands and executed results (separate source-written from Studio-executed).
+7. Studio target identity and evidence, if Studio tests ran.
+8. Open blockers and owner decisions; never mark unknown as passed.
+
+**Definition of done:** source and generated data match one canonical manifest revision; schema checks fail closed; runtime integration is composed; one-Survivor progression and controller counterplay are verified in Studio; no required values remain TBD; physical geometry and device/performance criteria pass; and release evidence is independently reviewable.
+
+Until then, maps remain design/prototype content and non-runtime-ready.
