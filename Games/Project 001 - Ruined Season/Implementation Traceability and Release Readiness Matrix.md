@@ -810,3 +810,29 @@ See [[Research/2026-12-27 Ruined Season Match Lifecycle Causality Admission Reco
 This follow-on resolves source-state ambiguity: the directly fetched default main source at e9ec79df57bec5ebbb8c4f5fac9fdc5cd8d31708 still has the eight-player LobbyPolicy/MultiplayerConfig minimum and two-map lobby selection. The two-player floor and separated 1–24 social capacity are present on a separate matchmaking draft branch. PR #14's gameplay branch independently has MinimumPlayers=2 while its LobbyPolicy still has a minimum of 8 and its map-vote path still recognizes two maps. These snapshots must not be combined into one claimed implementation.
 
 PR #14 adds a broad gameplay composition but does not include durable result/reward/return/shutdown integration and all five maps remain not RuntimeReady. PR #17/#18/#19/#26/#27/#28 and PR #21/#33/#34/#35 are separate draft stacks. The matrix must mark integration on one coherent branch and the executed evidence as separate release gates. R35–R42 are new lifecycle gates; they are design/acceptance requirements, not completed implementation.
+
+
+## Persistence, transfer and shutdown static re-audit — 27 December 2026
+
+**Evidence:** canonical vault source blobs listed in RS-PERSISTENCE-RESEARCH-008; external main comparison is recorded separately and is not canonical source proof.
+
+| Domain | Updated static status | Exact remaining gate |
+|---|---|---|
+| Profile lease ownership | Partial; JobId + ExpiresAt only, no durable acquisition token/generation | Implement mixed-version-safe LeaseToken/LeaseGeneration fence on acquire, mutate, renew, release and cache publication |
+| Profile operation ordering | Partial; no per-UserId FIFO across retry, reconciliation and cache publication | Implement queue with stable operation IDs, ordered retries, unknown-outcome reconciliation and queue-drain behavior |
+| Reward/receipt idempotency | Partial; current ledger lacks canonical payload fingerprints/version checks | Same operation ID + same fingerprint is AlreadyApplied; same ID + changed fingerprint is Conflict |
+| Transfer attempt correlation | Partial; TeleportInitFailed's fifth TeleportOptions argument is ignored and local map is UserId keyed | Durable LaunchAttemptId + PlayerTransferAttemptId and exact callback correlation |
+| Transfer aggregate state | Partial; late arrivals can be rejected after NotLaunched, LaunchRequested/Pending remains ambiguous | Monotonic per-player facts, reconciliation barrier, explicit LaunchUnknown/RecoveryRequired; never blind full-group replay |
+| MatchRecordRepository | Phase A adapter present; same-server LobbyId queue only | Complete repository-owned transitions, revision checks, ordered retries and unknown-write recovery without dual writers |
+| Shutdown and lease release | Partial; multiple cleanup/release paths; no single freeze/drain/release coordinator | One bootstrap-owned ShutdownCoordinator with bounded drain and exact-token release |
+| Return coordination | Candidate code exists on external main but is absent from current vault canonical snapshot | Review/import against canonical contracts, wire into both places, execute approved test runner and Studio teleport verification |
+
+This audit is static. External main's eight-commit lead over the recorded source import baseline does not make its return modules canonical or verified. The candidate modules and deterministic test files have not been imported or executed. Full analysis: [[Research/2026-12-27 Ruined Season Profile Lease Fencing Transfer Attempt Correlation and Cross-Repository Drift Audit]].
+
+Roblox platform constraints supporting the gates:
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/reference/engine/classes/TeleportService
+- https://create.roblox.com/docs/projects/teleport
+- https://create.roblox.com/docs/reference/engine/classes/DataModel
+
+No code, automated tests, Studio runtime, live teleport, DataStore or release acceptance was verified in this pass.
