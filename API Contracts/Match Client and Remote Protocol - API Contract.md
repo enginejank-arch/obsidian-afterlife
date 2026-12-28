@@ -58,7 +58,7 @@ Response status meanings:
 - Pending: uncertain/queued; preserve the same operation identity.
 - Unavailable: owning service cannot establish outcome; treat as uncertain unless definitive no-mutation evidence exists.
 
-Snapshot envelope adds ProtocolVersion, SnapshotType, MatchId, MapId/MapVersion, MatchConfigVersion, Phase/PhaseRevision, DomainType/DomainRevision and ServerTimestamp. Notifications include EventId for deduplication and the same version/revision bindings. Clients ignore lower revisions and mismatched MatchId/MapVersion.
+Snapshot envelope adds ProtocolVersion, SnapshotType, MatchId, MapId/MapVersion, MatchConfigVersion, Phase/PhaseRevision, DomainType/DomainRevision and ServerTimestamp. Notifications include EventId for deduplication and the same pinned match/map/config identity bindings: ProtocolVersion, MatchId, MapId, MapVersion, MatchConfigVersion, PhaseRevision, DomainType and DomainRevision, plus EventType, optional OperationId and sanitized Payload. Clients ignore lower revisions and mismatched MatchId/MapVersion.
 
 MatchStatusRequest is restricted to the invoking Player's own RequestId/OperationId or approved safe domain snapshots. It cannot query arbitrary UserIds or hidden participant state. Reconnect obtains fresh snapshots and re-queries outstanding operations; it never creates replacement IDs because of timeout.
 
