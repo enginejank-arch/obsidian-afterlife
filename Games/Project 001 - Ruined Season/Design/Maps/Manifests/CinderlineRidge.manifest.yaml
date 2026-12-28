@@ -77,7 +77,7 @@ objectives:
       dependencies: [CR_RESTORE_WATER_PUMP]
       requiredPlayers: 1
       requiredProgress: TBD
-      itemRequirements: [ITEM_WOOD, ITEM_REPAIR_KIT]
+      itemRequirements: [ITEM_REPAIR_KIT]
       fallbackPathId: CR_FIREBREAK_FALLBACK
     - objectiveId: CR_CLEAR_RIDGE_ROUTE
       dependencies: [CR_RESTORE_WATER_PUMP]
@@ -125,6 +125,12 @@ resources:
   - resourceId: CR_QUARRY_SALVAGE
     regionId: CR_QUARRY
     itemIds: [ITEM_WOOD, ITEM_SCRAP, ITEM_METAL]
+    nodeCount: TBD
+    yield: TBD
+    fallback: true
+  - resourceId: CR_QUARRY_SUPPRESSION_FALLBACK
+    regionId: CR_QUARRY
+    itemIds: [ITEM_WATER_CANISTER, ITEM_FIRE_SUPPRESSION_KIT]
     nodeCount: TBD
     yield: TBD
     fallback: true
@@ -195,7 +201,7 @@ fallbackPaths:
     type: alternate-server-authored-firebreak-interaction
     objectiveId: CR_ESTABLISH_FIREBREAK
     sourceRegionId: CR_QUARRY
-    requiredItemIds: [ITEM_WOOD, ITEM_REPAIR_KIT]
+    requiredItemIds: [ITEM_REPAIR_KIT]
     deterministic: true
     quantityAndInteraction: TBD
   - pathId: CR_ROUTE_CLEAR_FALLBACK
@@ -203,12 +209,5 @@ fallbackPaths:
     objectiveId: CR_CLEAR_RIDGE_ROUTE
     sourceRegionId: CR_QUARRY
     requiredItemIds: [ITEM_REPAIR_KIT, ITEM_METAL]
-    deterministic: true
-    quantityAndInteraction: TBD
-  - pathId: CR_WATER_SUPPLY_FALLBACK
-    type: guaranteed-alternate-source
-    objectiveId: CR_ESTABLISH_FIREBREAK
-    sourceRegionId: CR_QUARRY
-    requiredItemIds: [ITEM_WATER_CANISTER, ITEM_FIRE_SUPPRESSION_KIT]
     deterministic: true
     quantityAndInteraction: TBD
