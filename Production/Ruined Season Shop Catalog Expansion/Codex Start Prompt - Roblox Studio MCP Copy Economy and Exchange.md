@@ -12,16 +12,24 @@ The Obsidian vault is the canonical policy/design authority. The Afterlife GitHu
 
 ### Read these files first, in this order
 
-1. [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — OD-070 and OD-071 are owner-approved.
-2. [[Architecture/Ruined Season Shop and Monetization Architecture]]
-3. [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Experience Design]]
-4. [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]]
-5. [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
-6. [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
-7. [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
-8. [[Design/Client/Ruined Season UI Design System and Screen Concepts]]
-9. [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]]
-10. [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+Read the compact, feature-specific authority set first:
+1. [[Architecture/2026-12-26 Ruined Season Consolidated Owner Decision Brief and Approval Register]] — OD-070/OD-071 authority and owner-approved semantics.
+2. [[Architecture/Ruined Season Shop and Monetization Architecture]] — catalog, receipt, price, inventory and service ownership.
+3. [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]] — repeatable copies, transfer policy, death-loss, recovery and release gates.
+4. [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]] — invitation, pending inbox, offer revision, mutual confirm and countdown behavior.
+5. [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]] — concrete Luau modules, schema, remotes, saga, UI and tests.
+6. [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]] — 114-SKU mapping and execution sequence.
+7. [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] — current receipt, persistence, policy, MCP and UI edge cases.
+8. [[Research/Codex Misinterpretation Research and Reliability Protocol - Ruined Season Shop]] — project-specific Codex failure modes and controls.
+
+Load additional references only when the active phase needs them:
+- SKU manifest verification / item implementation: [[Production/Ruined Season Shop Catalog Expansion/114-SKU Item Implementation Bible and Codex Manifest]] and the SKU crosswalk.
+- Shop / inventory / Exchange screens: [[Design/Client/Ruined Season UI Design System and Screen Concepts]] and the screen/state contract.
+- Profile migration: current profile lease, DataStore ordering, schema and shutdown contracts.
+- Death-loss integration: SurvivorState/MatchResult/MatchCosmeticReservation contracts and selected Threat-family rules.
+- Studio asset work: only the relevant candidate/family art, rig, animation and asset-registry documents.
+
+Do not load all 114 item prompts or every project research document for every phase. The 114-SKU bible is the identity authority; candidate design briefs are loaded only for the items being implemented. Record which sources were loaded and any conflict discovered.
 
 ### Non-negotiable owner decisions
 
