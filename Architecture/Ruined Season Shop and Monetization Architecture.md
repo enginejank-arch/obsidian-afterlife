@@ -330,3 +330,8 @@ The current pricing research and provisional Ruined Season price architecture ar
 - Use Managed Pricing only after Creator Hub eligibility, dynamic-price validation and owner review.
 - Do not activate any product, alter any Product ID, or enable commerce from a price recommendation alone.
 - Retain `CommerceEnabled = false` and empty active product maps until the exact SKU packet, transaction tests and owner approval are complete.
+
+
+## Owner-supplied SKU reconciliation and Codex handoff
+
+The owner-provided 100-row placeholder inventory and proposed prices are documented in [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]. Codex execution requirements are in [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]. The crosswalk does not establish whether a numeric ID is a Pass or Developer Product; Creator Hub verification is mandatory. Preserve IDs and keep all products Draft/hidden until exact listing type, grants, asset QA and owner approval are complete. Keep `CommerceEnabled=false`.
