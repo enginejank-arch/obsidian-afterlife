@@ -147,3 +147,10 @@ This implementation branch intentionally follows the canonical owner register: p
 - [ ] Published test-universe multi-server and partial-arrival tests completed.
 
 No test, Studio, multi-server or live matchmaking success is claimed by this note.
+
+
+## Owner-authority correction — OD-070 approved (28 December 2026)
+
+The earlier cross-branch authority warning in this research note is superseded. OD-070 is now approved in the canonical owner decision register. Party membership remains atomic for admission/continuity but does not disqualify a party member from assignment as the match's sole human Threat Controller; other admitted party members become Survivors in that match. OD-069's no-role-choice rule and all match capacity/whole-group invariants remain binding. Update implementation eligibility derivation accordingly; do not continue to force all party members to SurvivorOnly solely because of party membership.
+
+See [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]] for the full owner ratification and precedence rules.

@@ -95,3 +95,8 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
 
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
+
+
+## Owner approval — authored V1 corpus (28 December 2026)
+
+All authored Ruined Season V1 design documentation and its in-scope design choices are owner-approved under [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]]. This includes current V1 map dossiers/manifests, five Threat designs, gameplay systems, lobby/matchmaking, shop, architecture/contracts, creative production and QA/operations handoffs. This is design approval, not implementation or runtime verification. Post-V1 expansion, historical/legacy records and research examples are not promoted into V1 scope.

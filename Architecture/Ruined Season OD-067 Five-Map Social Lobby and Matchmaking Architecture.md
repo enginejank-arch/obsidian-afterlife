@@ -434,3 +434,10 @@ This source increment is a partial implementation of OD-069, not approval to ena
 
 
 **Cross-branch authority warning:** source PR #32 claims OD-070 party-member Threat eligibility, but OD-070 is absent from the canonical owner-decision register and conflicts with OD-067's Survivor-only premade-party rule. This implementation branch follows canonical OD-067 until the Project Owner records/resolves OD-070. OD-069's prohibition on player role choice is independent and remains binding.
+
+
+## Owner-authority correction — OD-070 and blanket V1 design ratification (28 December 2026)
+
+The previous cross-branch authority warning below is superseded. OD-070 is now explicitly approved in the canonical owner decision register: party membership remains atomic for admission and continuity, but a party member may be selected as the match's sole human Threat Controller; other admitted party members play as Survivors in the same match. OD-069's no-player-role-choice rule, whole-group admission and 2–12 match composition remain binding. The former Survivor-only party-role restriction in OD-067 is superseded only to this extent.
+
+The Project Owner has also ratified all authored current Ruined Season V1 design documentation, including previously proposed/provisional in-scope details. See [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]]. This is design approval, not implementation or runtime verification.

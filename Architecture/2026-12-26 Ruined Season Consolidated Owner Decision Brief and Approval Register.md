@@ -372,3 +372,18 @@ This directive does not approve any candidate concept in that register and does 
 
 
 **Provisional gameplay tuning authority — 28 December 2026:** To avoid stopping implementation on ordinary game-balance gaps, Codex may author sensible provisional values for gameplay and content parameters needed to complete V1, including resource quantities/yields, recipe costs/durations, shelter properties, ability cooldown/telegraph/effect/recovery values, hazard timing, objective pacing and progression thresholds. Keep them centralized, versioned, configurable and labeled `PROVISIONAL_OWNER_REVIEW`; record the reason and affected maps/systems. Do not leave core systems as empty placeholders merely because an initial tuning value was not specified. These provisional values may be revised after the human review/playtest stage. This discretion does not authorize fabricated Roblox IDs, platform settings, legal/privacy retention rules, real-money prices, asset rights, external credentials, or changes to approved role/capacity/matchmaking/security policy.
+
+
+## 20. OD-070 — party members remain eligible for Threat assignment — 28 December 2026
+
+**Status: Approved by Project Owner.**
+
+Party membership is an atomic queue-admission and continuity unit, but does not disqualify a member from selection as the match's sole human Threat Controller. If one member of an admitted party is selected as Threat, the remaining admitted members enter the same match as Survivors. Role assignment occurs against the final authoritative roster.
+
+The existing 2–12 match capacity, exactly one human Threat Controller, 1–11 Survivors, whole-group admission and OD-069 prohibition on player role choice remain unchanged. OD-070 supersedes only OD-067's Survivor-only party-role restriction. No player may request, choose, ticket, opt into or opt out of a role.
+
+## 21. Blanket owner ratification — all authored Ruined Season V1 documentation — 28 December 2026
+
+The Project Owner approves all authored current Ruined Season V1 documentation and the design choices expressed in it, including previously proposed/provisional design details and documents whose headers previously required another owner approval. Scope includes game design, five maps, Threat/Survivor mechanics, lobby/matchmaking, objectives/resources/crafting/shelters, combat/state/escape/outcomes, results/rewards/progression, shop/economy, architecture/API contracts, art/model/material/animation/audio/VFX/UI/accessibility and production/QA/operations handoffs. Codex may resolve ordinary alternatives, fill TBD design values, tune balance and implement the coherent V1 solution without routine owner approval.
+
+This approval does not promote archived/legacy material, research examples, unrelated portfolio documents or explicitly post-V1/deferred expansion concepts into V1. Explicit owner invariants remain controlling except where OD-070 specifically supersedes OD-067. This is design approval only; it does not certify implementation, asset rights, Studio templates, tests, runtime readiness, publication or deployment. It does not supply or authorize fabrication of external platform IDs, prices, credentials or legal clearances. See [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]].

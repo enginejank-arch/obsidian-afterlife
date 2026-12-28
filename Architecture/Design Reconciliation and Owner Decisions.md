@@ -176,3 +176,13 @@ This ratification includes the current V1 five-map portfolio and map dossiers/ma
 
 **External and evidence boundaries remain unchanged:** this is design approval, not a claim that implementation, automated tests, Roblox Studio validation, multiplayer playtesting, security review, asset licensing, publication or deployment has occurred. It does not fabricate or supply actual Roblox PlaceIds, Creator Hub asset/product IDs, platform prices, credentials, legal/IP clearances or account-controlled settings. Those exact external facts/actions and all verification gates still require real values and evidence. Continue all implementation and validation work that does not depend on them.
 
+
+
+## Final blanket owner ratification — all authored Ruined Season V1 documentation — 2026-12-28
+
+The Project Owner approves and ratifies all authored Ruined Season V1 documentation and the design choices expressed in it, including current specifications, proposals, provisional design sections, map dossiers/manifests, threat and Survivor designs, lobby/matchmaking, objective/resource/crafting/shelter systems, combat/state/escape/outcomes, results/rewards/progression, shop/economy, architecture/API contracts, art/model/material/animation/audio/VFX/UI/accessibility and production/QA/operations handoffs. Any routine owner-approval dependency stated in those current V1 documents is removed. Codex may select and complete TBD values, reconcile alternatives, tune balance and implement the coherent V1 solution without another approval request.
+
+This does not promote archived/legacy material, research examples, explicitly post-V1/deferred expansion concepts or unrelated portfolio documents into V1 scope. Explicit owner decisions and specific invariants remain controlling except where this addendum explicitly supersedes them. OD-070 is ratified: party membership remains atomic for admission/continuity but a party member may be selected as the sole human Threat Controller; remaining admitted members play as Survivors in that match. Preserve OD-069's prohibition on player role choice, the 2–12 match cap and exactly one Threat Controller.
+
+This is design approval only. It does not certify implementation, assets, Studio templates, tests, runtime readiness, publication, platform IDs/prices, licensing or deployment. Keep all evidence and external-value boundaries intact. The detailed cross-reference and precedence record is [[Architecture/2026-12-28 Ruined Season Authored V1 Documentation Cross-Reference and Blanket Approval]].
+
