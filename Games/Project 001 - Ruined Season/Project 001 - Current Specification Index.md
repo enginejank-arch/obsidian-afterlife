@@ -114,3 +114,6 @@ These define the full V1 asset scope and Codex preflight/build order; they do no
 
 ## MatchPlace composition and lifecycle
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]] — constructor ownership graph, canonical participant state, competing Threat orchestration paths, objective compiler/runtime mismatch, admission event ordering and shutdown requirements.
+
+## Global matchmaking dispatch and Match client state
+- [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] — cross-repository audit of queue admission versus missing worker/dispatch composition, party/role/map readiness, DataStore/MemoryStore fit, MatchPlace runtime barrier, corrected Rojo/client source truth, protocol/HUD requirements and mandatory integration tests.
