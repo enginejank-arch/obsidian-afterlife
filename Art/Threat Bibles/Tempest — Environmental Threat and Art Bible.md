@@ -73,3 +73,8 @@ Skyline storm-front studies; cloud/front silhouette variants; wind-direction fla
 - [ ] Low-effects/mobile settings preserve counterplay.
 
 **Boundary:** This is an environmental art brief, not an approved runtime hazard system or proof of generated/imported VFX assets.
+
+
+## Audio event implementation dependency
+
+Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Tempest's forecast/warning/active/recovery cues. Audio should follow server-authoritative pressure, water, power and structural state. Flood sound and warning must agree with the actual FloodSurface collision/passability state; blackout must preserve essential UI warnings; structural stress must not sound like confirmed collapse unless collapse is implemented. All cues retain directional/visual/caption equivalents.
