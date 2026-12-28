@@ -219,3 +219,8 @@ The PR #40 ThreatAbilityCatalog source describes RF_SHOWTIME as: localized stage
 ## 14. Current greybox generator geometry — review boundary
 
 The current prototype uses flat tiles and straight asphalt route strips, not the final midway loop, mirror pavilion axes, attraction clearances or the mechanically distinct Maintenance Tunnel bypass. The generator's shelter heuristic searches RegionId for the word "SHELTER"; Rookery's `RF_FIRST_AID_PAVILION` does not match, so its fallback shelter marker is put in `RF_MAIN_GATE`. Replace the heuristic with an explicit `shelterRegionIds = {RF_FIRST_AID_PAVILION}` mapping. Test actual mirror frames/doorways, attraction collision transitions, Gate approach and both routes with the Survivor rig. See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]].
+
+
+## Threat ability runtime parity research
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Threat Ability Phase, Effect Routing and Counterplay Parity Research Delta]]. Breaker combat effects require validated cover, bounded impact/lane and miss recovery. Forge Lock must preserve one route. Tempered Hide must be a visible Combat self-state, not a map-wide damage immunity. Catalog entries remain design-only until CombatService/AbilityRuntime wiring is verified.
