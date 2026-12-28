@@ -79,12 +79,12 @@ Related: [[Products/README - Products]] · [[Products/Generated Asset Packs/READ
 
 ## Wave 5 organization review
 
-The Research/Products authority and index cross-check is recorded in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]]. The 54 indexed pack documents remain written briefs/prompts unless separate binary, rights/provenance, import and runtime evidence is recorded. No candidate or asset was promoted by this review.
+The Research/Products authority and index cross-check is recorded in [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]]. The 54 indexed pack documents counted in that 2026-12-26 Wave 5 snapshot remain written briefs/prompts unless separate binary, rights/provenance, import and runtime evidence is recorded. The current count is 56; see the 28 December reconciliation below. No candidate or asset was promoted by this review.
 
 
 ## Evidence boundary from the Wave 5 pack sweep
 
-All 54 indexed pack notes were fetched for a document-header/lifecycle sweep. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; these remain concept-source artifacts, not rigged/imported Roblox clips or runtime-integrated assets. Verify the exact SVG files and per-asset provenance before advancing lifecycle status. See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]].
+All 54 indexed pack notes present in the 2026-12-26 snapshot were fetched for a document-header/lifecycle sweep. Thirteen Animation Prototype notes describe editable animated SVG concept studies saved in the vault; these remain concept-source artifacts, not rigged/imported Roblox clips or runtime-integrated assets. Verify the exact SVG files and per-asset provenance before advancing lifecycle status. See [[Research/2026-12-26 Pure Obsidian Vault Intelligence Memory Research and Products Organization Wave 5 Review]].
 
 
 ## Asset subtree inventory revalidation — 2026-12-26
