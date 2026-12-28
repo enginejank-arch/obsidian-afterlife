@@ -2,7 +2,7 @@
 
 **Date:** 27 December 2026  
 **Canonical source:** `Games/Project 001 - Ruined Season/Source Code/src/`  
-**Branch:** `feature/ruined-season-gameplay-foundation-20261227`  
+**Branch:** `feature/ruined-season-gameplay-foundation-rebased-20261227`  
 **Status:** Source implementation committed to an isolated branch; review and runtime verification pending.
 
 ## Scope implemented
