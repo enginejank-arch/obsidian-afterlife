@@ -43,11 +43,13 @@ local function copyMembers(source: any)
 		end
 		seenUsers[member.UserId] = true
 		seenOrders[member.JoinOrder] = true
-		table.insert(result, {
+		local copied = {
 			UserId = member.UserId,
 			JoinOrder = member.JoinOrder,
 			JoinedAt = member.JoinedAt,
-		})
+		}
+		if member.Ready ~= nil then copied.Ready = member.Ready end
+		table.insert(result, copied)
 	end
 	if #result < 1 or #result > MAX_GROUP_MEMBERS then return nil end
 	table.sort(result, function(a, b)
@@ -664,6 +666,54 @@ function Repository:RemoveGroupFromFormingMatch(workerId: string, fence: number,
 	return true, cloneFormingMatch(saved), nil
 end
 
+function Repository:RemoveGroupFromFormingMatchByRevision(matchId: string, expectedRevision: number,
+	operationId: string, groupId: string)
+	if not validId(matchId) or not isInteger(expectedRevision) or not validId(operationId) or not validId(groupId) then
+		return false, nil, "InvalidFormingMatchRemoval"
+	end
+	local removed, saved = false, nil
+	local result, reason = self:_update(function(previous, now)
+		removed, saved = false, nil
+		local state = cloneState(previous)
+		local formingMatch = state.FormingMatches[matchId]
+		if formingMatch == nil then return state end
+		local prior = formingMatch.RemoveOperations[operationId]
+		if prior ~= nil then
+			removed = prior.GroupId == groupId
+			saved = formingMatch
+			return state
+		end
+		if formingMatch.State ~= "Forming" or formingMatch.Revision ~= expectedRevision then return state end
+		local found, remaining = false, {}
+		for _, group in ipairs(formingMatch.Groups) do
+			if group.GroupId == groupId then found = true else table.insert(remaining, cloneGroup(group)) end
+		end
+		if not found then return state end
+		local userIds, rosterSize, cohortStartedAt = collectFormingMembers(remaining)
+		if userIds == nil then return state end
+		formingMatch.Groups = remaining
+		formingMatch.UserIds = userIds
+		formingMatch.RosterSize = rosterSize
+		formingMatch.CohortStartedAt = cohortStartedAt
+		formingMatch.RemoveOperations[operationId] = {
+			GroupId = groupId, RemovedAt = now, Revision = formingMatch.Revision + 1,
+		}
+		if #remaining == 0 then
+			formingMatch.State = "Cancelled"
+			formingMatch.CancelledAt = now
+		end
+		formingMatch.Revision += 1
+		formingMatch.UpdatedAt = now
+		state.Revision += 1
+		state.UpdatedAt = now
+		removed, saved = true, formingMatch
+		return state
+	end)
+	if result == nil then return false, nil, reason end
+	if not removed then return false, nil, "FormingMatchRemovalConflict" end
+	return true, cloneFormingMatch(saved), nil
+end
+
 function Repository:BeginFormingMatchReservation(workerId: string, fence: number, matchId: string,
 	expectedRevision: number, reservationId: string)
 	if not validId(workerId) or not isInteger(fence) or not validId(matchId)
@@ -1063,21 +1113,29 @@ function Repository:CommitReservation(workerId: string, fence: number, reservati
 		end
 		for _, group in ipairs(reservation.SelectedGroups) do
 			local ack = reservation.LockAcks[group.GroupId]
+			local userIds = {}
+			for _, member in ipairs(ack.Members) do table.insert(userIds, member.UserId) end
+			table.sort(userIds)
 			table.insert(state.DispatchOutbox, {
 				OutboxId = "D_" .. reservationId .. "_" .. group.GroupId,
 				ReservationId = reservationId,
 				MatchId = reservation.MatchId,
 				GroupId = group.GroupId,
+				GroupKind = group.GroupKind,
+				GroupGeneration = group.GroupGeneration,
+				RoleEligibility = if group.GroupKind == "Party" then "ControllerOrSurvivor" else group.RoleEligibility,
 				LobbyId = group.LobbyId,
+				MapId = reservation.MapId,
+				ExpectedLobbyRevision = ack.ExpectedLobbyRevision,
+				LockedLobbyRevision = ack.LockedLobbyRevision,
+				ExpectedGroupRevision = ack.ExpectedGroupRevision,
+				LockedGroupRevision = ack.LockedGroupRevision,
+				ReservationId = reservationId,
+				StartToken = ack.StartToken,
 				SourcePlaceId = group.SourcePlaceId,
 				SourceJobId = group.SourceJobId,
-				StartToken = ack.StartToken,
-				LockedLobbyRevision = ack.LockedLobbyRevision,
-				LockedGroupRevision = ack.LockedGroupRevision,
-				GroupGeneration = group.GroupGeneration,
-				GroupKind = group.GroupKind,
-				RoleEligibility = group.RoleEligibility,
-				MapId = reservation.MapId,
+				UserIds = userIds,
+				Members = cloneMembers(ack.Members),
 				ReservedServerId = reservation.ReservedServerId,
 				CompositeRecordRevision = reservation.CompositeRecordRevision,
 				State = "Pending",
