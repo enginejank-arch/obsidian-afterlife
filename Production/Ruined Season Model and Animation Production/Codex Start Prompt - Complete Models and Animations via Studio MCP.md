@@ -141,3 +141,16 @@ Follow the full controls in [[Production/Ruined Season Model and Animation Produ
 
 ## Five-map runtime and streaming research
 - [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] — reconciles the five approved MapIds against actual source allowlists; defines shared MapManifest, streaming, pathfinding, collision, interaction and five-map acceptance requirements. Read before map authoring or loader integration.
+
+## Mandatory branch reconciliation and runtime contract preflight
+
+Before authoring maps, model assets, animation assets or runtime adapters, read [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]]. The old main-branch two-map finding is scoped to main; divergent game branches contain substantial five-map work and must be reconciled without overwriting matchmaking, shop, lobby or party changes. Do not merge or port entire branches blindly.
+
+Stop and report blockers before map authoring if any of these remain unresolved:
+- MapCatalog and MapManifestCompiler are not version-pinned and production-approved for all five maps.
+- The compiled manifest does not provide the interaction registry required by the chosen trusted adapter; current TrustedInteractionAdapter expects manifest.Interactions but current compiler output omits it.
+- Survivor spawn candidate semantics are confused with the production template requirement for 11 unique spawn BaseParts.
+- MatchPlaceBootstrap still lacks the complete gameplay/results/reward/return composition and MatchRuntimeService startup. Required ModuleScript presence is not runtime composition.
+- ThreatService lacks its concrete AbilityRuntime or ability tuning remains DesignOnly.
+
+The five maps remain fail-closed until manifests, templates, asset/version bundles, numeric tuning and runtime verification are approved. Never replace TBD fields with fabricated values to satisfy a gate. Record branch SHA, source owner, test execution evidence and Studio result for every claim.
