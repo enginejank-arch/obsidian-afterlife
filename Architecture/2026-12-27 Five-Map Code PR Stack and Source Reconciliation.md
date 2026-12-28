@@ -295,3 +295,25 @@ Current PR #25/#35 source:
 - Therefore, the detailed multi-stage registry is not runtime-supported yet.
 
 Codex must select one canonical adapter, compile the point/action/stage manifest, implement the server policy and stage-state owner, and prevent dual-write. The legacy prompt adapter must not be allowed to mutate objectives in parallel with the new trusted transaction path.
+
+
+## 15. Objective interaction adapter reconciliation — 27 December 2026
+
+Static comparison across PR #25 transaction-port and PR #35 compiler-integration branches confirms:
+- Both branches contain `ObjectiveInteractionAdapter.lua` and `TrustedInteractionAdapter.lua`.
+- MatchService is wired to `ObjectiveInteractionAdapter`: it receives the dependency, initializes it after map/objective/role/roster setup and destroys it during match cleanup.
+- TrustedInteractionAdapter is not constructed or invoked in the inspected MatchService/MatchPlaceBootstrap path.
+- MatchPlaceReadinessGate requires both ModuleScript names, but only checks structural presence.
+- TrustedInteractionAdapter.Initialize expects `manifest.Interactions`, but the inspected PR #35 MapManifestCompiler does not emit that field.
+- TrustedInteractionAdapter requires injected `AllowRequest` and `GetMatchContext` callbacks. No concrete provider/policy implementation was found in the inspected MatchPlace service tree.
+- The module stores `RateConfig` but does not use it directly; request ingress/rate enforcement is delegated to AllowRequest. That callback is not currently supplied in the inspected composition.
+- The operation ledger key is UserId + RequestId, without MatchId in the key. DestroyMatch clears the target registry but not operations/lastAction; if adapter instances are reused across matches, this requires a version/match-scoped key and/or cleanup. A one-adapter-per-match lifecycle must be explicit and tested if that is the intended boundary.
+- TrustedInteractionAdapter has a global per-match MAX_OPERATIONS=512; size/retention needs 1v11 worst-case interaction-budget validation.
+
+The legacy ObjectiveInteractionAdapter uses ProximityPrompt.Triggered, marker ObjectiveId/ProgressAmount and a per-user/per-objective cooldown; it generates a fresh GUID per trigger and does not enforce StageId/StageOrder. The new point/stage registry must be implemented through one canonical mutation gateway with server-owned stage policy.
+
+**Recommended path:** adopt TrustedInteractionAdapter only after the compiler emits a versioned Interactions registry, policy/context callbacks are implemented and injected, a reliable client request/result/snapshot gateway is wired, and ObjectiveStageState validates ExpectedStageId. Retire or reduce the old prompt adapter to a non-authoritative presentation bridge; prevent dual-write.
+
+See:
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]]
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Multi-Stage Objective Progress and Runtime State Research Delta]]
