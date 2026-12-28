@@ -245,6 +245,12 @@ local function sameStringArray(a: any, b: any): boolean
 	return true
 end
 
+local function countEntries(source: any): number
+	local count = 0
+	for _ in pairs(source or {}) do count += 1 end
+	return count
+end
+
 local function collectFormingMembers(groups: any)
 	local users, userIds = {}, {}
 	local total, cohortStartedAt = 0, nil
@@ -564,6 +570,16 @@ function Repository:AppendGroupsToFormingMatch(workerId: string, fence: number, 
 		for _, group in ipairs(selected) do table.insert(combined, group) end
 		local userIds, rosterSize = collectFormingMembers(combined)
 		if userIds == nil or rosterSize == nil or rosterSize > self._config.MatchMaximumPlayers then return state end
+		local otherUsers = {}
+		for otherMatchId, otherMatch in pairs(state.FormingMatches) do
+			if otherMatchId ~= matchId and (otherMatch.State == "Forming" or otherMatch.State == "Reserving"
+				or otherMatch.State == "Aborting" or otherMatch.State == "Dispatching") then
+				for _, otherGroup in ipairs(otherMatch.Groups) do
+					for _, member in ipairs(otherGroup.Members) do otherUsers[member.UserId] = true end
+				end
+			end
+		end
+		for _, userId in ipairs(userIds) do if otherUsers[userId] then return state end end
 		local remaining = {}
 		for _, group in ipairs(state.Groups) do
 			if not requested[group.GroupId] then table.insert(remaining, group) end
@@ -603,11 +619,12 @@ function Repository:BeginFormingMatchReservation(workerId: string, fence: number
 		if lease.OwnerId ~= workerId or lease.Fence ~= fence or lease.LeaseUntil <= now then return state end
 		local existingReservation = state.Reservations[reservationId]
 		if existingReservation ~= nil then
-			begun = existingReservation.FormingMatchId == matchId and existingReservation.State ~= "Aborted"
+			begun = existingReservation.FormingMatchId == matchId
+				and (existingReservation.State == "Reserving" or existingReservation.State == "Committed" or existingReservation.State == "Dispatched")
 			saved = existingReservation
 			return state
 		end
-		if #state.Reservations >= MAX_RESERVATIONS then return state end
+		if countEntries(state.Reservations) >= MAX_RESERVATIONS then return state end
 		local formingMatch = state.FormingMatches[matchId]
 		if formingMatch == nil or formingMatch.State ~= "Forming"
 			or formingMatch.Revision ~= expectedRevision
