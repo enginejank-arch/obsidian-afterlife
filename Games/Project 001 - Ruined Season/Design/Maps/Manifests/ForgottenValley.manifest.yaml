@@ -120,6 +120,57 @@ resourceNodeIds:
   - FV_NODE_MEDICAL_01
   - FV_NODE_ELECTRICAL_01
   - FV_NODE_FUEL_01
+resourceNodeDefinitions:
+  nodes:
+    - nodeId: FV_NODE_WOOD_01
+      itemId: MAT_WOOD
+      regionId: FV_RESIDENTIAL_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_SCRAP_01
+      itemId: MAT_SCRAP
+      regionId: FV_RESIDENTIAL_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_METAL_01
+      itemId: MAT_METAL
+      regionId: FV_UTILITY_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_CLOTH_01
+      itemId: MAT_CLOTH
+      regionId: FV_RESIDENTIAL_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_FOOD_01
+      itemId: SUPPLY_FOOD
+      regionId: FV_CIVIC_EMERGENCY_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_MEDICAL_01
+      itemId: SUPPLY_MEDICAL
+      regionId: FV_CIVIC_EMERGENCY_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_ELECTRICAL_01
+      itemId: MAT_ELECTRICAL
+      regionId: FV_UTILITY_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+    - nodeId: FV_NODE_FUEL_01
+      itemId: MAT_FUEL
+      regionId: FV_UTILITY_DISTRICT
+      resourceGroupId: TBD_OWNER_CROSSWALK
+      yield: TBD_POSITIVE_INTEGER
+      respawn: TBD_POLICY
+
 resources:
   - resourceId: FV_RESIDENTIAL_SUPPLIES
     regionId: FV_RESIDENTIAL_DISTRICT
