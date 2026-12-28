@@ -200,7 +200,13 @@ function QueueService:QueueGroup(player: any)
 	local enqueued, enqueueReason = self._queueRepository:EnqueueGroup(ticket)
 	if not enqueued then
 		self._partyService:UnqueueGroup(player)
-		return false, nil, enqueueReason or "QueuePersistenceFailed"
+		if enqueueReason == "PersistencePending" or enqueueReason == "RepositoryUnavailable" then
+			return false, nil, "QueueUnavailable"
+		end
+		if enqueueReason == "GroupAlreadyQueuedOrReservedOrCapacityReached" then
+			return false, nil, "AlreadyQueued"
+		end
+		return false, nil, "QueueRejected"
 	end
 	self._wakeRequested = true
 	return true, { GroupId = ticket.GroupId, MapId = ticket.MapId, QueueStatus = "Queued" }, nil
@@ -221,7 +227,7 @@ function QueueService:UnqueueGroup(player: any)
 	if ticket == nil then return false, nil, "NotQueued" end
 
 	local state, readReason = self._queueRepository:Read()
-	if state == nil then return false, nil, readReason or "QueueReadFailed" end
+	if state == nil then return false, nil, "QueueUnavailable" end
 	for _, reservation in pairs(state.Reservations or {}) do
 		if isActiveReservation(reservation) then
 			for _, selected in ipairs(reservation.SelectedGroups or {}) do
