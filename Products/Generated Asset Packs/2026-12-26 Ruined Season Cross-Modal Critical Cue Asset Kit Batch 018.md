@@ -289,3 +289,10 @@ Each plate must state the source event/phase, build or mock version, camera cont
 - [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]
 - [[Products/Generated Asset Packs/2026-12-26 Ruined Season Core Threat Readability and Warden Silhouette Asset Pack Batch 017]]
 - [[Development Intelligence/Portfolio Dashboard]]
+
+
+## Event delivery and presentation identity follow-on — 27 December 2026
+
+See [[../../API Contracts/Match Event and Presentation Delivery - API Contract]] and [[../../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+Keep the asset-kit semantic event key/CueId distinct from EventId occurrence identity and concrete AssetId. The publisher sends a sanitized projection for each authorized audience, bound to the relevant match/map/phase/domain revisions. The client confirms the local state revision before rendering transient cue assets. Unknown, stale, expired or unauthorized projections must fall back or be discarded without changing gameplay state. This addendum supplies event transport semantics; it does not approve new cue names or asset IDs.
