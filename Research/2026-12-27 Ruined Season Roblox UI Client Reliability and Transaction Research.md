@@ -273,3 +273,10 @@ Checked 2026-12-27:
 - [ ] Owner production acceptance.
 
 No client source, UI assets, live commerce activation, live trade system, Studio runtime tests or publishing were performed by this research update.
+
+
+## Camera, animation, audio and localization follow-on — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+Client reliability now also requires a unified semantic presentation layer. Server-confirmed EventId/CueId drives audio, animation, captions, HUD and visual feedback; camera/animation remain presentation-only; audio privacy must match hidden-information rules; staged asset loading and asynchronous localization cannot block interaction or recovery.
