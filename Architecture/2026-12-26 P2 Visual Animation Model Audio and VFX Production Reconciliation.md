@@ -193,3 +193,10 @@ Future ideas:
 - [ ] Verification separately authorized.
 
 **No binary assets, Roblox instances, source code, tests or uploads were created.**
+
+
+## Camera, animation and modern Audio API implementation research — 27 December 2026
+
+See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
+
+The production asset pipeline must specify rig compatibility, Animator ownership/replication, cached track lifecycle, marker schema and interruption rules. Markers are presentation sync points only; server services own damage/effect windows and state transitions. New audio work should use Roblox's modular Audio API or document an approved legacy compatibility exception. Cue definitions must map to semantic EventId/CueId, HUD, caption, audio, animation/VFX and reduced-effects fallbacks. No asset ID, rig, clip, audio file or product status is approved by this research.
