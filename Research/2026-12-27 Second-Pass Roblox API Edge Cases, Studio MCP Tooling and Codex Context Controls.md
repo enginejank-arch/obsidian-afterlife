@@ -420,3 +420,145 @@ Any future evaluation must:
 The safe current baseline remains: server-owned gameplay decisions, validated client input, carefully bounded client prediction for presentation/responsiveness, and no client-reported hit/objective/transaction outcomes.
 
 Primary sources: [MicroProfiler](https://create.roblox.com/docs/performance-optimization/microprofiler), [Script Profiler](https://create.roblox.com/docs/studio/optimization/scriptprofiler), [ContentProvider](https://create.roblox.com/docs/reference/engine/classes/ContentProvider), [Creator Analytics performance](https://create.roblox.com/docs/production/analytics/performance), [AutomaticSize](https://create.roblox.com/docs/reference/engine/enums/AutomaticSize), [Chat system guidelines](https://create.roblox.com/docs/chat/guidelines), [Quick Words](https://create.roblox.com/docs/chat/quick-words), [Platform-integrated chat](https://create.roblox.com/docs/chat/platform-integrated-chat), and [Server authority model](https://create.roblox.com/docs/projects/server-authority).
+
+## 17. Third-pass cross-place travel, animation replication and matchmaking queue semantics
+
+### 17.1 TeleportInitFailed is per-player and includes retry-ready options
+
+The current TeleportService API signature is:
+
+`TeleportInitFailed(player, teleportResult, errorMessage, placeId, teleportOptions)`
+
+Roblox documents that:
+- The event fires when a teleport fails to start or fails at the last moment and leaves the player in the source server.
+- For a group teleport, the event fires once for each player who failed.
+- The fifth parameter is a new TeleportOptions object populated with the parameters required to retry to the exact same destination. It is not necessarily the same object passed to the original TeleportAsync call.
+- If a public group destination was selected, the retry options may include ServerInstanceId so retries go to that already-selected server.
+- Roblox's example distinguishes synchronous pcall failure from a later TeleportInitFailed event.
+
+AFTERLIFE requirements:
+1. Keep synchronous TeleportAsync pcall failures and asynchronous TeleportInitFailed failures as separate observations tied to the same StartAttemptId/PerPlayerAttemptId.
+2. Inspect the event's fifth TeleportOptions parameter. Retrieve only non-secret correlation data from GetTeleportData and preserve the event's retry destination/options; do not rebuild options in a way that silently routes the player to a new public server or new reserved match.
+3. Use the event Player plus durable TransferId/StartAttemptId/PerPlayerAttemptId correlation. Process each player's failure independently; a group event does not mean every participant failed.
+4. A failed player may only be retried under the approved policy, with the same MatchId/TransferId/ReservedServerId and a new per-player attempt identity. Do not re-teleport already-arrived players or the entire original roster.
+5. Event receipt is a transfer signal, not proof that no late arrival can occur. Reconcile arrival and failure monotonically; preserve Pending/Unknown when evidence is incomplete.
+6. TeleportAsync accepts at most 50 players per call. AFTERLIFE's V1 roster is below this platform maximum, but validate the bound in any reusable helper.
+
+### 17.2 Reserved destination identifiers must not be conflated
+
+Distinguish these values:
+- `ReservedServerId`: developer-created reserved destination identifier, appropriate for the match server route.
+- `PrivateServerId`: identifier visible in the destination DataModel; in production it matches the ReservedServerId for a reserved server.
+- `JobId`: unique running server instance identifier; it changes if the server restarts.
+- `ReservedServerAccessCode`: legacy access-code routing field, deprecated for new routing.
+- `VipServerId`: player-purchased VIP server routing, not the Afterlife reserved match field.
+
+Only one private-server routing field may be set in TeleportOptions at a time. Do not place a reserved access code or ReservedServerId in client-visible UI or untrusted TeleportData. Keep the exact durable match routing identity server-owned.
+
+### 17.3 TeleportData is a visible, unencrypted hint
+
+TeleportOptions:SetTeleportData carries non-secure values and is visible to the client. Instances, connections, functions and engine object references are not valid transport values and may be removed. Pass only compact primitive/value/table data.
+
+For Afterlife, the payload may carry non-secret identifiers needed to correlate arrival (for example MatchId, LobbyId, StartAttemptId and a per-player attempt ID), but:
+- It is not an admission credential.
+- It must not include inventory, currency, private profile data, session lease tokens, durable transfer secrets, or an authorization decision.
+- Destination admission always validates the player against the durable MatchRecord/TransferRecord and exact roster, map/version and attempt state.
+- Treat missing, duplicated, stale or malformed payload fields as a reconciliation case, not as permission to admit.
+
+### 17.4 Studio teleport test behavior differs from production
+
+Roblox documents the following testing differences:
+- Teleport tests in Studio support TeleportAsync, not deprecated Teleport/TeleportPartyAsync/TeleportToPlaceAsync methods.
+- In Test mode, JobId and PrivateServerId are always empty, even for private servers.
+- In Team Test, every server is considered private; PrivateServerId is not empty even when a teleport targets a public server.
+- ReservedServerId and destination PrivateServerId can differ in Team Test. Reuse the original ReservedServerId to route additional players to the same reserved match.
+- VIP teleports fail in Team Test because Team Test servers have no owner.
+- Studio testing only supports teleporting between places within the same experience (GameId).
+
+Do not use JobId/PrivateServerId emptiness as the sole reserved-server test in Studio. Explicitly label test-mode deviations and include a published, non-production integration test before production verification. Do not mistake a Team Test private server for the production destination routing semantics.
+
+### 17.5 MemoryStoreQueue is an at-least-once, time-bounded work hint
+
+Roblox MemoryStoreQueue details relevant to matchmaking:
+- ReadAsync marks items invisible for the queue's invisibility timeout (30 seconds by default); it does not delete them.
+- The reader must call RemoveAsync with the returned read identifier after processing.
+- If processing or RemoveAsync fails, the item becomes visible again after invisibility timeout; processing can occur more than once.
+- Items expire and disappear if their expiration time elapses.
+- ReadAsync attempts reads every two seconds while waiting for items; empty polling still consumes request units.
+- Queue operations are asynchronous and can fail. A queue item can therefore be delivered repeatedly or expire before processing.
+
+Afterlife matchmaking rules:
+1. Queue item is a discovery/work hint, never the authoritative queue membership or match roster.
+2. Every item carries stable QueueEntryId, UserId/PartyId, QueueGeneration, eligibility/config version and a compact expiry hint. It does not carry authority to launch or assign a role.
+3. The lobby/queue service remains the source of current membership and queue generation. Before cohort lock, verify the exact active generation and current party membership from authoritative state.
+4. Use idempotent processing keyed by QueueEntryId + QueueGeneration. Duplicate queue deliveries must not add a player twice, create two cohorts or start two transfers.
+5. The service must have a recovery path if a queue item expires or is redelivered; do not drop authoritative queue membership just because the MemoryStore hint disappeared.
+6. RemoveAsync is performed only after the durable/authoritative queue transition is complete. If it fails, duplicate delivery is expected and must be harmless.
+7. Avoid tight polling; use long wait/controlled polling, bounded backoff and queue/request observability. MemoryStore quota exhaustion must not silently erase queue membership.
+
+### 17.6 Animation replication and track reuse
+
+Current Roblox Animator/Animation documentation establishes:
+- Animator must be created on the server and replicated to clients for animation replication.
+- If Animator is under a Humanoid or AnimationController in a player's Character, animations started on that player's client can replicate to server and other clients.
+- For a non-player character/model, animation tracks must be loaded and started on the server to replicate.
+- LoadAnimation always creates a new AnimationTrack; it is not a lookup method. GetTrackByAnimationId returns an already-loaded matching track.
+- The Animator must be in Workspace before LoadAnimation can retrieve the AnimationClipProvider.
+- The animation event documentation shows GetMarkerReachedSignal use in a LocalScript. AFTERLIFE already correctly limits markers to presentation effects.
+
+AFTERLIFE consequences:
+1. Character animation architecture must explicitly distinguish player-owned character tracks from server-controlled NPC/Threat/environment rigs.
+2. Warden/Bellman/Breaker and any other server-controlled non-player animated model use a server-created Animator and server-started tracks for replication. A locally-created Animator is not a shared replication solution.
+3. Avoid repeated LoadAnimation calls on every state update. Maintain a clip/track cache or use GetTrackByAnimationId for a loaded track; clean up references on rig lifecycle changes.
+4. Start loading only after the Animator/model is in Workspace. Asset permission/ownership and rig compatibility must be confirmed separately.
+5. Animation markers may trigger only presentation-only footsteps, sound, particles and hand-contact visuals. Server action phase, hitbox timing, damage, stun, objective progress, escape and resource results derive from the authoritative state machine and server time, never from animation marker, marker parameter, client track TimePosition or clip completion.
+6. A missing/skipped/duplicated marker, asset load failure, Animator evaluation throttle, character stream-out, respawn or LOD transition must not change gameplay state. Provide stable pose/state fallback.
+
+### 17.7 Streaming model configuration is a Studio place setting
+
+Creator Hub documents Workspace streaming properties as non-scriptable Studio properties. In particular, StreamingEnabled, ModelStreamingBehavior, StreamingIntegrityMode, StreamingMinRadius and StreamingTargetRadius are not runtime configuration switches for Luau.
+
+- Inspect the actual place's Workspace properties in Studio before generating configuration code.
+- Roblox recommends ModelStreamingBehavior = Improved for models with BasePart descendants.
+- Roblox recommends StreamingIntegrityMode = PauseOutsideLoadedArea to help avoid simulation in regions not yet streamed; Player.GameplayPaused can drive a custom user-facing pause notice.
+- StreamingMinRadius defaults to 64 and Roblox recommends keeping that default to preserve low-end scale; only change after profiling justifies it.
+- ModelStreamingMode.Atomic guarantees initial descendants stream together. Descendants added after initial replication do not inherit atomic arrival; dynamic objective/effect additions must handle their own replication/stream lifecycle.
+- Persistent/PersistentPerPlayer models are exceptional and should be used sparingly.
+- A streamed-out instance may be parented to nil, not destroyed; reconnect client listeners on stream-in and clear stale references.
+
+AFTERLIFE implication: map authoring and runtime contracts must define region/streaming boundaries, atomic model groups, dynamic late-added descendants, high-speed movement/teleports, and a readable client pause/fallback. Never assume a client retains every map Instance.
+
+### 17.8 New regression tests
+
+- One player in a 12-person group teleport fails after the initial call returns; event fires for that one player only; others arrive. Only the failed player can be retried.
+- Synchronous TeleportAsync pcall error and asynchronous TeleportInitFailed both map to one attempt record without duplicate retry.
+- TeleportInitFailed passes a retry-ready TeleportOptions object different from the original. MatchBackend retains exact route and correlation.
+- Retry does not accidentally route to a public server, a new reserved instance or a replacement match.
+- Studio Test and Team Test verify the documented JobId/PrivateServerId/ReservedServerId deviations; production routing checks are not inferred from Studio-only fields.
+- TeleportData with an Instance/reference/secret or forged MatchId never grants admission.
+- MemoryStoreQueue item read but not removed is delivered again after invisibility timeout; idempotency prevents duplicate cohort membership.
+- MemoryStoreQueue item expires before a worker runs; authoritative queue membership remains discoverable/recoverable.
+- Two workers race to process the same QueueEntryId/QueueGeneration; only one durable queue transition/cohort claim occurs.
+- NPC Animator created locally fails to replicate; server-created Animator/server-started track replicates to clients.
+- Repeated state snapshots do not call LoadAnimation repeatedly or create duplicate tracks.
+- Animation marker skipped, duplicated or delayed does not apply damage, change hitbox or complete an objective.
+- Atomic model receives new descendants after initial replication; client handles late arrival.
+- Player moves outside loaded area and GameplayPaused changes; custom UI responds without changing server match result/phase.
+
+## 18. Third-pass primary source references
+
+- [TeleportService API / TeleportInitFailed](https://create.roblox.com/docs/reference/engine/classes/TeleportService)
+- [Teleport between places](https://create.roblox.com/docs/projects/teleport)
+- [Teleport to private servers](https://create.roblox.com/docs/projects/teleport-private-servers)
+- [TeleportOptions API](https://create.roblox.com/docs/reference/engine/classes/TeleportOptions)
+- [MemoryStoreQueue API](https://create.roblox.com/docs/reference/engine/classes/MemoryStoreQueue)
+- [MemoryStore queue guide](https://create.roblox.com/docs/cloud-services/memory-stores/queue)
+- [Animator API](https://create.roblox.com/docs/reference/engine/classes/Animator)
+- [Animation API](https://create.roblox.com/docs/reference/engine/classes/Animation)
+- [Animation events](https://create.roblox.com/docs/animation/events)
+- [Instance streaming](https://create.roblox.com/docs/workspace/streaming)
+- [Streaming techniques](https://create.roblox.com/docs/workspace/streaming/techniques)
+- [StreamingIntegrityMode](https://create.roblox.com/docs/reference/engine/enums/StreamingIntegrityMode)
+- [DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)
+
+**Status:** This is a source-backed design and test clarification. Current live Studio place settings, source changes and runtime behavior still require independent verification.
