@@ -238,7 +238,7 @@ The latest open draft PR graph now includes parallel agent deliverables:
 | Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 287-row branch inventory and 14-item blocker register. Draft, not merged. |
 | Obsidian #146 | Agent 08 | 38 ahead / 1 behind main; 24 files | Performance diagnostics, objective/lobby indexing and operational instrumentation. Tests authored, not executed; no measured performance baseline. Queue service remains unintegrated. |
 | Obsidian #147 | Agent 05 | 1 ahead / 1 behind main; 1 file | Five-map objective parity and runtime gameplay contract. Explicitly a handoff proposal, not canon amendment or test authorization. |
-| Afterlife #92 | Agent 08 QA | 7 ahead / 54 behind current PR #69; 6 files | Earlier OD-070 focused test/document changes; superseded by newer PR #94 test update. |
+| Afterlife #92 | Agent 08 QA | CLOSED UNMERGED; 7 ahead / 54 behind current PR #69; 6 files | Earlier OD-070 focused test/document changes; closed 11:03 UTC and superseded by newer PR #94 test update. Branch preserved in inventory. |
 | Afterlife #93 | Agent 08 QA | 1 ahead / 30 behind current PR #69; 32 files | Vendored Apache-2.0 Lune compatibility runner; 84 tests, 44 passed, 38 failed, 2 blocked. More tests execute, but full gate remains NO-GO. |
 | Afterlife #94 | Agent 08 QA | 5 ahead / 26 behind current PR #69; 5 files | Adds explicit OD-070 two-player party result validation; latest run 52281388900: 39/83 passed, 26 failed, 18 blocked. Rebase and rerun. |
 
@@ -474,7 +474,7 @@ No Roblox Studio, live DataStore, TeleportService, MessagingService, multiplayer
 | Afterlife #74/#75 Agent 06 security | READY WITH CONDITIONS | Compile checks pass; stacked dependencies require rebase/review |
 | Afterlife #80 Agent 07 transfer | UNKNOWN | No current-head checks returned; transfer tuple remains unresolved |
 | Afterlife #81 Agent 06 composition security | UNKNOWN / STALE | No current-head checks returned; 32 ahead / 152 behind current PR #69 |
-| Afterlife #92 Agent 08 OD-070 QA | STALE / SUPERSEDED | Earlier OD-070 tests; 7 ahead / 54 behind current PR #69; PR #94 is the newer 1v1 test branch |
+| Afterlife #92 Agent 08 OD-070 QA | CLOSED / SUPERSEDED | Closed unmerged; earlier OD-070 tests; PR #94 is the newer 1v1 test branch |
 | Afterlife #93 Agent 08 Lune compatibility | EXPERIMENTAL / BLOCKED | Vendored Apache-2.0 Lune harness; 44/84 passed, 38 failed, 2 blocked; 30 behind current PR #69 |
 | Afterlife #94 Agent 08 OD-070 1v1 | READY WITH CONDITIONS / STALE | 1v1 result test included; 39/83 passed, 26 failed, 18 blocked; 26 behind current PR #69 |
 | Obsidian #141 Agent 02 canon reconstruction | READY WITH CONDITIONS | OD-070–OD-072 recorded owner-approved; 12 ahead / 1 behind main; canonical main sync pending |
@@ -582,7 +582,7 @@ Remaining uncertainties:
 - Agent 02's PR #141 is 12 commits ahead / 1 behind main and records OD-070–OD-072 owner-approved; canonical main synchronization remains pending.
 - Agent 01's PR #142 still contains the older 10:43 audit paragraph that says OD-070 is unsupported; it needs an update to reflect PR #141 and current PR #69 source reconciliation.
 - Current PR #69 head 1515dace has OD-070 source implementation; Luau/project validation and full QA are in progress. Latest completed runs are stale: PR #93's new harness run 52280745405 (44/84 pass, 38 fail, 2 blocked; 30 commits behind current PR #69) and PR #94 run 52281388900 (39/83 pass, 26 fail, 18 blocked; 26 commits behind).
-- PR #92 test changes are 7 commits ahead / 54 behind current PR #69; PR #94 is a newer 1v1 test branch but remains 26 commits behind. No completed QA result is current to PR #69 head.
+- PR #92 was closed unmerged and its branch remains preserved; PR #94 is the newer 1v1 test branch but remains 26 commits behind. No completed QA result is current to PR #69 head.
 - The source-authority direction between Afterlife and the Obsidian vault remains unresolved; canonical vault main still has the older source tree.
 - The nested vault corpus's intended role and provenance are not yet established.
 - Exact Phase B transfer schema remains outside Agent 03's authority.
