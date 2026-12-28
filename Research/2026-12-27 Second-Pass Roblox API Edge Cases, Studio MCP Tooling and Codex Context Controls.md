@@ -726,3 +726,75 @@ A registry row is not ready for integration if any required dependency has unkno
 - [Custom 3D assets](https://create.roblox.com/docs/art/modeling)
 
 **Status:** Research and design clarification only. No Roblox assets were uploaded, no experience permission was granted, no asset ID was changed, and no collision or render property was altered in Studio.
+
+## 21. Fifth-pass asset packaging, mesh export and animation publishing rules
+
+### 21.1 Imported assets start private and require moderation
+
+Current Roblox Assets documentation states that imported assets must pass moderation before users can see/interact with them in published games. The platform's general asset documentation says imported assets are private by default; audio/video have special privacy workflows. A successful import or an asset ID does not mean a published player can load the asset.
+
+- Wait for moderation status and confirm it on the exact asset record.
+- Check whether the asset was archived. Creator Hub states archived assets are no longer usable/visible in games, including the creator's own. Do not archive an asset still referenced by a live or pending release; first migrate every dependent source and place.
+- Keep an asset lifecycle state of Retired/Unused in the vault when removing an item from new content. Do not archive the Roblox asset as a routine way to retire an asset unless the dependency graph confirms no active experience relies on it.
+- Separate creator-side asset visibility, collaborator permissions, game permission and player runtime access. These are not interchangeable.
+
+### 21.2 Mesh export constraints — distinguish generic meshes from avatar items
+
+Roblox's current general modeling specification states:
+- Each individual general mesh cannot exceed 20,000 triangles. Avatar bodies/accessories have their own separate, generally more restrictive budgets; do not apply the generic 20,000-triangle figure to an avatar item as though it were its full approval limit.
+- Geometry must be watertight without exposed holes/backfaces, have non-zero thickness/volume, and avoid N-gons (quads where possible).
+- For rigged/skinned geometry, freeze bone/joint transforms (scale 1,1,1 and rotation 0,0,0), set the root joint at 0,0,0, limit vertex influences to four bones/joints and do not weight vertices to the Root joint.
+- One FBX mesh/model export can contain only one animation track. Multiple clips require separate exports per animation.
+
+AFTERLIFE modeling rule:
+1. Before creating an outfit or Threat body asset, classify the target representation: game-only Model/MeshPart, in-game accessory, or Marketplace avatar body/accessory. These use different specs, permission paths and budgets. Do not silently build a Marketplace avatar asset when the design calls for a game-only model, or vice versa.
+2. Keep the 20,000-triangle cap as a platform ceiling for each general Mesh, not a design target. Project-specific budgets still require device profiling and owner approval.
+3. Create separate mesh exports for each animation clip when using FBX mesh+animation export, and retain independent source/asset records for the geometry and animation assets.
+4. For characters/accessories requiring skinned/deformed geometry, verify the appropriate R15/avatar/rigging specifications and attachment/cage rules for that precise asset class. Do not assume a generic mesh export is an acceptable avatar item.
+
+### 21.3 Animation Editor save is not animation asset publishing
+
+Roblox Animation Editor has separate local Save and cloud Publish flows:
+- Save stores the work as a KeyframeSequence in ServerStorage and adds a reference to the rig's AnimSaves folder. It preserves editing progress; it is not the published asset that scripts should reference.
+- Export/Publish to Roblox creates the cloud animation asset and actual asset ID.
+- When the animation will be used in a group-owned game, choose that group in the Creator field during publication.
+- Record the final published asset ID, owner/group, rig type, moderation/permission status and source revision. A saved KeyframeSequence, local preview or named animation file is not a cloud animation ID.
+- If an animation is exported as part of an FBX mesh export, remember the one-track-per-export constraint above.
+
+### 21.4 Packages and embedded dependency versioning
+
+Roblox packages can be reused/versioned across places and projects, but:
+- a package containing Restricted child assets can exist even when the game does not have access to those children; those children will not be visible/audible at runtime until the game has permission;
+- ownership transfers are not supported by the package system, so choose the correct individual/group owner at creation time;
+- modifying package copies can disable AutoUpdate until the package is published/reverted;
+- PackageLink is required for package update behavior; deleting/moving it converts the copy to an ordinary model and loses package capabilities;
+- unfamiliar assets may contain malicious scripts. Save a recoverable checkpoint before inserting; inspect scripts and dependencies before use.
+
+AFTERLIFE rules:
+- Use packages for reusable authored map kits only when owner/group, child dependencies, update policy and version pinning are explicit.
+- Do not automatically accept a new package version into five maps without a reviewed diff and map regression test. Version-update drift may change collision, visuals, pivots, streaming groups or attachments without changing MapId.
+- If a local package copy is modified, report AutoUpdate state; do not assume it will inherit future source changes.
+- A package ID is not the same as each child asset's RobloxAssetId or design key. Maintain the dependency closure in the asset ledger.
+
+### 21.5 Additional asset pipeline regression tests
+
+- Import a new mesh/image/decal, verify it is pending moderation, and ensure the production ledger does not mark it usable until approved.
+- Archive a test asset that a development place references; verify it becomes unavailable, then ensure the ledger marks all dependencies blocked. Never perform this test on production asset dependencies.
+- General mesh with 20,001 triangles fails the generic export/import gate; avatar body/accessory is separately tested against its dedicated specification and lower applicable budgets.
+- Validate watertightness, backfaces, thickness, transform freeze, root joint, four-influence maximum and no Root-bone weights on rigged meshes.
+- FBX containing two animation tracks is rejected as a multi-clip export; separate clips import and publish as separate assets.
+- Save animation in Editor; prove it remains local ServerStorage/AnimSaves data and does not enter runtime registry until cloud Publish returns the actual asset ID.
+- Publish an animation for a group-owned game; check Creator field is the correct group and verify the target game's ability to load it.
+- Create a package with an unavailable Restricted child asset; verify game runtime permission closure rather than assuming package insertion is sufficient.
+- Update a package; inspect changed child instances and run all affected map collision/streaming/LOD tests before accepting.
+- Modify a package copy; verify AutoUpdate is disabled and record the explicit publish/revert action before expecting source updates.
+
+## 22. Fifth-pass primary sources
+
+- [Roblox Assets and moderation](https://create.roblox.com/docs/projects/assets)
+- [Animation Editor: save/export/publish](https://create.roblox.com/docs/animation/editor)
+- [General mesh specifications](https://create.roblox.com/docs/art/modeling/specifications)
+- [Roblox Packages and versioning](https://create.roblox.com/docs/projects/assets/packages)
+- [Roblox Asset Privacy](https://create.roblox.com/docs/projects/assets/privacy)
+
+**Status:** This is a platform-source clarification. No mesh or animation was imported, published or archived. No package was created or updated in Studio.
