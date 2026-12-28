@@ -92,3 +92,6 @@ RF_EXTRACTION_READY activates the perimeter extraction marker. Individual escape
 Greybox tests must measure region readability, route ambiguity, cue discrimination, lure false-positive rate, Bellman reposition time, attack telegraph comprehension, and extraction path survival. Exact map dimensions, attractions, spawn coordinates, route travel times, item quantities, ability range/duration/cooldown, animation timing, sound levels, assets and MapVersion remain TBD.
 
 **Status:** design-only. No map models, assets, manifest compiler, runtime ID registration or tests are present.
+
+## Owning Threat art bible
+[[Art/Threat Bibles/Bellman — Threat and Character Art Bible]] — character/prop identity, fair sound and mirror cue grammar, misdirection readability, animation, VFX/audio and Roblox production requirements.
