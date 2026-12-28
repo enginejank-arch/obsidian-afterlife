@@ -22,20 +22,22 @@ for index = 1, totalOperations do
 	local operationId = index
 	local lobbyId = if operationId % 2 == 0 then "QUEUE_B" else "QUEUE_A"
 	local key = if operationId % 2 == 0 then "B" else "A"
+	local queueLobbyId = lobbyId
+	local queueKey = key
 	task.spawn(function()
-		local result, reason = service:_withLobbyQueue(lobbyId, function(recordKey)
-			assert(recordKey == "L_" .. lobbyId, "Queue key mismatch")
-			perKeyActive[key] += 1
+		local result, reason = service:_withLobbyQueue(queueLobbyId, function(recordKey)
+			assert(recordKey == "L_" .. queueLobbyId, "Queue key mismatch")
+			perKeyActive[queueKey] += 1
 			globalActive += 1
-			perKeyMaximum[key] = math.max(perKeyMaximum[key], perKeyActive[key])
+			perKeyMaximum[queueKey] = math.max(perKeyMaximum[queueKey], perKeyActive[queueKey])
 			globalMaximum = math.max(globalMaximum, globalActive)
 			task.wait(0.01)
-			perKeyActive[key] -= 1
+			perKeyActive[queueKey] -= 1
 			globalActive -= 1
 			return operationId, nil
 		end)
 		assert(result == operationId and reason == nil, "Queued operation result was not preserved")
-		perKeyCompleted[key] += 1
+		perKeyCompleted[queueKey] += 1
 		totalCompleted += 1
 	end)
 end
