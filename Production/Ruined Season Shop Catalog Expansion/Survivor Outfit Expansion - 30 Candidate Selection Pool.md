@@ -46,6 +46,11 @@
 | RS-SURV-018 | Abandoned Camp Outfit | REVISE |
 | RS-SURV-019 | Night-Route Hoodie | REVISE |
 | RS-SURV-020 | Utility Lineworker | REVISE |
+| RS-SURV-021 | Transit Maintenance Layer | REVISE |
+| RS-SURV-022 | Storm Shelter Volunteer | REVISE |
+| RS-SURV-023 | Rural Supply Runner | REVISE |
+| RS-SURV-024 | Power Station Attendant | REVISE |
+| RS-SURV-025 | Overnight Caretaker | REVISE |
 
 **Interpretation:** These fifteen concepts are not rejected. The owner wants their designs reworked before deciding whether to keep them in the final assortment. Revised visual directions and names must be presented for another decision.
 
@@ -78,11 +83,11 @@
 | RS-SURV-018 | Abandoned Camp Outfit | Faded flannel, worn undershirt and patched outdoor trousers. | REVISE |
 | RS-SURV-019 | Night-Route Hoodie | Heavy charcoal hoodie, layered shirt and understated reflective piping. | REVISE |
 | RS-SURV-020 | Utility Lineworker | Work jacket, simple belt detailing and insulated-glove styling; no electrical resistance. | REVISE |
-| RS-SURV-021 | Emergency Shelter Volunteer | Plain layered clothing, rolled sleeves and a small fabric volunteer patch. | UNDECIDED |
-| RS-SURV-022 | Quarry Hauler | Dust-coated workwear, canvas apron panel and sturdy boot styling. | UNDECIDED |
-| RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | UNDECIDED |
-| RS-SURV-024 | Signal Hill Operator | Weatherproof vest over a long-sleeve base layer, antenna-map motif kept on fabric. | UNDECIDED |
-| RS-SURV-025 | Boardwalk Custodian | Faded maintenance shirt, work trousers and old fairground staff badge. | UNDECIDED |
+| RS-SURV-021 | Emergency Shelter Volunteer | Plain layered clothing, rolled sleeves and a small fabric volunteer patch. | REVISE |
+| RS-SURV-022 | Quarry Hauler | Dust-coated workwear, canvas apron panel and sturdy boot styling. | REVISE |
+| RS-SURV-023 | Backcountry Medic | Field jacket, compact medical-pouch styling and subdued red accents; no healing bonus. | REVISE |
+| RS-SURV-024 | Signal Hill Operator | Weatherproof vest over a long-sleeve base layer, antenna-map motif kept on fabric. | REVISE |
+| RS-SURV-025 | Boardwalk Custodian | Faded maintenance shirt, work trousers and old fairground staff badge. | REVISE |
 | RS-SURV-026 | Ashfall Drifter | Dust-grey layered coat, scarf-like collar and ash-weathered fabric. | UNDECIDED |
 | RS-SURV-027 | River Survey Crew | Waterproof bib-overall styling, rolled cuffs and muted river-blue accents. | UNDECIDED |
 | RS-SURV-028 | Timber Crew Flannel | Heavy checked overshirt, worn denim and practical work gloves. | UNDECIDED |
@@ -91,8 +96,8 @@
 
 ## Current review progress
 
-- RS-SURV-001–020: REVISE (20)
-- RS-SURV-021–030: UNDECIDED (10)
+- RS-SURV-001–025: REVISE (25)
+- RS-SURV-026–030: UNDECIDED (5)
 - No Survivor outfit is approved for sale.
 
 ## Production gates before any item can become a SKU
