@@ -153,6 +153,106 @@ shelterZones:
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
+interactions:
+  - interactionId: INT_CR_WATER_PUMP
+    actionType: Repair
+    objectiveId: CR_RESTORE_WATER_PUMP
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_CR_FIREBREAK
+    actionType: Repair
+    objectiveId: CR_ESTABLISH_FIREBREAK
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_CR_RIDGE_ROUTE
+    actionType: Repair
+    objectiveId: CR_CLEAR_RIDGE_ROUTE
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_CR_EVAC_SIGNAL
+    actionType: Interact
+    objectiveId: CR_SIGNAL_EVACUATION
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [FinalObjective]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_CR_RESCUE_CAMPERS
+    actionType: Interact
+    objectiveId: CR_RESCUE_CAMPERS
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+  - interactionId: INT_CR_LOOKOUT_BEACON
+    actionType: Interact
+    objectiveId: CR_ACTIVATE_LOOKOUT_BEACON
+    progressDelta: TBD_SERVER_CATALOG
+    allowedRoles: [Survivor]
+    allowedPhases: [Active, Escalation]
+    requiredItems: TBD_ITEM_RULE
+    range: TBD_SERVER_RANGE
+    lineOfSight: REQUIRED
+    cooldown: TBD_SERVER_COOLDOWN
+
+objectivePoints:
+  - pointId: INT_CR_WATER_PUMP
+    objectiveId: CR_RESTORE_WATER_PUMP
+    regionId: CR_WATER_TANK_CREEK
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_CR_FIREBREAK
+    objectiveId: CR_ESTABLISH_FIREBREAK
+    regionId: CR_NORTH_FIREBREAK
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_CR_RIDGE_ROUTE
+    objectiveId: CR_CLEAR_RIDGE_ROUTE
+    regionId: CR_RIDGE_ROAD
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_CR_EVAC_SIGNAL
+    objectiveId: CR_SIGNAL_EVACUATION
+    regionId: CR_EVAC_STAGING
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_CR_RESCUE_CAMPERS
+    objectiveId: CR_RESCUE_CAMPERS
+    regionId: CR_CAMPGROUND_SHELTER
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+  - pointId: INT_CR_LOOKOUT_BEACON
+    objectiveId: CR_ACTIVATE_LOOKOUT_BEACON
+    regionId: CR_LOOKOUT
+    worldInstanceId: TBD_AUTHORED_PART
+    promptEnabled: false
+    progressDelta: TBD_SERVER_CATALOG
+
 extraction:
   markerId: CR_EXTRACTION_MARKER_01
   regionId: CR_EVAC_STAGING
