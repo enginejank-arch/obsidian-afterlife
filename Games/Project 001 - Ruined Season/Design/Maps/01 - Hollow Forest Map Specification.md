@@ -128,3 +128,18 @@ The complete map-specific gameplay loops, mechanics, controller counterplay, HUD
 
 
 **Current platform research:** [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] — streaming-aware interaction, server physics ownership, network reliability and accessibility requirements apply to this map.
+
+
+## Eleven-marker Survivor spawn contract — research update
+
+The supported V1 roster is one human controller plus up to eleven Survivors. Each production map therefore requires **exactly eleven unique Survivor spawn markers**; two opening candidates are not a complete production spawn set.
+
+**Proposed code-branch marker namespace:** `HF_SURVIVOR_SPAWN_01` through `HF_SURVIVOR_SPAWN_11`.
+
+**Legacy design candidate IDs:** `HF_SURVIVOR_SPAWN_EDGE_A` and `HF_SURVIVOR_SPAWN_EDGE_B`. A versioned migration may map these to `HF_SURVIVOR_SPAWN_01` and `HF_SURVIVOR_SPAWN_02` respectively, but this alias mapping is provisional until the manifest/authoring contract is approved. Do not silently delete or rename stable IDs.
+
+The current Studio prototype places all eleven spawn markers within the first region using a shared offset ring. This is an authoring placeholder, not approved final geometry. Validate every spawn's floor support, collision clearance, pairwise separation, camera/orientation, opening protection and egress route in Studio. Test all eleven positions in 1v1, then all eleven simultaneously at maximum roster.
+
+The current MapLoader branch sorts markers by name and assigns the first Survivor to `_01`; the other ten positions are not exercised by minimum-roster runtime selection. Production spawn selection must use a server-generated, reproducible per-match spawn plan: choose one of eleven for a single Survivor and N unique positions for N Survivors. Never trust a client-selected marker. Record the plan so a failed spawn can be reproduced.
+
+Research authority: [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
