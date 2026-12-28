@@ -221,3 +221,19 @@ Earlier 5–9 and 8–12 match proposals remain unapproved historical alternativ
 ## Final owner-decision state — 27 December 2026
 
 The earlier statements in this research continuation that OD-060/OD-061/OD-062 were pending are historical snapshots and are superseded. The current owner register records **0 Pending / 64 Approved / 0 Rejected**. OD-060 approves a two-player 1+1 start floor and scale-up; OD-061 approves the adapted Ruined Season Art Direction Bible; OD-062 approves the split between reusable material standards and Ruined Season-specific mapping. Exact scaling parameters and implementation work remain outstanding. No approval implies runtime completion or playtest authorization.
+
+
+## 2026-12-27 follow-up — five-map audio and implementation-branch reconciliation
+
+A static comparison was completed between the game's current default branch and `implementation/five-map-runtime-registration`, then cross-referenced against all five map specifications, all five map manifests, the Threat art bibles, objective service and hazard/effect catalogs.
+
+Key correction to project status reporting:
+- The current game `main` MapLoader still recognizes only ForgottenValley and HollowForest.
+- A separate feature branch contains five-map MapCatalog, loader, monster/disaster controllers, effect catalogs and MapHazardService. This is partial source work, not a merged or Studio-verified runtime.
+- All five entries in that branch's MapCatalog remain RuntimeReady=false with version fields TBD; its loader fails closed on that status. The five YAML manifests are design-only and complete map templates are not yet verified.
+- Ability IDs in authored manifests do not yet have a complete explicit mapping to the source effect catalogs. Warden, Bellman, Breaker, Tempest and Wildfire each have specific mismatches or unimplemented abilities.
+- ObjectiveService.ObjectiveChanged and MapHazardService.HazardChanged are server-internal BindableEvents. Current event copies lack stable revisions/EventIds; hazard clear events omit the transition reason. A sanitized, recipient-aware audio bridge is still required.
+
+The detailed findings and five per-map cue ledgers are in [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]]. The audio design bible, Codex audio prompt, five map specifications, five Threat bibles, map portfolio, MapLoader API contract and five-map implementation backlog now cross-reference that document.
+
+This was a documentary/static-source pass. No Roblox Studio was connected or executed; no map templates, client UI, audio assets, imported IDs, audio wiring, runtime tests, listening QA, merge or deployment were performed.
