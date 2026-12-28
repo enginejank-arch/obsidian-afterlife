@@ -234,3 +234,10 @@ The Studio QA matrix now includes network simulation (50–150 ms each direction
 See [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]].
 
 Add test cases for camera replacement/respawn restoration, reduced-motion camera behavior, Animator replication on player and NPC rigs, repeated track-load detection, marker cancellation on interruption, overlapping critical audio duck leases, voice-pool limits, missing/private audio assets, muted/mono caption parity, slow/failed preload, translator failure and Largest PreferredTextSize/long-string layout.
+
+
+## Domain event, notification ordering and audience QA follow-on — 27 December 2026
+
+See [[2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]] and [[../API Contracts/Match Event and Presentation Delivery - API Contract]].
+
+Add tests for commit-only event creation, EventId/fingerprint replay, changed-payload conflict, required consumer outbox retry, ObjectiveChanged/PhaseChanged schema gaps, event reducer ordering after a yielding downstream renderer, concurrent server producers, remote/property replication reordering, disconnect/reconnect without transient cue replay, no-handler queue pressure, UnreliableRemoteEvent loss/reorder/oversize, server audience matrix, MessagingService missed wake-up recovery and GetServerTimeNow deadline tampering. Verify the exact client recipient projection in two or more Studio clients.
