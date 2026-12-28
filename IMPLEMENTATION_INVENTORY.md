@@ -6,6 +6,29 @@
 **Derived executable repository:** `enginejank-arch/Afterlife`; subordinate to the canonical vault.
 **Evidence rule:** all PRs below were open and draft at the inspected snapshot. Mergeability is a GitHub snapshot, not proof of semantic correctness or successful tests.
 
+## Active launch issue register
+
+### Canonical Obsidian
+
+| Issue | Responsibility | Current evidence / dependency | Status |
+|---|---|---|---|
+| [#94](https://github.com/enginejank-arch/obsidian-afterlife/issues/94) | OD-065/066 group-integrity matchmaking umbrella | Draft PR #93 supplies allocator/composite V2 foundations; PR #102 supplies party groups and queue primitives | Open; integration required |
+| [#95](https://github.com/enginejank-arch/obsidian-afterlife/issues/95) | Durable cross-server queue, atomic reservations and dispatch outbox | PR #102 has Q_GLOBAL repository primitives; no MatchmakingQueueService worker is wired; PR #93 has allocator/composite transfer pieces | Open; operational orchestration missing |
+| [#96](https://github.com/enginejank-arch/obsidian-afterlife/issues/96) | MatchPlace runtime composition and admission | Canonical bootstrap does not compose MatchRuntimeService/MatchService/RoleService/MapLoader/ObjectiveService; derived ports are not canonical | Open; critical launch blocker |
+| [#105](https://github.com/enginejank-arch/obsidian-afterlife/issues/105) | Integrated V1 launch gate and complete player journey | Five maps, lobby routing, gameplay, results/returns and complete shop; derived stack reports 28/40 structural modules, 12 missing | Open; release gate |
+| [#110](https://github.com/enginejank-arch/obsidian-afterlife/issues/110) | Provision verified Codex/Roblox test environment | Codex checkout, pinned toolchain, Studio, staging place IDs, multi-client/multiserver and service access | Open; external environment blocker |
+| [#113](https://github.com/enginejank-arch/obsidian-afterlife/issues/113) | Reconcile MultiplayerConfig field names across #90/#102 | Contract PR #114; source alignment PRs #115/#116; candidate schemas align but stacks remain separate | Open; integration/verification pending |
+
+### Derived Afterlife
+
+| Issue | Responsibility | Related implementation | Authority |
+|---|---|---|---|
+| [#3](https://github.com/enginejank-arch/Afterlife/issues/3) | Five-map lobby, party integrity and matchmaking | PRs #10, #14–#16, #20–#22; canonical dependencies #94/#95 | Derived export only |
+| [#4](https://github.com/enginejank-arch/Afterlife/issues/4) | Shop, catalog and durable purchase ownership | PRs #5/#7/#10/#23; store agent owns internals; canonical gate #105/#104 | Derived export only |
+| [#11](https://github.com/enginejank-arch/Afterlife/issues/11) | Production lobby client/navigation | PRs #12/#13/#20/#22; canonical lobby/MapId contracts #111 | Derived export only |
+
+Issue #79 is a vault corpus/organization audit, not a V1 gameplay launch issue; preserve its work separately without folding it into the release gate.
+
 ## Canonical Obsidian implementation PRs
 
 | PR | Branch | Head SHA | Base ref @ SHA | Changed files | GitHub state | Workstream / dependency | Next action |
@@ -13,10 +36,10 @@
 | [#90](https://github.com/enginejank-arch/obsidian-afterlife/pull/90) | `owner/od-065-lobby-match-population-2026-12-27` | `573112908826f5f5eb7a8a27bbf2f1aa5d99588c` | `main` @ `af733d688487c192bb5cc398520d95bec2df9e63` | 13 | Dirty/conflicting | Lobby capacity and match population | Reconcile patch against current main; do not merge as-is |
 | [#91](https://github.com/enginejank-arch/obsidian-afterlife/pull/91) | `feat/od-067-party-matchmaking-continuity-2026-12-27` | `f3d399cdc72159e2b61c0acd9a66b78fd9c0c8b5` | `owner/od-065-lobby-match-population-2026-12-27` @ `573112908826f5f5eb7a8a27bbf2f1aa5d99588c` | 18 | Clean, stacked | Party/continuity contract; depends on #90 | Preserve stack; reconcile OD-070 before implementation |
 | [#92](https://github.com/enginejank-arch/obsidian-afterlife/pull/92) | `feat/od-069-unified-lobby-matchmaking-2026-12-27` | `3f361ed4b4a3b43fb8511d399379551eae468bf3` | `feat/od-067-party-matchmaking-continuity-2026-12-27` @ `f3d399cdc72159e2b61c0acd9a66b78fd9c0c8b5` | 18 | Clean, stacked; proposal unapproved | OD-069 unified population-first proposal | Do not merge or implement OD-069 without approval |
-| [#93](https://github.com/enginejank-arch/obsidian-afterlife/pull/93) | `feat/ruined-season-group-integrity-matchmaking` | `fade6fd16d0b1def6ad9e35e5575722f51a1a1ca` | `main` @ `af733d688487c192bb5cc398520d95bec2df9e63` | 31 | Dirty/conflicting | Durable queue, group integrity and capacity | Reconcile against #90/#91 and current main; inspect every changed file |
+| [#93](https://github.com/enginejank-arch/obsidian-afterlife/pull/93) | `feat/ruined-season-group-integrity-matchmaking` | `fade6fd16d0b1def6ad9e35e5575722f51a1a1ca` | `main` @ `af733d688487c192bb5cc398520d95bec2df9e63` | 31 | Dirty/conflicting | MatchmakingAllocator, CompositeMatchTransfer V2, MatchCoordinator, MatchRecordRepository V2, MatchArrivalService; whole-lobby queue adapter; overlaps #102 | Preserve V2/allocator source; adapt to PartyService groups and Q_GLOBAL; do not merge wholesale |
 | [#99](https://github.com/enginejank-arch/obsidian-afterlife/pull/99) | `feature/ruined-season-five-map-runtime-foundation-rebased` | `6c7dc6de9aaaf84be6e463f310f701a4d431148c` | `main` @ `b4d77e6108904add0b414058196cacb7f40bceb6` | 19 | Dirty/conflicting | Five-map catalog, manifests, compiler, MapLoader | Compare with #102 and current map contracts; preserve provenance |
 | [#101](https://github.com/enginejank-arch/obsidian-afterlife/pull/101) | `feature/five-map-gameplay-runtime-wave-01` | `e262c0a91728fb70111cc01df0d7b2672aa7f4d8` | `feature/ruined-season-five-map-runtime-foundation-rebased` @ `6c7dc6de9aaaf84be6e463f310f701a4d431148c` | 11 | Clean, stacked | Greybox templates, threat rigs/controllers, hazards/interactions/escape | Review after #99 reconciliation; prototype-only until Studio acceptance |
-| [#102](https://github.com/enginejank-arch/obsidian-afterlife/pull/102) | `codex/rs-od065-canonical-source-sync-v3` | `ab4cd3fa9b621a6d60a4c86bbfa2a12ba9971133` | `main` @ `899e85c5f43f64d26cc081be4f7243d2ef23fe6a` | 36 | Dirty/conflicting | Matchmaking/shop source synchronization; overlaps #99 and other streams | Three-way reconcile against current main and preserve store ownership |
+| [#102](https://github.com/enginejank-arch/obsidian-afterlife/pull/102) | `codex/rs-od065-canonical-source-sync-v3` | `ab4cd3fa9b621a6d60a4c86bbfa2a12ba9971133` | `main` @ `899e85c5f43f64d26cc081be4f7243d2ef23fe6a` | 36 | Dirty/conflicting | PartyService, Q_GLOBAL queue repository, MatchmakingPolicy, five-map identity and store source sync; no MatchmakingQueueService worker or composite V2 integration | Reconcile with #93 allocator/transfer V2 and #99 maps; preserve store ownership; do not merge wholesale |
 | [#103](https://github.com/enginejank-arch/obsidian-afterlife/pull/103) | `feat/ruined-season-gameplay-transactions-foundation` | `2fdfe1c645910024a07e850f8fec329f7d275f2e` | `main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c` | 6 | Clean | Inventory/resource/crafting/shelter/trusted interaction foundation | Review service contracts and tests; compose only through MatchPlace owner |
 | [#104](https://github.com/enginejank-arch/obsidian-afterlife/pull/104) | `codex/rs-full-launch-catalog-gate` | `09b900bd8aa7c7f3593b2ed4c64d82761a77288f` | `main` @ `eb33f5373e7b9e23028d047360cb366ffe0a5bdd` | 1 | Clean; stale base | Complete V1 launch catalog release gate | Rebase only if needed; preserve designated store-agent ownership |
 | [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) | `codex/ruined-season-project-harness` | `self-updating; see live PR #106 head` | `main` @ `4708b13408afeca81df7b5400bbcb4c058093a0c` | 21 | Clean; CI passed | Codex harness, project docs, eight skills, structural validation | Review/merge independently when ready |

@@ -4,9 +4,9 @@ This is an execution index, not a new product specification. Sequence is depende
 
 ## Phase 0 — reconcile and protect
 
-- Re-read current owner register, source contracts, issue #105 and child issues/PRs.
+- Re-read current owner register, source contracts, launch issues #94–#96/#105 and #110/#113, and child PR stacks #93/#99/#102.
 - Inventory branch ancestry, changed files, mergeability, CI and tests.
-- Resolve conflicting source stacks without merging or dropping history.
+- Reconcile the overlapping #93/#102 allocator/queue/composite-transfer stacks without merging or dropping history; preserve PartyService group semantics and V1 transfer compatibility.
 - Preserve current owner instruction that party membership does not disqualify a Threat candidate; reconcile older OD-067 language before touching role allocation.
 - Exit: current-main baseline, dependency graph, ownership and unresolved-decision ledger recorded.
 
@@ -17,13 +17,13 @@ This is an execution index, not a new product specification. Sequence is depende
 
 ## Phase 2 — shared foundations
 
-- Stabilize capacity/role/group contracts, resolve MultiplayerConfig schema conflict #113, profile lease fencing, durable queue records, atomic group reservation, transfer correlation, map registry and versioned MatchContext.
+- Stabilize capacity/role/group contracts; integrate PR #93 MatchmakingAllocator/CompositeMatchTransfer V2 with PR #102 PartyService/Q_GLOBAL MatchmakingQueueRepository/MatchmakingPolicy; implement MatchmakingQueueService worker/outbox; resolve config issue #113; preserve profile lease fencing, exact MapId and versioned MatchContext.
 - Depends on Phase 0 contract reconciliation.
 - Exit: policy and repository tests cover races, retries, duplicates and compatibility.
 
 ## Phase 3 — MatchPlace composition
 
-- Compose required services in dependency order; subscribe to roster completion before arrival starts; require complete roster/profile/map/objective/controller readiness.
+- Integrate composite MatchArrivalService V2 and compose required services in dependency order; subscribe to roster completion before arrival starts; require complete roster/profile/map/objective/controller readiness.
 - Preserve MatchArrivalService as admission gate and MatchBackend as transfer facade.
 - Exit: bootstrap/order/race tests and reserved-server verification pass.
 
