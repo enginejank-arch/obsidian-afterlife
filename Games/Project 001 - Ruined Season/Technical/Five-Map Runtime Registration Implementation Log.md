@@ -256,3 +256,10 @@ This hardening prevents a map from entering a match with a required objective th
 - MapLoader compares the authored template MapVersion against the canonical catalog MapVersion. Loaded map context and match snapshots carry the version bundle.
 
 This closes a fail-open gap where a map could be admitted merely because its ID was recognized. Identity is not readiness. No map has been marked RuntimeReady, and no version/TBD values were fabricated.
+
+
+## Integration stack warning — 27 December 2026
+
+PR #14 is still based directly on `main`. The active matchmaking/shop branch for PR #10 is `codex/rs-od065-queue-shop-integration-v3`, and the lobby-client branch for PR #13 is `codex/rs-production-lobby-client-runtime`. GitHub compare reports the five-map MatchPlace branch as diverged from both (99 commits ahead / 194 behind PR #10 head; 99 ahead / 211 behind PR #13 head at the current check).
+
+The PR #10 MapCatalog contains the runtime-readiness/version-bundle contract. The MatchPlace branch has now added compatible readiness/version API names and keeps all five maps unready, but this does not resolve the broader source divergence. Do not merge PR #14 directly over these branches. Reconcile/stack the implementation on the latest shop/matchmaking base and preserve the lobby client work before integration.
