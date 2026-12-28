@@ -147,3 +147,5 @@ Current asset work must now pass [[Research/2026-12-27 Second-Pass Roblox API Ed
 - [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]] — platform and project research cross-check.
 
 These entries are present on the progression/economy feature branch. Merge/integration into the default main branch is a separate repository operation; do not infer that main or a local Obsidian checkout has updated until that branch integration/sync is verified.
+
+- [[Architecture/Ruined Season Progression and Salvage Integration Crosswalk - Existing Project Authority]] — explains how the new features fit the existing Project 001 service, persistence, match result, inventory, monetization and UI contracts.
