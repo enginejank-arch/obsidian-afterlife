@@ -461,3 +461,41 @@ GameAnalytics' 2026 report covers 500+ Roblox titles with at least 1M monthly ac
 These are not new-game targets and not Ruined Season results. The report's sample is deliberately restricted to large established games; compare Ruined Season primarily against its own mature cohorts and Creator Hub's eligible similar-experience benchmarks.
 
 Source: https://www.gameanalytics.com/reports/2026-roblox-report
+
+
+## 2026-12-27 addendum — progression, quests and earned-currency measurement
+
+This addendum connects the new Salvage/XP/quest/prestige systems to the existing retention measurement plan. It does not claim that these systems improve retention; all effects remain hypotheses until mature cohorts are observed.
+
+### Required event and cohort dimensions
+
+Add the following product events to the event schema:
+- QuestBoardViewed, DailyQuestProgressed, DailyQuestCompleted, WeeklyQuestProgressed, WeeklyBoardCompleted, ThreatSpecialistMilestoneCompleted.
+- SalvageSourceGranted, SalvageSinkCommitted, SalvageBalanceSnapshot, CosmeticAcquiredWithSalvage, CosmeticAcquiredWithRobux.
+- MatchXPGranted, CareerLevelIncreased, PrestigeAvailableViewed, PrestigeConfirmed, PrestigeCompleted, CareerMilestoneUnlocked.
+- CosmeticCopyReserved, CosmeticCopyConsumedOnDeath, CosmeticCopyReturnedAfterEscape, CosmeticCopyTransferred, CosmeticCopyRecovered.
+
+Every event should include a stable event/schema version, server timestamp, user cohort ID where allowed, transaction/MatchId/QuestId/CosmeticId references as applicable, role, map, platform/device, new-vs-returning cohort and party/solo dimensions where privacy rules permit. Avoid raw chat, voice or unnecessary personal data.
+
+### Measures
+
+Measure:
+- Daily quest board view → first progress → completion → reward credited funnel.
+- Weekly objective selection and completion distribution; which objectives are skipped.
+- Threat specialist progress distribution and completion time; compare against actual role assignments.
+- Salvage by source, sinks by SKU/category, earned balance distribution, spend velocity, time-to-first-purchase and time-between-copy acquisitions.
+- Salvage purchase route versus Robux route by SKU/category, while keeping each route and actual Robux paid distinct.
+- XP per valid match by role/map/party/device, level-up frequency, time-to-Level 25/50/75/100, first-prestige time, prestige adoption and share of players who continue above 100 without prestiging.
+- Cosmetic-copy loss rate by death, return rate after survival/escape, duplicate-copy storage, trades/gifts and post-loss repurchase behaviour.
+- D1/D7/D30 first-play cohort return and play days for players who view/complete quests, players who purchase with Salvage, players who purchase with Robux, and players who prestige.
+
+### Interpretation guardrails
+
+- Quest completion is an engagement diagnostic, not a retention result.
+- Do not compare quest completers with non-completers as if the quest caused retention; high-intent players are more likely to complete quests. Use cohort/time controls or a properly designed experiment.
+- Do not target higher session minutes at the expense of player satisfaction. Salvage time grants are intentionally capped and only accrue in active match roles, not idle lobby time.
+- Do not require daily login streaks to receive core progression rewards.
+- Report mature cohort sample size and uncertainty. D7/D30 results must not be declared before cohorts mature.
+- Segment Threat/Suvivor outcomes; aggregate metrics can hide queue-role assignment and asymmetric match fairness effects.
+
+For the detailed economy and reward policy, see [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] and [[Research/2026-12-27 Ruined Season Progression, Soft Currency and Quest Systems Research Delta]].
