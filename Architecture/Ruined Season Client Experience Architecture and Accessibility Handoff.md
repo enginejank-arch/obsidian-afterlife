@@ -61,3 +61,22 @@ The brief distinguishes extraction readiness from individual escape and PlanDura
 V1 recommendation: native TextChatService for all player-to-player chat; no custom radio text, DMs, editable signs or rapid back-and-forth communication. Fixed server-validated pings provide voice-independent cooperation. Preserve Roblox block/report/mute controls. Any future editable text must use TextService filtering and at least one-minute per-player rate limit, with no replies.
 
 Complete Content Ratings Questionnaire only after final assets/content exist. Horror remains atmospheric with no required strobing/headphones and accessible cue equivalents. See Design/Client/CommunicationAndSafety.md. No implementation exists.
+
+
+---
+
+## Source-tree truth correction and MatchPlace remote/client audit — 2026-12-27
+
+The earlier note that both Rojo mappings were server-only and that no `src/client` existed is superseded by a current branch audit of `enginejank-arch/Afterlife/codex/rs-enforce-five-map-runtime-readiness`.
+
+- Lobby `default.project.json` maps `src/client`; the directory currently contains only `ShopController.client.lua`.
+- MatchPlace `match.project.json` maps only server services and `MatchPlaceBootstrap.server.lua`; no StarterPlayerScripts/client/shared mapping is present.
+- `src/shared` is absent on that branch.
+- WaitingRoomServer creates LobbyRequest and LobbyNotification only. MatchIntent, MatchSnapshot, MatchNotification and MatchStatus requests remain proposed, not source remotes.
+- No MatchPlace ClientBootstrap, MatchHUD, ObjectiveBoard, Threat controls, role reveal, inventory/crafting/shelter controllers, results/reward/return UI or InputRouter exist in reviewed source.
+
+The correct status is: **limited lobby client source exists; the MatchPlace client experience remains design-only**. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] and [[Architecture/2026-12-26 P1 Client Remote Protocol Exact Envelope and Screen State Reconciliation]].
+
+The current implementation branch contains server-side queue admission primitives but not a composed global matchmaker/dispatch worker. Do not present queue tickets or lobby notifications as proof that a match is allocated or that the Match HUD can safely activate.
+
+No client source, match remotes, visual assets or runtime tests were created by this audit.
