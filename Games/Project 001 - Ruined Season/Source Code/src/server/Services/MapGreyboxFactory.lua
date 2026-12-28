@@ -5,6 +5,7 @@
 
 local MapCatalog = require(script.Parent.MapCatalog)
 local MapManifestCatalog = require(script.Parent.MapManifestCatalog)
+local RunService = game:GetService("RunService")
 
 local MapGreyboxFactory = {}
 
@@ -114,6 +115,7 @@ local function buildIdentityGeometry(model: Model, mapId: string, palette: any)
 end
 
 function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
+	if not RunService:IsStudio() then return nil, "StudioOnly" end
 	local definition = MapCatalog.Get(mapId)
 	local manifest = MapManifestCatalog.Get(mapId)
 	if definition == nil or manifest == nil then return nil, "InvalidMap" end
