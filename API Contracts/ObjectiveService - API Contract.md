@@ -559,3 +559,10 @@ Required contract alignment:
 - Emit immutable objective/escape evidence into the result builder; no client-originated event is sufficient proof.
 
 The trusted adapter, individual escape module and durable result integration are not present in current source. See [[2026-12-26 P0-J Profile Reward Objective Map and Lobby Source Drift Audit]].
+
+
+## Domain event production and consumer contract — proposed follow-on
+
+See [[Match Event and Presentation Delivery - API Contract]] and [[../Research/2026-12-27 Ruined Season Gameplay-to-Presentation Event Contract Deep Research]].
+
+ObjectiveService is the authority for objective aggregate changes and for consuming only allowlisted, committed source events. ObjectiveStateChanged must be produced only after its objective state/revision commits. IngestDomainEvent accepts stable EventId plus canonical fingerprint; exact replay returns AlreadyApplied, changed payload returns Conflict, and Pending/Unavailable never advances progress. Event delivery identity is not an InteractionId or OperationId. The current ObjectiveChanged BindableEvent has no EventId/DomainRevision/MapVersion and remains an internal signal, not the proposed client protocol.
