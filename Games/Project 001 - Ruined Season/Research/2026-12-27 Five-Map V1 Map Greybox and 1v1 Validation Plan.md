@@ -135,3 +135,22 @@ For each valid spawn candidate pair and each map, record:
 - whether each map's core mechanic changes player choices rather than merely changing VFX or environment art.
 
 A map variant is not approved for V1 simply because it is visually distinct. It must preserve stable objective IDs, protected volumes, deterministic fallback sources, complete solo paths, extraction routes and the map's signature spatial identity. Keep V1 layouts authored and stable until their baseline is validated.
+
+
+## 5. Spawn distribution, topology and physical traversal research extension
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]].
+
+| New test | Scenario | Pass condition |
+|---|---|---|
+| 11-marker contract | Validate each map template and manifest | Exactly eleven unique direct Survivor spawn BaseParts and matching stable IDs |
+| 1v1 spawn rotation | Run repeated 1-Survivor matches on the same map/version | Server-owned reproducible spawn plan exercises every approved candidate over the test set; no client choice; no always-`01` bias |
+| Spawn pair sweep | Test each of 11 Survivor positions vs the map's valid embodied Threat start or Environmental Controller opening window | No immediate unavoidable attack, hazard, trap, direct attack lane or inaccessible first objective |
+| Full roster spawn | Place all eleven Survivors simultaneously | No overlapping character footprints, unsafe ground, blocked camera or opening exit congestion |
+| Abstract vs physical route | Compare route-edge graph, Studio navmesh and actual character traversal | Every required edge physically connects; doors, stairs, ramps, bridges and gaps are usable |
+| Route-state matrix | Traverse required paths after each legal ability/hazard state | At least one physical required path and one escape approach remain |
+| Interaction exposure | Repeat task interactions from legal controller positions | No single position can permanently camp every approach; measured exposure is recorded |
+| Dynamic obstacle recovery | Test gates, rides, freight, flood and fireline changes | Route state and collision agree; a closed path is recoverable and alternates remain usable |
+| Navigation streaming | Stream region out/in then revisit routes and objective markers | No stale route/marker, blocked-path desync or interaction reset |
+
+The generator's eleven spawn offsets are provisional layout, not evidence of spacing or safe egress. Test the full group in Studio on each map. No measurements are considered passing until recorded against MapVersion, geometry revision, input, platform and roster.
