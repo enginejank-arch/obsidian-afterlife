@@ -248,3 +248,22 @@ For Animation assets, record separate editor and cloud states:
 - One FBX mesh/model export can carry only one animation track. Multiple clips require separate exports and individual asset records.
 
 For Packages, record package owner, version, AutoUpdate state, PackageLink, source package ID, child asset dependencies and whether the local copy has been modified (which disables AutoUpdate). Any package update requires a reviewed child diff and affected-map regression tests.
+
+## Delivery route and version provenance fields
+
+For every asset record, add:
+- upload_route: StudioImporter | AssetManager | CreatorDashboard | AnimationEditorPublish | OpenCloudAssetsAPI | OtherVerified
+- upload_api_endpoint_or_tool: null until the exact route is confirmed
+- api_version_or_beta_status: not_applicable | stable | beta | unknown
+- upload_account_context: Individual | Group | GameOwnerViaStudioMCP | OtherVerified
+- upload_batch_id: null
+- upload_request_sequence: null
+- upload_folder_approval: not_applicable | pending | approved
+- returned_operation_id: null
+- moderation_poll_history: []
+- source_git_commit: null
+- studio_place_version_before_after: []
+- asset_version_history_id: null
+- asset_update_supported_by_route: unknown
+
+Do not assume that a route which supports new-asset creation also supports content update. The current Assets API does not support content update for audio, images/decals, meshes or video; the documented content update currently supports FBX model content. Verify the current endpoint before creating an update job.
