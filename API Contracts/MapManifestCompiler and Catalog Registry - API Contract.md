@@ -1,13 +1,13 @@
 # Ruined Season — MapManifestCompiler and Catalog Registry API Contract
 
 **Version:** 1.0  
-**Status:** Proposed contract — owner approval pending; implementation pending  
+**Status:** Proposed contract — owner approval pending; partial source implementation in draft PR #79  
 **System:** Versioned Map Content / Runtime Projection / Catalog Validation  
-**Execution boundary:** Design only. No compiler, source implementation, map assets, tests, Studio/runtime execution, publishing or deployment.
+**Execution boundary:** The contract remains design-only and owner approval is pending. Partial source implementation exists in Afterlife PR #79; no Studio execution, physical asset verification, Luau test execution, publishing or deployment is claimed.
 
 ## 1. Purpose
 
-MapManifestCompiler validates the authored versioned YAML map manifests and compiles them into the exact server-owned runtime structures and catalog snapshots consumed by MapLoader, ObjectiveService, ResourceService, CraftingService, ShelterService, ThreatService and trusted interaction adapters.
+MapManifestCompiler validates the canonical Lua MapManifestCatalog runtime projection and compiles it into server-owned structures consumed by MapLoader, ObjectiveService, ResourceService, CraftingService, ShelterService, ThreatService and trusted interaction adapters. The five YAML manifests remain the design-authoring crosswalk; no YAML parser is currently wired into the Roblox runtime, so static parity must be maintained.
 
 The compiler is the only projection boundary between rich authoring manifests and current Roblox runtime templates. A manifest is not runtime-ready merely because it parses.
 
@@ -44,7 +44,7 @@ Required:
 - spawn marker IDs;
 - regions;
 - ObjectiveGraphVersion and objective definitions;
-- ResourceNodeSetVersion and resource definitions;
+- ResourceNodeSetVersion, exact ResourceNodeIds and resource definitions;
 - ShelterRegionSetVersion and buildable/zone references;
 - RecipeCatalogVersion;
 - ItemCatalogVersion;
@@ -326,3 +326,18 @@ The current source implementation is consolidated in Afterlife PR #79. It now in
 The previous addendum's statement that MapManifestCompiler / MapManifestCatalog still needed to emit Interactions is superseded: draft PR #79 supplies that projection. Numeric objective/interaction tuning remains unset and production compilation rejects missing values. Resource/Crafting/Shelter interactions still require approved catalog definitions and physical marker references.
 
 MapVersion is now consistently TBD across MapCatalog, MapManifestCatalog, YAML manifests and generated greybox templates. The compiler rejects manifest/runtime MapVersion mismatches even in authoring mode. This is not a production version pin and does not change the Proposed / owner-approval-pending status of this API contract.
+
+
+## 2026-12-28 implementation state — resource identity, typed interactions and fail-closed world gates
+
+Draft PR #79 now implements the following source contracts:
+
+- `ResourceNodeIds` is an exact per-map identity set shared by YAML, MapManifestCatalog, the compiled manifest and MapLoader. Each generated ResourceSpawns BasePart has `Name = ManifestNodeId = NodeInstanceId` and `NodeIdentityStatus=CanonicalDesignIdentityOnly`. ResourceId and Quantity remain unset.
+- MapResourceDefinitionCompiler rejects NodeInstanceIds outside the canonical set and rejects a physical node RegionId that does not match its ResourceId group's RegionId.
+- The compiled interaction schema supports Objective, Resource, Craft, CraftBegin, CraftCommit, ShelterPlace, ShelterCommit and ShelterRepair. The five maps currently author only the six objective interactions per map; resource/crafting/shelter interactions are not fabricated.
+- Hazard compilation preserves HazardId, RegionId and HazardType but strips unapproved FuelLoad, FloodEligible and FirebreakActive fields. Production requires an effect definition ID/version and RuntimeEffectImplemented=true.
+- Shelter zones remain PrototypeOnly until AllowedBuildables and PlacementValidationImplemented=true are authored and approved.
+- Resource groups remain PrototypeOnly until ResourceDefinitionStatus=Approved. Production compilation fails closed on missing resource approval, hazard effects or shelter placement definitions.
+- MapVersion is TBD consistently across MapCatalog, MapManifestCatalog, YAML and generated templates. Compiler equality is enforced even in authoring mode.
+
+The per-map source/content gaps are recorded in [Five-Map Runtime Content Deficiency Report](https://github.com/enginejank-arch/Afterlife/blob/agent3/map-content-runtime-integration-20261228/Design/FiveMapRuntimeContentDeficiencyReport.md). The API contract remains Proposed and no map is RuntimeReady.
