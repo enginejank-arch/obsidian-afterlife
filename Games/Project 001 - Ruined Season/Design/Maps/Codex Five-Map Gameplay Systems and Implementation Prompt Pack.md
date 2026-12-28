@@ -678,3 +678,5 @@ Before authoring runtime interactions, read current Roblox Creator Hub guidance:
 - [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote) — use remotes only as intent transport; the server owns authoritative state.
 
 The current API contracts and source code remain the implementation authority. These references do not authorize a new API shape without reconciliation.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
