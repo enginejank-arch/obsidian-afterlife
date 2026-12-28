@@ -228,3 +228,21 @@ Create a unified five-map environmental collage: Hollow Forest, Rookery Fairgrou
 ## 5. Release boundary
 
 Do not add banners to a live paid catalog. Do not set prices, Product IDs, grant definitions or acquisition routes. Keep CommerceEnabled=false and MonetizationCatalog empty. Selection KEEP is not final artwork approval, production acceptance or sale approval.
+
+## Roblox asset rights, permission and runtime-acceptance gate — mandatory
+
+Use [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §19, [[Architecture/2026-12-26 P2 Visual Animation Model Audio and VFX Production Reconciliation]] and the exact asset-family registry before producing/importing any candidate.
+
+For each candidate and all dependent assets, preserve:
+- internal CandidateId / stable design key separately from RobloxAssetId;
+- source file/path/hash/revision and editable source;
+- exact Roblox AssetType, owner/group, creator, legal rights/provenance and moderation state;
+- privacy/access mode and exact target UniverseId permission;
+- dependent mesh/texture/SurfaceAppearance/decal/animation/audio/model/package IDs;
+- import/version, runtime load, client/server execution context, Output result, fallback and device QA evidence.
+
+Asset Privacy only changes default access for newly created Images, Decals and Meshes. Audio, animations, models, MeshParts, packages and video have separate permission workflows. A collaborator's ability to insert an asset is not enough; the actual game must have access. Restricted game-level permission is permanent and cannot be revoked. Validate in a development universe; never grant the production UniverseId during exploratory work.
+
+Inspect every Creator Store model's embedded scripts and dependencies. Disable unreviewed scripts. Verify third-party rights and reject unauthorized Restricted dependencies. For meshes, keep render geometry separate from collision proxies, inspect CollisionFidelity in Studio, test with the actual rig, and profile before choosing PreciseConvexDecomposition. MeshPart.MeshId is not writable from scripts; use an imported Studio asset or documented AssetService path with error/fallback handling.
+
+A file, generated preview, import, asset ID, moderated asset, permission grant, runtime integration and production acceptance are different states. Do not claim one from another. Missing/denied assets must fall back cleanly and never be presented as uploaded or ready.
