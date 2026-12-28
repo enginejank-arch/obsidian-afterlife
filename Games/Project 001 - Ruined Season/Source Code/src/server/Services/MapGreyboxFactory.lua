@@ -140,10 +140,12 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 		local position = if string.find(volumeId, "FIRST_OBJECTIVE") then Vector3.new(-80, 5, -35) else Vector3.new(-175, 5, -105)
 		local part = marker(protected, volumeId, position, Vector3.new(42, 14, 42), Color3.fromRGB(80, 160, 255))
 		part.Transparency = 1
+		part.CanQuery = true
 	end
 
 	local extraction = folder(model, "ExtractionMarkers")
-	marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
+	local extractionMarker = marker(extraction, manifest.ExtractionMarkerId, Vector3.new(175, 4, 92), Vector3.new(12, 2, 12), Color3.fromRGB(255, 220, 90))
+	extractionMarker.CanQuery = true
 
 	local objectives = folder(model, "ObjectiveDefinitions")
 	for _, node in ipairs(manifest.RequiredObjectives) do
@@ -158,6 +160,15 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 		config:SetAttribute("Dependencies", table.concat(node.Dependencies, ","))
 		config:SetAttribute("IsFinalEscape", node.ObjectiveType == "FinalEscape")
 		config.Parent = objectives
+	end
+
+	local interactionMarkers = folder(model, "ObjectiveInteractionMarkers")
+	for index, node in ipairs(manifest.RequiredObjectives) do
+		local position = Vector3.new(-150 + (index - 1) * 60, 3, 35 + (index % 2) * 48)
+		local station = marker(interactionMarkers, node.ObjectiveId, position, Vector3.new(7, 1, 7), Color3.fromRGB(95, 205, 170))
+		station.CanQuery = true
+		station:SetAttribute("ObjectiveId", node.ObjectiveId)
+		station:SetAttribute("GreyboxOnly", true)
 	end
 
 	local resources = folder(model, "ResourceSpawns")
@@ -184,6 +195,8 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 			local region = marker(hazards, "HAZARD_REGION_" .. tostring(index), Vector3.new(-130 + index * 38, 5, 25), Vector3.new(52, 18, 48), palette.accent)
 			region:SetAttribute("RegionIndex", index)
 			region:SetAttribute("RegionLabel", label)
+			region.Transparency = 1
+			region.CanQuery = true
 			region:SetAttribute("HazardEligible", true)
 		end
 	end
@@ -200,7 +213,7 @@ function MapGreyboxFactory.EnsureTemplates(serverStorage: Instance): (boolean, s
 		root.Parent = serverStorage
 	end
 	if not root:IsA("Folder") then return false, "InvalidTemplateRoot" end
-	for _, mapId in ipairs(MapCatalog.GetIds()) do
+	for _, mapId in ipairs(MapCatalog.GetIds(true)) do
 		local definition = MapCatalog.Get(mapId)
 		if root:FindFirstChild(definition.TemplateName) == nil then
 			local template, reason = MapGreyboxFactory.Build(mapId)
