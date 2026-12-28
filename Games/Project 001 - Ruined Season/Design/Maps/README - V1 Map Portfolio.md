@@ -215,3 +215,22 @@ MapLoader also validates the exact per-map ThreatAbilities identity set against 
 
 
 Full static source parity is now confirmed for ResourceNodeIds, ThreatAbilities, Regions, ProtectedVolumes, Threat/controller start anchors, extraction marker IDs and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua. This does not establish physical Studio correctness.
+
+
+## Canonical shelter zone and candidate buildable register — 2026-12-28
+
+| MapId | ZoneId | RegionId | CandidateAllowedBuildables |
+|---|---|---|---|
+| HollowForest | HF_SHELTER_FOREST_EDGE | HF_FOREST_EDGE | KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER |
+| HollowForest | HF_SHELTER_CLEARING | HF_SHELTER_CLEARINGS | KIT_NOISE_DECOY, KIT_NOISE_DAMPENER, KIT_CONCEALED_SHELTER |
+| ForgottenValley | FV_SHELTER_RESIDENTIAL | FV_RESIDENTIAL_DISTRICT | KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER |
+| ForgottenValley | FV_SHELTER_HIGH_GROUND | FV_HIGH_GROUND_SHELTER_ZONES | KIT_SIGNAL_BEACON, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER |
+| ForgottenValley | FV_SHELTER_UNDERGROUND | FV_UNDERGROUND_SHELTER | KIT_FLOOD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER |
+| RookeryFairgrounds | RF_SHELTER_MAIN | RF_FIRST_AID_PAVILION | KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT, KIT_REINFORCED_SHELTER |
+| RookeryFairgrounds | RF_SHELTER_SERVICE | RF_SERVICE_YARD | KIT_CROWD_BARRIER, KIT_EMERGENCY_LIGHT |
+| AshglassFoundry | AF_SHELTER_BREAKROOM | AF_BREAK_ROOM_SHELTER | KIT_COOLANT_LINE, KIT_WORKLIGHT, KIT_REINFORCED_SHELTER |
+| AshglassFoundry | AF_SHELTER_CONTROL | AF_CONTROL_LOFT | KIT_FIRE_SUPPRESSION, KIT_WORKLIGHT |
+| CinderlineRidge | CR_SHELTER_CAMPGROUND | CR_CAMPGROUND_SHELTER | KIT_SMOKE_FILTER, KIT_WATER_HOSE, KIT_REINFORCED_SHELTER |
+| CinderlineRidge | CR_SHELTER_RANGER | CR_RANGER_STATION | KIT_SMOKE_FILTER, KIT_EMERGENCY_BEACON |
+
+These are candidate lists from the authored map designs. They are not approved runtime permissions. GameplayCatalog compatibility, placement bounds, structure limits, structure health, repair metadata and repair distances remain owner-review gates.
