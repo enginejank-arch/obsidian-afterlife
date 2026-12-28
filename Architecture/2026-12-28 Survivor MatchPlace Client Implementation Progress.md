@@ -72,7 +72,7 @@ These are design requirements/research findings, not proof that the maps or corr
 - PR #64 (Agent 1 forward runtime integration plan) is documentation-only at its current head. It confirms Agent 1 owns MatchPlace composition and that the service graph, results/return branches and several service schemas remain under reconciliation. The inspected MatchService changes Phase but does not yet increment or publish PhaseRevision; Agent 1 has been notified.
 - Agent 4 posted implementation handoff comments on PRs #37, #59 and #64 asking Agent 1 to compose the remote/publisher modules and asking service owners for stable domain names, revision ownership and safe payload projections.
 - PR #51/#59 both modify MatchRuntimeService; Agent 1's reconciliation plan identifies this as a shared-file conflict. Agent 4 has not edited that service.
-- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59 and is awaiting #54 owner confirmation; Agent 4 has not altered InventoryService or its schema. Inventory starts at Revision=0; the snapshot protocol now accepts non-negative DomainRevision values, so the empty inventory is published at revision 0. InventoryService and its expectedRevision semantics are unchanged; notifications remain positive-revision committed events.
+- PR #54/#58 objective/resource transaction boundaries, #59/#60 catalog/recipe/MapVersion differences and #59/#61 shelter/buildable manifest differences remain owner-boundary conflicts. The read-only Inventory projection uses the byte-identical GetInventorySnapshot API present on #37/#59. Inventory starts at Revision=0; the snapshot protocol now accepts non-negative DomainRevision values, so the empty inventory is published at revision 0. InventoryService and its expectedRevision semantics are unchanged; notifications remain positive-revision committed events.
 - Agent 3's PR #63 identifies unresolved physical resource-node to ResourceId mapping and Rookery ITEM_INCIDENT_LEDGER catalog meaning. Do not create resource/crafting UI around unresolved IDs.
 
 ## Verification status
@@ -112,7 +112,7 @@ Additional safety:
 
 - Agent 1 still owns MatchPlaceBootstrap and MatchService composition. PhaseRevision fan-out, provider registration, remote lifecycle and status recovery must be implemented in the canonical composition branch.
 - OD-071 does not define an exact MatchStatusRequest envelope or RequestId encoding/retention. The client must not invent one. The composition owner must either implement a server push lifecycle that cannot race the client subscription or request an owner-approved request schema.
-- Inventory owner must reconcile initial Revision=0 with positive DomainRevision.
+- No remaining initial Inventory revision blocker; the zero-based snapshot semantics are documented in the protocol contract.
 - Objective/resource/crafting/shelter/hazard/escape/results/reward safe projections and domain revisions remain service-owner gates.
 - No Luau test runner or Studio environment is available in this execution; authored/registered tests remain unexecuted.
 
