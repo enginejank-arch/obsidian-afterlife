@@ -207,3 +207,20 @@ The current source implementation does not yet satisfy the VoteId/VoteRevision s
 - The proposed contract requires VoteId + expected revision so an old timer cannot act on a newer generation, even after that generation's deadline. This is a strict lifecycle-isolation/source-contract gap, not a reproduced early-finalization bug or approved gameplay change.
 
 **Required correction before implementation authorization:** generate a server-owned VoteId/VoteRevision for each vote; capture the exact generation in the delayed callback; make FinalizeVote reject stale IDs/revisions; cancel/invalidate old callbacks on replacement/cancel/destroy. Add deterministic tests where the first timer is delayed, a second vote starts, then the first callback executes both before and after the second vote's EndsAt. Under strict generation isolation both callbacks must return StaleEvent without mutating the second vote; under deadline-only semantics, explicitly revise the contract. No runtime source was changed in this audit.
+
+
+---
+
+## OD-060/OD-063/OD-070 — exact V1 map allowlist for initial lobby voting — 27 December 2026
+
+The approved V1 MapId allowlist for initial lobby voting is:
+
+- HollowForest — Hollow Forest / Warden
+- ForgottenValley — Forgotten Valley / Tempest (DisasterController mode)
+- RookeryFairgrounds — Rookery Fairgrounds / Bellman
+- AshglassFoundry — Ashglass Foundry / Breaker
+- CinderlineRidge — Cinderline Ridge / Wildfire (DisasterController mode)
+
+A finalized vote commits one exact MapId to LobbyService. That same MapId must be preserved in the lobby snapshot, queue ticket, reservation/MatchRecord and MatchPlace MapLoader context. An unknown, unapproved or non-runtime-ready MapId fails closed; never substitute a default map.
+
+This addendum approves the five map identities/pairings and exact identity propagation only. It does not approve voting contexts beyond the existing initial-lobby scope, random tie-break policy, vote duration, readiness policy, map assets or RuntimeReady status. The current canonical MapVoteService source still has a two-map allowlist and requires implementation/review.

@@ -349,7 +349,7 @@ No runtime map template binaries or authored map assets are present in the revie
 
 ## V1 scope reconciliation addendum — 2026-12-27
 
-OD-063 approves the five-map V1 target registry described above. OD-064 requires every map to admit one Survivor plus one human-controlled controller as the minimum supported match. Larger participant caps and team ratios remain pending under OD-060.
+OD-063/OD-064 approve the five-map V1 registry and the 1 Survivor + 1 human Threat minimum. OD-060 fixes the standard match at 2–12 participants, exactly one human Threat Controller and 1–11 Survivors; matchmaking targets 12 over an approximately 30-second fill window, starts a full roster immediately, and starts a valid underfilled roster at expiry.
 
 The target runtime contract must model two controller modes explicitly:
 - **EmbodiedHunter** for Warden, Bellman and Breaker. A server-owned hunter character is spawned and registered through the map context.
@@ -363,3 +363,14 @@ The five versioned map manifests and SharedCatalog remain design-only. MapVersio
 ## Owner-approved art and material authority — OD-061/OD-062 — 27 December 2026
 
 The map-loading and map-package validation contract uses [[Art/Ruined Season Art Direction Bible]] as the governing Ruined Season visual authority. Reusable material-family and damage-state semantics are defined by [[Shared Systems/Material Surface and Damage-State Standards]]; game-specific palette, material assignments and map surface mappings are defined by [[Art/Ruined Season Material Palette and Damage-State Mapping]]. Pin the applicable art/material mapping revision in the map package manifest alongside MapVersion and objective/catalog versions. This is a documentation authority rule; it does not imply the five map packages or their assets are implemented.
+
+
+---
+
+## OD-060/OD-070 match and map identity alignment — 27 December 2026
+
+MapLoader consumes the exact MapId selected and committed by the lobby/matchmaking pipeline. It does not select or substitute maps and does not own match population. The five approved MapIds are HollowForest, ForgottenValley, RookeryFairgrounds, AshglassFoundry and CinderlineRidge with the pairings listed in Section 4.
+
+Every map must support the OD-060 valid 2-player minimum (one Survivor and one human map Threat Controller) and scale to a 12-player maximum (one Threat + up to eleven Survivors). Party/group identity does not alter the map controller pairing or exclude a party member from Threat role assignment (OD-070). MapLoader receives the finalized role/map context from MatchService/RoleService; it does not infer roles from party membership.
+
+The five manifests and SharedCatalog remain design-only; all five maps remain RuntimeReady=false until approved content, assets, version pins, compiler validation and Studio gameplay tests pass. The five-map registry is an approved V1 target, not proof of production map readiness.
