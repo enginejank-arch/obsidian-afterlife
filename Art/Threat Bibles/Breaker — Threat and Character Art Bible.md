@@ -82,3 +82,4 @@ Orthographic views; grayscale silhouette lineup; head/shoulder/hand/foot studies
 - [ ] Asset provenance and lifecycle are recorded.
 
 **Boundary:** This is a written production brief, not an approved final character design or proof of an existing model.
+undefined
