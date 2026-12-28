@@ -37,6 +37,9 @@ The existing candidate catalog supplies the functional prop families: wood, scra
 - VAL_Landmark_SignalMast
 - VAL_RouteFrame_RoadCut
 - VAL_RouteFrame_LeveeOpening
+- VAL_Landmark_CivicBeacon
+- VAL_Landmark_PumpStation
+- VAL_RouteFrame_HighGroundMarker
 
 **Silhouette brief:** Large, distinct profiles with one dominant shape and one secondary cue. The water tower uses a narrow stem and broad tank; the flood gate uses a strong horizontal span; the ranger station uses a pitched roof and porch; the broken bridge reads as a missing span rather than a traversable bridge.
 
@@ -59,6 +62,8 @@ The existing candidate catalog supplies the functional prop families: wood, scra
 - HFR_Canopy_Cluster_Dense
 - HFR_RouteFrame_FallenTree
 - HFR_RouteFrame_RootArch
+- HFR_Landmark_ContainmentArch
+- HFR_RouteFrame_ForestEdgeWatch
 
 **Silhouette brief:** The outpost is a compact rectilinear shape with a clear roofline and antenna; forest clusters use irregular vertical trunks and controlled canopy masses. Route frames should frame openings rather than create false paths.
 
