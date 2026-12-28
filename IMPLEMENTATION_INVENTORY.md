@@ -25,6 +25,7 @@
 | [#109](https://github.com/enginejank-arch/obsidian-afterlife/pull/109) | `codex/rs-od070-party-role-runtime` | #102 head `ab4cd3f` | 9 | Clean; draft child | PartyService, MatchmakingPolicy, MatchService, RoleService and tests | Preserve #102 stack; review role candidate and five-map mapping tests; Studio run pending |
 | [#111](https://github.com/enginejank-arch/obsidian-afterlife/pull/111) | `docs/od060-v1-lobby-map-bootstrap-contracts` | #107 head `ac5218e` | 4 | Clean; draft child | LobbyService, MatchPlaceBootstrap, MapLoader and MapVoteService contracts | Preserve #107 stack; review exact MapId propagation and underfilled start boundary |
 | [#112](https://github.com/enginejank-arch/obsidian-afterlife/pull/112) | `docs/od070-five-map-portfolio-approval-reconciliation` | #99 head `6c7dc6d` | 2 | Clean; draft child | Five-map portfolio and matchmaking architecture | Preserve #99 stack; names/pairings approved, detailed content and RuntimeReady remain gated |
+| [#114](https://github.com/enginejank-arch/obsidian-afterlife/pull/114) | `docs/od060-matchmaking-fill-config-reconciliation` | #90 head `5731129` | 2 | Draft child; mergeability pending | MultiplayerConfig and LobbyPolicy API contracts | Records OD-060 12/30 fill values; schema integration remains issue #113 |
 
 ### Canonical branch observations
 
