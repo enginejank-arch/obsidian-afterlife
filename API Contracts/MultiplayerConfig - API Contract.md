@@ -3,7 +3,7 @@ Ruined Season — MultiplayerConfig API Contract
 Module: MultiplayerConfig.lua
 System: Multiplayer Foundation
 Version: 1.0
-Status: Source floor updated for OD-060/OD-064; broader population envelope remains provisional and runtime-unverified
+Status: OD-060/OD-065/OD-066 approved values recorded; fill-window config and cross-branch field-name integration pending; runtime-unverified
 
 ---
 
@@ -395,3 +395,54 @@ This amendment supersedes OD-065's inferred `MatchMaximumPlayers = 24` while pre
 | `ThreatCount` | 1 | Exactly one human-controlled Monster or Disaster controller per match |
 
 The valid match roster is 2–12 total players. Exactly one player is assigned the map's Monster or Disaster threat role; every remaining player is a Survivor. At maximum size, the roster is 1 threat controller + 11 Survivors. MatchMaximumPlayers is not equal to LobbyMaximumPlayers. A lobby may hold 13–24 people, but a single match roster may not exceed 12; do not invent an automatic party-splitting rule.
+
+
+---
+
+## OD-060/OD-065/OD-066 final population and fill configuration — 27 December 2026
+
+This section supersedes the provisional population statements and the earlier OD-065 inferred 24-player match ceiling.
+
+### Owner-approved values
+
+| Setting | Approved value | Responsibility |
+|---|---:|---|
+| Social lobby minimum | 1 | Lobby capacity |
+| Social lobby maximum | 24 | Lobby capacity |
+| Match minimum | 2 | Match roster |
+| Match maximum | 12 | Match roster |
+| Human Threat controllers | Exactly 1 | RoleService/MatchService |
+| Survivors | 1–11 | All remaining match participants |
+| Preferred match roster | 12 | Matchmaking target |
+| Fill window | Approximately 30 seconds | Matchmaking policy |
+
+A one-player social lobby is valid but cannot start a match. A match cannot start with fewer than 2 total participants. A 13–24 member lobby is not a single match roster and must not be transferred wholesale.
+
+If a valid 12-player roster is secured before the fill window expires, matchmaking starts immediately. If the approximately 30-second window expires first, matchmaking starts the available valid whole-group roster if it contains at least 2 players and can receive exactly one Threat plus the remaining Survivors. If fewer than 2 valid participants are available, do not launch.
+
+### Configuration ownership
+
+- Lobby minimum/maximum values govern lobby occupancy only.
+- Match minimum/maximum values govern match roster validation only.
+- `ThreatCount` is exactly 1, not a minimum or an invitation to add additional human controllers.
+- PreferredPlayers=12 and MatchmakingFillSeconds=30 are matchmaking configuration, not lobby capacity.
+- LobbyPolicy does not own the fill timer. MatchmakingPolicy/queue orchestration owns full-roster early start and underfilled expiry.
+- All values are server-authoritative and validated before services initialize.
+
+### Field-name integration
+
+The PR #90 branch uses `LobbyMinimumPlayers`, `LobbyMaximumPlayers`, `MatchMinimumPlayers`, `MatchMaximumPlayers` and `ThreatCount`. PR #102 currently uses `LobbyMinimumMembers`, `LobbyMaximumMembers`, `MinimumPlayers`, `MaximumPlayers`, `PreferredPlayers` and `MatchmakingFillSeconds`. The approved numeric values agree, but the schemas are not yet integrated. See issue #113.
+
+PR #115 aligns the #102 source consumers to the PR #90 lobby/match field names. PR #116 adds PreferredPlayers=12 and MatchmakingFillSeconds=30 to the #90 source config. Both are draft child PRs; the candidate schemas now match, but issue #113 remains open until the stacks are integrated and verified. Do not merge the branches independently or create duplicate values without strict equality validation.
+
+### Required tests
+
+- Lobby occupancy accepts 1 and 24; rejects 0 and 25.
+- Match roster accepts 2 and 12; rejects 1 and 13.
+- Exactly one Threat and 1–11 Survivors are enforced.
+- Preferred roster is 12; fill window is approximately 30 seconds.
+- A full 12 starts immediately before timeout.
+- A valid 2–11 roster starts at timeout.
+- Zero/one valid players never launch.
+- A 13–24 member social lobby is partitioned into complete groups and no match exceeds 12.
+- Invalid or conflicting configuration prevents service initialization.
