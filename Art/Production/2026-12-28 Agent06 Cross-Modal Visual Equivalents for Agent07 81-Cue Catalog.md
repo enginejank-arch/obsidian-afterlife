@@ -153,6 +153,9 @@ Agent 06 inspected Agent 04's draft client presentation components and theme:
 - Static opaque-token review recorded Danger (#BE6762) on Surface (#141D27) at 4.30:1 and Edge (#41505B) on Surface at 2.04:1. Avoid Danger as the only normal-size text color on Surface and do not use Edge as the sole essential control boundary. See [[Design/Client/2026-12-28 Agent06 UI Theme Token and Contrast Review]].
 - Use existing HUD placements and safe areas. Do not create a second banner, floating marker or new icon registry from this crosswalk; Agent 04 must approve any new component or placement.
 
+
+The existing UI design document names conceptual components that are appropriate handoff targets: SemanticStatus, ObjectiveCard, InteractionPrompt, ThreatStateCue, TelegraphLayer, ProgressMeter and InputGlyph. These are design concepts, not actual exported components in Components.lua. Use them as design references only; Agent 04 owns any implementation and registration. Objective cues map to ObjectiveCard/ProgressMeter, interaction cues to InteractionPrompt, threat cues to ThreatStateCue/TelegraphLayer, and result cues to the Results screen concept. Extraction readiness remains distinct from individual escape.
+
 ## 8. Handoff and unresolved contracts
 
 - **Agent 07:** confirm this crosswalk against the 81-cue catalog, cue recipients, VisualEquivalent semantics and event revision handling. The visual treatment descriptions are proposals, not registered visual cue IDs.
