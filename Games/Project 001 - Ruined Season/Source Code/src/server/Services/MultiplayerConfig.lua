@@ -3,6 +3,8 @@
 -- Central server-only configuration. Values marked PROVISIONAL require owner review.
 
 local Config = {
+	-- Owner-confirmed Roblox experience UniverseId (DataModel.GameId).
+	UniverseId = 10796067101,
 	-- OD-060/OD-064: every V1 map must admit one Survivor + one human
 	-- Threat Controller. The larger population envelope remains provisional.
 	MinimumPlayers = 2,
