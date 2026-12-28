@@ -12,6 +12,7 @@
 ## Rojo mappings
 - default.project.json — Waiting Room/server source mapping.
 - match.project.json — MatchPlace mapping.
+- test.project.json — test mapping; currently includes the one existing MatchmakingQueueServiceTest script.
 - Both mappings use current Ruined Season identifiers: `default.project.json` maps `ServerScriptService.RuinedSeason`; `match.project.json` names `RuinedSeason-MatchPlace` and maps services under `ServerScriptService.RuinedSeasonServices`. The three AFTERLIFE DataStore names and the `AfterlifeMaps` folder fallback are separate persistence/content compatibility exceptions, not current project mappings.
 
 ## Service modules
@@ -24,6 +25,7 @@
 | MapGreyboxFactory.lua | Generates five server-authored Studio greybox templates; not final art or runtime-ready content. |
 | MapLoader.lua | Catalog-driven map loading with embodied-hunter and environmental-controller marker validation; greybox gated to Studio. |
 | MapVoteService.lua | Catalog-driven map voting, dynamic tallies and VoteId-fenced finalization. |
+| MatchmakingQueueService.lua | Partial worker/lock/dispatch orchestration; blocked on missing QueueRepository, PartyService, MatchmakingAllocator, MatchmakingPolicy, composite backend/coordinator/repository APIs and bootstrap wiring. |
 | MatchArrivalService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | MatchBackend.lua | Public transfer facade; delegates durable reads/writes to MatchRecordRepository. |
 | MatchRecordRepository.lua | Private DataStore writer for legacy transfer records; Phase A adapter only. |
