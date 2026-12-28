@@ -69,7 +69,7 @@ GitHub compare results captured during this review:
 | codex/rs-three-map-manifest-authoring → codex/rs-matchplace-five-map-loader-contract | diverged | 28 | 76 | PR #21 and PR #24 branches require selective integration |
 | codex/rs-map-manifest-compiler → codex/rs-matchplace-manifest-compiler-integration | diverged | 130 | 87 | PR #34 and PR #35 surrounding branches are not merge-compatible by ancestry |
 
-The map-authoring branch and PR #40 branch share merge base 6f631d3f7e237c0cd708a228ef3ba51bba?; they are not one linear branch. Do not take the full PR #21 branch and merge it into PR #40 as if it were a small map-content patch. That operation would import a large divergent history and overlapping source edits.
+The map-authoring branch and PR #40 branch share merge base 6f631d3f7e237c0cd708a228ef3ba51d862580fc; they are not one linear branch. Do not take the full PR #21 branch and merge it into PR #40 as if it were a small map-content patch. That operation would import a large divergent history and overlapping source edits.
 
 A useful exact-content exception: MapCatalog.lua is byte-identical on the PR #21 and PR #40 heads (blob SHA 30b1ad8097acb4029c9a1c3d23f8025b1c340304). Do not overwrite the PR #40 copy with the PR #21 version. MapManifestCatalog.lua is not identical: the PR #21 head has SHA 501a7f829dda09c6f71484fcca6854a2a209de5b, while the PR #35/#40 lineage uses the PR #33 identity-parity projection SHA 1aeadc51c8e4835172742bb4f892d1775c455471. Preserve the runtime-lineage file during selective map-content integration, then extend its schema from canonical source rather than replacing it with the older projection.
 
