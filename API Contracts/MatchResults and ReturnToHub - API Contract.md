@@ -354,3 +354,14 @@ The WaitingRoomServer action is optional and uses the existing QueueGroup rate-l
 The source branch now registers 85 deterministic cases across ten server test scripts. Thirty cases are newly authored in the result/reward/return/requeue/readiness tranche and remain unexecuted. The 23 previously reported passing tests remain deterministic service-double contract/source evidence only, not live Roblox multiplayer evidence.
 
 PartyContinuityPolicy, MatchResultsRepository StoreProvider/schema/key/lease, ReturnTransferBackend, ReturnArrivalService bootstrap wiring, ResultBuilder/Validator/RewardPolicy, destination/fallback/retry/grace/retention and map runtime readiness remain explicit gates. All five maps remain not runtime-ready. No live Roblox or cross-server party continuity verification is claimed.
+
+
+## Return transport contract implementation checkpoint — 28 December 2026
+
+Project source branch `enginejank-arch/Afterlife/codex/rs-results-reward-integration` now includes ReturnTransferBackend following the existing vault contract API (`Start`, `LaunchReturn`, `GetAttemptStatus`, `OnTeleportInitFailed`, `Destroy`). Current source commit: `bbc1c5c53691f61a0623a994919118ac8c2f4275`; draft stacked PR #19 remains open on top of PR #18.
+
+The adapter validates destination PlaceId against an explicit Config allowlist, requires injected TeleportOptions construction and failure classification, includes only non-secret attempt correlation in TeleportData, and correlates TeleportInitFailed to the exact options/attempt. It does not mutate ReturnLedger or access DataStore. ReturnToHubCoordinator records classified failures through MatchResultsRepository. Unknown or process-restart-missing attempt state remains unresolved and is not relaunched blindly.
+
+Seven ReturnTransferBackend deterministic service-double cases are authored/registered but not executed. The current source branch registers 93 cases across eleven server test scripts. The 23 previously reported passing tests remain deterministic contract/source evidence only, not live Roblox multiplayer evidence.
+
+The adapter is not wired into MatchPlaceBootstrap; its approved Config, TeleportOptions factory, failure classifier, ReturnFailurePolicy, StoreProvider, destination policy and retry/grace decisions remain gates. ReturnArrivalService is not wired into WaitingRoomBootstrap. No live TeleportService or cross-place return validation is claimed.
