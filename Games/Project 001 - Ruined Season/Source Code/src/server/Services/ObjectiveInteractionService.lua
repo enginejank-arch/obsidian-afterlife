@@ -29,6 +29,7 @@ function ObjectiveInteractionService.new(dependencies: any)
 	assert(typeof(dependencies) == "table", "DependenciesRequired")
 	assert(dependencies.Players ~= nil, "PlayersRequired")
 	assert(dependencies.HttpService ~= nil, "HttpServiceRequired")
+	assert(dependencies.Workspace ~= nil, "WorkspaceRequired")
 	assert(dependencies.ObjectiveService ~= nil, "ObjectiveServiceRequired")
 	assert(dependencies.RoleService ~= nil, "RoleServiceRequired")
 	assert(dependencies.AllowGreybox == true, "GreyboxInteractionServiceStudioOnly")
@@ -36,6 +37,7 @@ function ObjectiveInteractionService.new(dependencies: any)
 	local self = setmetatable({}, ObjectiveInteractionService)
 	self._players = dependencies.Players
 	self._http = dependencies.HttpService
+	self._workspace = dependencies.Workspace
 	self._objectives = dependencies.ObjectiveService
 	self._roles = dependencies.RoleService
 	self._logger = dependencies.Logger
@@ -94,9 +96,14 @@ function ObjectiveInteractionService:_handle(player: any, entry: any)
 	if humanoid == nil or humanoid.Health <= 0 or root == nil or not root:IsA("BasePart") then
 		return
 	end
-	if (root.Position - entry.Marker.Position).Magnitude > entry.Prompt.MaxActivationDistance + 1 then
-		return
-	end
+	local offset = entry.Marker.Position - root.Position
+	if offset.Magnitude > entry.Prompt.MaxActivationDistance + 1 then return end
+	local raycastParams = RaycastParams.new()
+	raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+	raycastParams.FilterDescendantsInstances = { character }
+	raycastParams.IgnoreWater = true
+	local lineOfSight = self._workspace:Raycast(root.Position, offset, raycastParams)
+	if lineOfSight == nil or lineOfSight.Instance ~= entry.Marker then return end
 
 	local now = os.clock()
 	local lastAt = self._lastInteractionAt[player.UserId] or 0
