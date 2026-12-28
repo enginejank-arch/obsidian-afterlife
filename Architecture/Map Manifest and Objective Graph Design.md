@@ -397,3 +397,8 @@ The maps are content specifications, not current Roblox map templates. The curre
 The current shared catalog crosswalk is [[Games/Project 001 - Ruined Season/Design/Maps/Manifests/SharedCatalog.v1]]. It separates inventory ItemIds, consumed KitItemIds, world BuildableIds and RecipeIds. The five map manifests use the same versioned catalog authority and include deterministic fallback-path placeholders for all required resource chains.
 
 The minimum-roster greybox acceptance suite is [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map V1 Map Greybox and 1v1 Validation Plan]]. The runtime integration sequence and source gaps are tracked in [[Architecture/Ruined Season Five-Map V1 Runtime Integration Requirements and Implementation Backlog]].
+
+
+## Audio event contract cross-reference
+
+See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
