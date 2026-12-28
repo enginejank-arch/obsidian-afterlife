@@ -5,10 +5,7 @@
 local MatchService = {}
 MatchService.__index = MatchService
 
-local VALID_MAPS = table.freeze({
-	ForgottenValley = true,
-	HollowForest = true,
-})
+local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 
 local VALID_OUTCOMES = table.freeze({
 	SurvivorVictory = true,
@@ -118,7 +115,7 @@ function MatchService:InitializeMatch(matchRecord: any)
 	if typeof(matchRecord) ~= "table"
 		or typeof(matchRecord.MatchId) ~= "string"
 		or typeof(matchRecord.MapId) ~= "string"
-		or not VALID_MAPS[matchRecord.MapId]
+		or not MapCatalog.IsKnown(matchRecord.MapId)
 		or matchRecord.State ~= "Completed"
 		or typeof(matchRecord.RosterUserIds) ~= "table"
 		or typeof(matchRecord.Roster) ~= "table" then
