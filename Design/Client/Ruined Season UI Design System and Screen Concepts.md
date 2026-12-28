@@ -495,3 +495,10 @@ The current audio implementation authority includes verified AudioPlayer/AudioEm
 ## Audio event contract cross-reference
 
 See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
+
+## Platform safe-area and player text implementation clarification — 27 December 2026
+
+- Interactive ScreenGui surfaces (HUD, objective prompts, menu buttons, shop, Exchange, toasts and status labels) should use ScreenInsets = CoreUISafeInsets unless a measured, documented layout requires another mode. DeviceSafeInsets protects device cutouts but not Roblox top-bar controls; ScreenInsets=None is for non-interactive background artwork only.
+- Do not use IgnoreGuiInset as a global responsive-layout switch. Roblox documents that this can change the effective ScreenInsets behavior from CoreUISafeInsets to DeviceSafeInsets.
+- Do not add custom rapid player-to-player text in trade notes, radios, phones or direct-message panels through ordinary remotes. Conversation under 60 seconds must use TextChatService. Player-editable text displayed to others that is not chat still requires filtering and server-side one-minute rate limits.
+- See [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] and the UI state/acceptance contracts for detailed test cases.
