@@ -840,3 +840,12 @@ Many map tasks require ordered actions. The current ObjectiveService only accumu
 Codex must implement a single server-owned stage-state owner (new ObjectiveStageService or a versioned ObjectiveService extension). The owner derives the only allowed next StageId, commits it once, then updates objective completion when all required stages/predicates pass. Future-stage TargetStableIds must be rejected even if the client submits them. No client StageId or progress delta is accepted.
 
 The current game source contains both ObjectiveInteractionAdapter and TrustedInteractionAdapter. MatchService is wired to the legacy prompt adapter; TrustedInteractionAdapter is not wired, requires a compiled manifest.Interactions field that the current compiler does not emit, and depends on AllowRequest/GetMatchContext policy callbacks not found in the inspected composition. Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]] before selecting the canonical adapter.
+
+
+# 27. Canonical interaction pipeline — adapter conflict and target-stage contract
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Interaction Adapter Integration and Stage Enforcement Research Delta]].
+
+The transaction-port branch has both ObjectiveInteractionAdapter and TrustedInteractionAdapter, but MatchService is wired to the legacy prompt adapter. The compiler branch has no Interactions output; TrustedInteractionAdapter needs manifest.Interactions and injected AllowRequest/GetMatchContext policy. ReadinessGate checks module presence only.
+
+Codex must choose one canonical mutation gateway. Preferred candidate is TrustedInteractionAdapter after versioned compiler/policy integration. Extend the point/stage registry with unique TargetStableId per InteractionId (TGT_<InteractionId>); permit multiple stage targets at one station only with server-owned expected-stage validation. Prevent dual-write from legacy prompts.
