@@ -62,3 +62,21 @@ The mixed-scope [[Art/AFTERLIFE Shared Material Surface and Damage-State Library
 
 ## Threat and disaster visual bibles
 - [[Art/Threat Bibles/README - Ruined Season Threat Art Bible Index]] — central index for all five V1 Threat design and art bibles.
+
+
+## Agent 06 visual production reconciliation — 28 December 2026
+
+- [[Art/Production/2026-12-28 Agent06 Visual Asset Reconciliation and Production Backlog]] — cross-map asset evidence, lifecycle truth, production waves and acceptance gates.
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Visual Production Specification]] — map landmark families, Monster silhouette separation and Disaster environmental cue grammar.
+- [[Art/Production/2026-12-28 Agent06 Five-Map Threat Presentation Prototype Specification]] — static prototype scope for Warden, Bellman, Breaker, Tempest and Wildfire.
+- [[Art/Production/2026-12-28 Agent06 Animation SVG Concept Source Technical Audit]] and [[Art/Production/2026-12-28 Agent06 Animation SVG Source Inventory.csv]] — 38-file source audit and SHA inventory.
+
+All new Agent 06 concepts remain proposals/prototypes until per-asset approval, rights/provenance review, technical acceptance and integration evidence are recorded.
+
+- [[Art/Production/2026-12-28 Agent06 Landmark and Threat Prototype to Model Catalog Crosswalk]] — maps prototype assemblies to existing model IDs and records proposed RF/AF/CR/VAL/HFR/Threat IDs without promoting them.
+
+- [[Art/Production/2026-12-28 Agent06 Prototype Asset Provenance Register]] — 22 stable ModelIds, source provenance, lifecycle state and acceptance gates for the 17 landmark and five Threat presentation prototypes.
+
+- [[Art/Production/2026-12-28 Agent06 Material and Damage-State Prototype Crosswalk]] — five-map material families, damage-state grammar and production gates aligned to OD-062.
+
+- [[Art/Production/2026-12-28 Agent06 Cross-Modal Visual Equivalents for Agent07 81-Cue Catalog]] — exact 81-cue visual/audio/caption handoff with 21 AbilityIds and 30 phase mappings.
