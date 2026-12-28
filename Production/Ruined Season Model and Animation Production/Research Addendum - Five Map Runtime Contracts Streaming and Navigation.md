@@ -233,3 +233,7 @@ Game source:
 ## Branch-scope clarification — 27 December 2026
 
 The source status in this earlier addendum's baseline comparison refers to the canonical Afterlife main branch snapshot. A subsequent cross-branch review found substantial five-map catalog, map-loader, compiler, controller, interaction and greybox work in divergent draft branches, especially codex/rs-enforce-five-map-runtime-readiness. Those changes are not merged into main and remain unverified in Studio. Do not read the two-map allowlist statement as proof that no five-map implementation work exists anywhere in the repository. Conversely, do not treat the alternate branch work as shipped or production ready: all five entries still have RuntimeReady=false and TBD version bundles. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]] for the latest branch, objective, interaction-contract and MatchPlace composition audit.
+
+## MatchPlace composition and event ordering
+
+The deeper service ownership and lifecycle audit is in [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]]. Apply it alongside this map runtime/streaming research. In particular, the runtime must consume one compiled objective graph, one canonical participant state service, one Threat orchestration path, and stable server-owned interaction identities across streaming.
