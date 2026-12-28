@@ -27,8 +27,17 @@ controller:
   controlMode: WorldCharacter
   startMarkerId: AF_BREAKER_START_FURNACE
 survivorSpawnCandidates:
-  - AF_SURVIVOR_SPAWN_RECEIVING_A
-  - AF_SURVIVOR_SPAWN_RECEIVING_B
+  - AF_SURVIVOR_SPAWN_01
+  - AF_SURVIVOR_SPAWN_02
+  - AF_SURVIVOR_SPAWN_03
+  - AF_SURVIVOR_SPAWN_04
+  - AF_SURVIVOR_SPAWN_05
+  - AF_SURVIVOR_SPAWN_06
+  - AF_SURVIVOR_SPAWN_07
+  - AF_SURVIVOR_SPAWN_08
+  - AF_SURVIVOR_SPAWN_09
+  - AF_SURVIVOR_SPAWN_10
+  - AF_SURVIVOR_SPAWN_11
 protectedVolumes:
   - AF_SPAWN_PROTECTION_VOLUME
   - AF_FIRST_OBJECTIVE_PROTECTION_VOLUME
@@ -99,6 +108,14 @@ objectives:
     - objectiveId: AF_RECOVER_SHIFT_RECORDS
       dependencies: []
       gatesExtraction: false
+resourceNodeIds:
+  - AF_NODE_WOOD_01
+  - AF_NODE_SCRAP_01
+  - AF_NODE_METAL_01
+  - AF_NODE_CLOTH_01
+  - AF_NODE_MEDICAL_01
+  - AF_NODE_ELECTRICAL_01
+  - AF_NODE_FUEL_01
 resources:
   - resourceId: AF_RECEIVING_SALVAGE
     regionId: AF_RECEIVING_YARD
@@ -119,9 +136,15 @@ resources:
     yield: TBD
     fallback: true
 shelterZones:
-  - zoneId: AF_BREAK_ROOM_SHELTER
+  - zoneId: AF_SHELTER_BREAKROOM
     regionId: AF_BREAK_ROOM_SHELTER
-    allowedBuildables: [BUILDABLE_REINFORCED_COVER, BUILDABLE_PORTABLE_WORKLIGHT]
+    candidateAllowedBuildables: [KIT_COOLANT_LINE, KIT_WORKLIGHT, KIT_REINFORCED_SHELTER]
+    footprint: TBD
+    structureLimit: TBD
+    excludesObjectivesAndRoutes: true
+  - zoneId: AF_SHELTER_CONTROL
+    regionId: AF_CONTROL_LOFT
+    candidateAllowedBuildables: [KIT_FIRE_SUPPRESSION, KIT_WORKLIGHT]
     footprint: TBD
     structureLimit: TBD
     excludesObjectivesAndRoutes: true
@@ -131,6 +154,17 @@ extraction:
   readinessObjectiveId: AF_EXTRACTION_READY
   perPlayerValidation: required
   physicalPresentation: TBD
+hazardZones:
+  - hazardId: AF_FURNACE_PERIMETER
+    regionId: AF_FURNACE_HALL
+    hazardType: IndustrialHazard
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
+  - hazardId: AF_SHIPPING_BREACH_FIELD
+    regionId: AF_SHIPPING_BAY
+    hazardType: DestructibleRoute
+    effectDefinition: TBD_OWNER_APPROVAL
+    numericTuning: TBD_OWNER_APPROVAL
 threatAbilities:
   - abilityId: AF_GROUNDING_BLOW
     telegraph: body-windup-and-impact-zone
@@ -155,18 +189,31 @@ soloAcceptance:
   simultaneousPlayersRequired: 1
   aiThreatReplacement: false
   optionalObjectivesGateExtraction: false
+canonicalSourceRegister:
+  mapId: AshglassFoundry
+  survivorSpawnCount: 11
+  objectiveInteractionCount: 6
+  resourceNodeIdentityCount: 7
+  shelterZoneCount: 2
+  hazardZoneCount: 2
+  mapVersion: TBD
+  runtimeReady: false
 assets:
   mapModel: TBD
   audioVisualCues: TBD
   rightsAndApproval: TBD
 compatibility:
-  currentMapLoaderRecognizesMapId: false
-  currentObjectiveServiceSupportsTrustedInteraction: false
-  currentRuntimePinsMapVersion: false
-  currentEscapeIsPerPlayer: false
-  manifestCompilerImplemented: false
-
-
+  currentMapLoaderRecognizesMapId: true
+  currentObjectiveServiceSupportsTrustedInteraction: true
+  currentRuntimePinsMapVersion: true
+  currentEscapeIsPerPlayer: true
+  manifestCompilerImplemented: true
+  yamlManifestConsumedByCompiler: false
+  currentMapLoaderSupportsCanonicalShelterZones: true
+  currentMapRuntimeReady: false
+  studioTemplateInstalled: false
+  studioTemplateRegistrationValidated: false
+  navigationProbeExecuted: false
 fallbackPaths:
   - pathId: AF_FURNACE_STABILIZE_FALLBACK
     type: guaranteed-alternate-source
