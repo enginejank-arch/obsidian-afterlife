@@ -56,3 +56,10 @@ The following ten direct-child files are compatibility stubs, not additional act
 | `AFTERLIFE UI Design System and Screen Concepts` | [[Design/Client/Ruined Season UI Design System and Screen Concepts]] |
 
 Do not delete these aliases until inbound links, embeds, external references and live-vault dependencies are checked. Edit the Ruined Season destination records, not the stubs.
+
+
+## Progression and shop client extension — OD-072/OD-073
+
+- [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — lobby progression strip, CareerLevel/Prestige profile, daily/weekly Quest Board, dual-route Salvage/Robux shop, copy-aware Locker and responsive input states.
+
+This is an additional client design contract within the existing Ruined Season UI system; it does not create a competing visual language or prove implementation.
