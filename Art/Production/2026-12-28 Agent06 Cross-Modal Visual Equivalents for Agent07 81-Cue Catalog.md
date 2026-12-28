@@ -59,9 +59,9 @@ These are non-critical atmospheric treatments. They must not be mistaken for war
 | Threat.Warden.Attack.Impact | Brief contact-localized value accent and victim/prop reaction only after confirmed impact. | Never play before server-confirmed impact. |
 | Threat.Warden.Recovery | Clear shoulder/arm release and return-to-balance pose. | Recovery does not imply safety until the state ends. |
 | Threat.Warden.Ability.ScentTrace | Authorized Warden-side trail-evidence status or subtle trail-sector motif. | Audience and sector semantics must be confirmed; never mark a Survivor's exact location. |
-| Threat.Warden.Ability.Pounce.Windup | Stronger crouch/coil silhouette and leading-limb separation. | No invented floor radius, countdown or direction. |
+| Threat.Warden.Ability.Pounce.Windup | Visible body load, facing axis and leading-limb separation; use a launch-lane shape only if gameplay supplies the approved lane. | No invented floor radius, countdown or direction. |
 | Threat.Warden.Ability.RootSnare.Warning | Disturbed ground contour and a non-color warning mark, only where the authoritative warning state exists. | Do not outline a trigger volume or reveal hidden trap coordinates unless explicitly authorized. |
-| Threat.Warden.Ability.EchoHowl | Brief forest/branch resonance response plus the existing semantic caption. | Do not use the effect to triangulate the Warden. |
+| Threat.Warden.Ability.EchoHowl | Listening/attention pose plus a short-lived sector cue and restrained forest resonance, without exposing exact location. | Do not use the effect to triangulate the Warden. |
 | Threat.Warden.Ability.ShadowStep.Entry | Controlled concealment transition with stable edge/value fallback. | Do not erase the Warden's silhouette earlier or longer than the gameplay state permits. |
 | Threat.Warden.Ability.ShadowStep.Exit | Distinct reappearance/onset contour aligned to the authoritative exit telegraph. | No guessed emergence point or timing. |
 
@@ -73,10 +73,10 @@ These are non-critical atmospheric treatments. They must not be mistaken for war
 | Threat.Bellman.Attack.Windup | Upright-to-forward loaded pose; isolate the signature upper-body/prop silhouette. | Match only the approved rush wind-up. |
 | Threat.Bellman.Attack.Impact | Brief confirmed contact accent and reaction. | No pre-confirmation hit flash. |
 | Threat.Bellman.Recovery | Clear post-action settle pose and prop return. | Do not imply a guaranteed escape window. |
-| Threat.Bellman.Ability.TollingBell | Bell-network state glyph and existing marked pressure-sector indicator. | Do not create a new sector, direction or range. |
-| Threat.Bellman.Ability.MirrorLure | Mirrored double-contour/suspicious-source motif with the existing "verify" semantic label. | Do not identify the real source or expose hidden player position. |
-| Threat.Bellman.Ability.RideReversal | Existing route-state indicator changes shape/value when the authoritative route segment changes. | Do not animate a ride or close/open a route without the map state. |
-| Threat.Bellman.Ability.Showtime.Windup | Bellman committed-rush silhouette: forward load, visible hands and prop profile. | No extra telegraph time or footprint. |
+| Threat.Bellman.Ability.TollingBell | Distinct signature tolling-prop activation plus the existing marked pressure-sector indicator; keep decorative bells visually separate. | Do not create a new sector, direction or range. |
+| Threat.Bellman.Ability.MirrorLure | Stable mirrored double-contour/suspicious-source motif with the existing "verify" semantic label and a second-channel verification affordance. | Do not identify the real source or expose hidden player position. |
+| Threat.Bellman.Ability.RideReversal | Existing route-state indicator changes shape/value when the authoritative route segment changes; preserve the alternate mandatory route. | Do not animate a ride or close/open a route without the map state. |
+| Threat.Bellman.Ability.Showtime.Windup | Bellman committed-rush silhouette: forward load, visible hands, prop profile and gameplay-provided lane cue. | No extra telegraph time or footprint. |
 
 ### Breaker — Ashglass Foundry
 
@@ -86,11 +86,11 @@ These are non-critical atmospheric treatments. They must not be mistaken for war
 | Threat.Breaker.Attack.Windup | Broad upper-body load, visible head and leading forearms. | Match approved attack phase only. |
 | Threat.Breaker.Attack.Impact | Brief confirmed heavy-impact value pulse and environmental reaction. | No damage or radius inferred from the effect. |
 | Threat.Breaker.Recovery | Weight returns to planted stance; arms/shoulders visibly settle. | Do not imply vulnerability duration beyond gameplay state. |
-| Threat.Breaker.Ability.GroundingBlow.Windup | Heavy lift/braced stance and leading-hand emphasis. | No ground decal radius or impact timing invented. |
+| Threat.Breaker.Ability.GroundingBlow.Windup | Heavy lift/braced stance and leading-hand emphasis; pair with the gameplay-owned bounded impact marker. | No ground decal radius or impact timing invented. |
 | Threat.Breaker.Ability.GroundingBlow.Impact | Confirmed ground-contact accent and approved local reaction. | Only after authoritative impact confirmation. |
-| Threat.Breaker.Ability.RipperCharge.Windup | Low forward charge posture and shoulder-leading contour. | No path arrow or target marker unless approved. |
+| Threat.Breaker.Ability.RipperCharge.Windup | Low forward charge posture, shoulder-leading contour and gameplay-provided lane cue. | No path arrow or target marker unless approved. |
 | Threat.Breaker.Ability.RipperCharge.Impact | Confirmed collision/contact accent. | No hit claim before the event. |
-| Threat.Breaker.Ability.ForgeLock.Warning | Clamp/lock icon and existing route-status presentation. | Do not draw a new blocked area or alternate route. |
+| Threat.Breaker.Ability.ForgeLock.Warning | Mechanical interaction/lock sequence and existing route-status presentation, including the authorized alternate route or emergency-release state. | Do not draw a new blocked area or alternate route. |
 | Threat.Breaker.Ability.TemperedHide.Activated | More closed, braced defensive posture and a clearly readable slower-state label/pose shift. | No glow-only signal, armor plate or implied damage reduction unless the approved ability presentation explicitly requires it. |
 
 ## 5. Environmental Controller equivalents — 19 cues
