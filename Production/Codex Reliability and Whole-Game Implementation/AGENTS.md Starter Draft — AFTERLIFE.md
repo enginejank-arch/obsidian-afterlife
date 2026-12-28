@@ -92,3 +92,7 @@ Do not preload every candidate brief or research document for an unrelated task.
 - Nested publishing is non-atomic; child assets can remain after failure and replay can duplicate them. Track publish operation ID/source hash and reconcile inventory/Output before retry. Never blind-retry UploadFailed or RateLimited.
 - Distinguish edit-time Assistant instance edits from runtime behavior requiring scripts/services.
 - generate_animation is standard R15 humanoid-only up to 10 seconds; no custom/Advanced R15 or environmental Threat rig assumption.
+
+- For AssetService:CreatePlatformContentAsync, use a unique publish operation ID and source hash; nested children can remain after root failure, so reconcile before retry. Preserve root Content URI; original DataModel references remain unchanged until a separate reviewed update.
+- Review Studio Output for skipped derived-data warnings even when the root call succeeds. AudioTextToSpeech is not the authored audio import route.
+- Record AI generation prompt/tool/input/parameters/source/output in the asset ledger. R15 animation generation supports standard humanoid rigs only; never map it to Tempest/Wildfire.
