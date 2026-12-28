@@ -1,0 +1,142 @@
+# 103 — AFTERLIFE Codex Swarm Execution Packet
+
+**Status:** Active execution directive  
+**Owner:** Codex (repository implementation, Studio deployment and verification)  
+**Source of truth:** `enginejank-arch/Afterlife`  
+**Knowledge mirror:** `enginejank-arch/obsidian-afterlife`  
+**Companion plan:** Research/102, sections 21–23
+
+## Mission
+
+Complete AFTERLIFE as an integrated, secure, polished Roblox multiplayer survival-horror experience. Codex owns implementation in GitHub and deployment/configuration in Roblox Studio through a working Roblox Studio MCP/integration. The owner performs no manual code copying or deployment steps.
+
+Do not stop at documentation, scaffolding, module presence or authored tests. Deliver working vertical slices, integration, executed verification and Studio evidence. Continue repository-side implementation if Studio MCP is unavailable, but explicitly record that deployment gate as blocked rather than claiming success.
+
+## Mandatory first actions
+
+1. Fetch the latest active branch head and re-inventory every open PR, base/head SHA, changed file and dependency. There is a large stacked draft-PR surface; do not create duplicate foundation branches.
+2. Build a dependency graph and one integration branch/lead. Identify duplicate/overlapping work and reconcile stack order before merging.
+3. Resolve the OD-067 vs OD-070 party/Threat eligibility contradiction using the canonical owner-decision register. Until owner resolution, enforce the canonical OD-067 rule and do not merge the conflicting behavior in PR #32.
+4. Re-read Research/102 and the relevant canonical Research/Design/Decisions documents before changing policy, economy, map identity, data schemas or runtime topology.
+5. Check actual available Roblox Studio MCP tools and current connected place identity. Never infer live connection from GitHub access or dashboard URLs.
+
+## Parallel work allocation
+
+Use isolated worktrees/branches. Every worker must declare owned files, upstream contract, base SHA, output, tests actually executed and blockers. No concurrent edits to shared bootstrap, catalog, persistence aggregate or canonical policy files.
+
+### Backward acceptance workers
+
+**B0 — Match terminal/recovery**
+- Complete per-player escape outcomes, terminal-state policy, disconnect handling, immutable results, reward obligations, durable grant ledger, return ledger, retry/reconciliation and shutdown integration.
+- Inspect existing aggregate ownership before adding stores or schemas.
+- Add fault-injection tests for duplicate calls, unknown writes, retry after restart, player departure, shutdown deadline and partial return.
+- Acceptance: no duplicate grant, no lost obligation, no false success when outcome is unknown.
+
+**B1 — Five-map acceptance**
+- Complete canonical map dossiers/manifests for Forgotten Valley, Ashglass Foundry, Rookery Fairgrounds, Hollow Forest and Cinderline Ridge.
+- Cross-reference objective DAGs, resource/shelter/extraction markers, spawn safety, traversal routes, threat counterplay, hazards, audio/lighting identity and streaming/performance.
+- Generate missing source-authored map templates/assets only where the project's asset workflow supports it. Do not mark RuntimeReady until actual authored templates and required markers validate.
+- Acceptance: all five maps pass manifest/structural checks and Studio physical traversal checks. Future placeholders remain excluded.
+
+**B2 — Client acceptance**
+- Complete lobby queue status/cancel/recovery, match HUD, role reveal, objective/inventory/crafting feedback, threat controls, results, rewards and requeue.
+- Provide keyboard, touch, gamepad, safe-area, scalable text, color-independent state and reduced-motion/audio support.
+- Bind every screen to authoritative snapshots and validated intents; never optimistically grant roles, items, currency or outcomes.
+- Acceptance: complete player journey has explicit pending/success/failure feedback and no dead-end state.
+
+**B3 — Security/reliability**
+- Threat-model every RemoteEvent/RemoteFunction, ProximityPrompt, purchase, movement action, DataStore mutation, queue operation and teleport transition.
+- Implement/verify payload schemas, bounds, server rate limits, permission/phase checks, movement validation, prompt anchor ownership, idempotency and replay protection.
+- Acceptance: adversarial tests cover malformed payloads, prompt range/frequency spoofing, client movement manipulation, duplicated transactions, queue lease takeover and ambiguous writes.
+
+### Forward implementation workers
+
+**F0 — Integration lead**
+- Own PR reconciliation, canonical dependency graph, source mappings, startup composition, readiness gates, shared catalog and merge order.
+- No policy invention. No production identifiers invented.
+
+**F1 — Matchmaking/transfer**
+- Complete durable dispatch consumption and composite MatchId transfer only after reviewing the Phase-A MatchRecordRepository contract and explicit migration requirements.
+- Preserve LaunchUnknown and individual per-player retry semantics; never relaunch the entire roster after ambiguous transfer.
+- MessagingService is a best-effort wake-up only; durable queue state and polling/reconciliation remain authoritative.
+- Acceptance: multi-lobby dispatch, worker lease takeover, partial teleport failure, server restart and arrival admission tests.
+
+**F2 — MatchPlace composition**
+- Implement the actual composition root described by PR #50. Construct every provider/service exactly once, inject required dependencies, enforce startup gates and unwind in reverse dependency order.
+- Resolve all missing providers and required policy injections; do not use fake no-op success providers for production paths.
+- Acceptance: dependency completeness tests, startup failure tests, teardown/shutdown tests and a complete runtime lifecycle test.
+
+**F3 — Core gameplay**
+- Implement MovementValidator, ResourceService, CraftingService, ShelterService, ThreatService, CombatService and SurvivorStateService.
+- Integrate ObjectiveInteractionAdapter and InventoryService after ItemCatalog, InventoryRules and movement/security dependencies are complete.
+- Preserve server authority and atomic transaction semantics across inventory, resources, crafting, shelter, combat and objectives.
+- Acceptance: end-to-end server-side mechanics tests and exploit/fault tests.
+
+**F4 — Map runtime**
+- Implement map template loading, manifest validation, all-five map registration, spawn setup, objective/resource/shelter/extraction binding, disaster/threat controller compatibility and cleanup.
+- Keep the all-five readiness gate fail-closed until every required map passes.
+- Acceptance: each map loads and plays in Studio; no missing marker/template references; mobile navigation and performance checks recorded.
+
+**F5 — Progression/commerce**
+- Complete profile progression, passive currency, levels, daily/weekly quests, cosmetic ownership/catalog, developer products, Robux purchase paths, shop UI, preview assets and idempotent receipts/reward recovery.
+- Preserve noncompetitive cosmetic constraints and the approved approximate 100x earned-currency pricing direction. Reconcile exact catalog/prices/grants with owner-approved source documents.
+- Keep commerce hard-disabled until identifiers, grants, migration and purchase sandbox verification are approved.
+- Acceptance: purchase/retry/duplicate receipt/rejoin tests; no duplicate grant or lost entitlement.
+
+**F6 — Studio integration/release**
+- Deploy to the correct places using the actual Studio MCP. Verify universe/place identity and place topology before modifying.
+- Add runtime logging, DataStore/MemoryStore budget telemetry, matchmaking health, migration/rollback and operational runbooks.
+- Acceptance: published staging multiplayer run, fault injection, performance/security review, all-five-map match and explicit owner release approval.
+
+## Roblox implementation rules
+
+- Never trust client arguments, client-reported position, local UI state, ProximityPrompt settings or client-created instances as authority.
+- Validate every state-changing action on the server: schema, bounds, permission, phase, ownership, distance, line of sight, cooldown, rate and state transition.
+- ProximityPrompt activation is client-triggerable at arbitrary range/frequency. Server-check intended prompt, player state, server-observed distance and rate; ensure interaction anchors cannot be moved by client network ownership.
+- Treat character physics/network ownership as a distinct threat boundary. Implement a measured MovementValidator or run a dedicated server-authority movement prototype; do not assume either mode is already active.
+- Use UpdateAsync for concurrency-sensitive durable records; transform callbacks must not yield. Serialize per-key writes and retries in order. Use bounded exponential backoff with jitter and durable operation IDs to reconcile unknown outcomes.
+- Use MemoryStore for ephemeral high-throughput queue/lease coordination, not durable profiles, result records or rewards. Expiration never replaces reconciliation.
+- MessagingService delivery is best effort; never make it the only dispatch or recovery mechanism.
+- Prefer Roblox's modular Audio API for new systems. Audio is presentation only and cannot reveal hidden threat location or authoritative state.
+- Teleport data is untrusted context, not durable role/roster/reward authority. Handle TeleportAsync errors and TeleportInitFailed with per-player attempt correlation.
+- Every test report must separate authored, executed locally, Luau-analyzed, TestEZ-executed, Studio-executed, staging-multiplayer and human-playtested evidence.
+
+## Official Roblox references
+
+- https://create.roblox.com/docs/scripting/security/security-tactics
+- https://create.roblox.com/docs/scripting/security/client-server-boundary
+- https://create.roblox.com/docs/scripting/security/network-ownership
+- https://create.roblox.com/docs/cloud-services/data-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/memory-stores
+- https://create.roblox.com/docs/cloud-services/memory-stores/best-practices
+- https://create.roblox.com/docs/cloud-services/data-stores-vs-memory-stores
+- https://create.roblox.com/docs/reference/engine/classes/MessagingService
+- https://create.roblox.com/docs/audio/objects
+- https://create.roblox.com/docs/projects/server-authority
+- https://create.roblox.com/docs/projects/teleport
+
+## Definition of complete
+
+AFTERLIFE is not complete when source files exist. It is complete when:
+1. Lobby matchmaking reliably forms and transfers valid groups.
+2. Server assigns roles under approved policy.
+3. A match loads each of the five production maps correctly.
+4. Survivors can gather, craft, shelter, complete objectives and individually escape.
+5. Threat controllers have distinct readable, counterable gameplay.
+6. Disasters/hazards function with fair telegraphs and recovery windows.
+7. Match terminal outcomes, results, rewards and returns are durable and idempotent.
+8. Progression, quests, cosmetic economy and purchases work without duplication or loss.
+9. Client interfaces, input, accessibility, audiovisual feedback and performance meet acceptance.
+10. Tests run; Studio/staging multiplayer evidence exists; unresolved risks are explicit.
+11. Codex deploys to the correct Roblox places via Studio MCP and reports verified place IDs, deployed revision and test evidence.
+12. No manual code copy or deployment task is assigned to the owner.
+
+## Current known critical blockers from PR descriptions
+
+- PR #56: durable dispatch outbox is not yet consumed; composite MatchId transfer/migration remains deferred; zero PlaceId sentinels; all five maps RuntimeReady=false; queue client controls and MatchPlace gameplay composition incomplete; 58 tests not executed.
+- PR #54: ObjectiveInteractionAdapter and InventoryService are not constructed by MatchPlaceBootstrap; ItemCatalog/InventoryRules/MovementValidator missing; Resource/Crafting/Shelter/individual escape/client feedback missing; map templates/markers absent; no runtime verification.
+- PR #53: all-five readiness gate exists but no map is made runtime-ready.
+- PR #50: composition contract exists, actual composition root remains required.
+- PR #32: OD-067/OD-070 conflict must be resolved before integration.
+
+Re-fetch these PRs and current branch state before acting; descriptions can become stale as implementation proceeds.
