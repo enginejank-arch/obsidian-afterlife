@@ -195,6 +195,7 @@ function MapGreyboxFactory.Build(mapId: string): (Model?, string?)
 			local region = marker(hazards, "HAZARD_REGION_" .. tostring(index), Vector3.new(-130 + index * 38, 5, 25), Vector3.new(52, 18, 48), palette.accent)
 			region:SetAttribute("RegionIndex", index)
 			region:SetAttribute("RegionLabel", label)
+			region.Transparency = 1
 			region.CanQuery = true
 			region:SetAttribute("HazardEligible", true)
 		end
