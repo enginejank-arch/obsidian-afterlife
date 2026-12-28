@@ -202,7 +202,7 @@ See [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and R
 
 ## Manifest-to-runtime conformance findings
 
-The next implementation handoff is [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]. It records exact mismatches among the five YAML manifests, SharedCatalog, MapManifestCatalog, greybox generator/validator and server adapters. Do not treat map ID/reference coverage as proof of runtime compatibility: generated objective/extraction markers and ability definitions currently omit fields required by runtime adapters, and the validator's hard-coded expected dependency table misses two YAML optional-objective dependencies.
+The next implementation handoff is [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]]. It records exact mismatches among the five YAML manifests, SharedCatalog, MapManifestCatalog, greybox generator/validator and server adapters. Do not treat map ID/reference coverage as proof of runtime compatibility: generated objective/extraction markers and ability definitions currently omit fields required by runtime adapters, and the validator's hard-coded expected dependency table is not a YAML validator; a direct cross-check found at least one conflict for Rookery RF_RESTORE_PUBLIC_LIGHTS (the YAML depends on RF_RESTORE_FAIR_POWER, while the validator expects no dependency).
 
 Keep all five manifests design-only and RuntimeReady=false until the canonical manifest compiler, marker adapters, item-consumption transaction, effect bindings, template hierarchy and physical traversal checks agree.
 
