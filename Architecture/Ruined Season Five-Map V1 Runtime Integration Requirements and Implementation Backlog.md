@@ -208,3 +208,17 @@ No tests, Studio/runtime execution, asset import, publishing or playtesting were
 See [[Architecture/Ruined Season OD-067 Five-Map Social Lobby and Matchmaking Architecture]]. This is a separate social-lobby/matchmaking workstream and must be reconciled with the existing five-map runtime backlog. Social lobby capacity is 1–24; standard match capacity is 2–12, with exactly one human Threat Controller and 1–11 Survivors. Matchmaking targets 12 players over an approximately 30-second fill window, launches a valid full roster immediately, and may launch a valid underfilled roster when the window expires. Party integrity is mandatory. The five stable MapIds must be served by one shared catalog and validated consistently through voting, reservation, arrival, role context, map loading and objectives.
 
 **Execution boundary:** Architecture only. No source modules, client UI, Studio/runtime tests, publishing or deployment were changed/performed in this documentation pass. 
+
+## Platform research delta — streaming, security, physics and accessibility — 27 December 2026
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]].
+
+Add the following to the implementation backlog and its exit evidence:
+- streaming-safe interaction lifecycle, stable InteractionId resolution and stream-out/revisit state restoration;
+- server-side ProximityPrompt and remote validation with server-measured range/LOS/work-time/rate/idempotency;
+- per-asset collision, physics ownership and state-authority declarations;
+- reliable authoritative event/snapshot semantics for all critical match and hazard state; UnreliableRemoteEvent only for disposable presentation;
+- Roblox preferred text/transparency/reduced-motion preferences and separate audio groups;
+- streaming minimum-radius stress tests, low-end mobile MicroProfiler/memory evidence, and stream-out/revisit traversal tests.
+
+This research changes design and validation requirements; it does not mean those systems have been implemented or tested. The live Creator Hub documentation and current source contracts must be rechecked at implementation time.
