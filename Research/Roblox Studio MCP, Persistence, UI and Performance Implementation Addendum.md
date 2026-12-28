@@ -376,3 +376,18 @@ Important clarifications:
 - Rojo Syncback is a one-time import and may delete/rewrite. Use a scoped disposable branch and dry-run.
 
 This addendum does not establish that Roblox Studio MCP is connected in any current session.
+
+## AssetService partial publishing and AI generation update — 27 December 2026
+
+Load [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §12 before any Studio MCP asset generation or publishing.
+
+Critical updates:
+- AssetService:CreatePlatformContentAsync is a creator-tool API requiring AssetCreateUpdate and the relevant MCP asset:write scope, not an ordinary live-game upload loop.
+- Model publishing can upload nested EditableMesh/EditableImage content before root. Child assets remain if root upload fails; retry can create duplicates. Log operation ID/source hash, collect structured error fields and Output warnings, reconcile child/root inventory before retry.
+- It returns only root version-pinned Content and doesn't rewrite the original DataModel. Update local references in a separate reviewed edit.
+- Some derived data may be skipped with warnings while root publish succeeds. Essential missing content blocks acceptance.
+- The current generated R15 animation tool is standard R15 humanoid-only up to ten seconds. Advanced R15/custom/non-humanoid targets need a different workflow; Tempest/Wildfire remain environmental.
+- Studio AI generation is edit-time candidate authoring, not runtime state behavior. Use the asset ledger to preserve prompt, generator, source hash, output and exact asset permission.
+- AudioTextToSpeech is a Studio-only AssetService input, not a generic audio file importer for the cue library.
+
+Use the updated [[Production/Asset Rights, Permission and Runtime Load Ledger — Template]] §§9–10 and [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]] §§9–10.
