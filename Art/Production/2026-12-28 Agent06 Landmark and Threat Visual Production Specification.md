@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-Convert the five-map portfolio into buildable visual families with unmistakable silhouettes, grounded landmark storytelling, consistent material grammar and explicit integration boundaries. The first Roblox implementation is a non-interactive landmark silhouette study only. It remains separate from gameplay markers and must not be copied into production map templates.
+Convert the five-map portfolio into buildable visual families with unmistakable silhouettes, grounded landmark storytelling, consistent material grammar and explicit integration boundaries. The first Roblox implementation is a non-interactive landmark silhouette study only. The current script authors 17 landmark assemblies comprising 72 static decorative Parts across the five map models. It remains separate from gameplay markers and must not be copied into production map templates.
 
 ## 2. Cross-map visual grammar
 
