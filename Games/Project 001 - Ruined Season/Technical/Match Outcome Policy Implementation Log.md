@@ -7,11 +7,11 @@
 ## Source implementation
 
 Repository: [enginejank-arch/Afterlife](https://github.com/enginejank-arch/Afterlife)  
-Implementation PR: [#38 — versioned disconnect and survivor victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/38)  
-Branch: `codex/rs-outcome-policy-foundation`  
-Parent implementation: [PR #36 — canonical Survivor participant state service](https://github.com/enginejank-arch/Afterlife/pull/36)
+Implementation PR: [#38 — versioned disconnect and survivor victory policy foundations](https://github.com/enginejank-arch/Afterlife/pull/39)  
+Branch: `codex/rs-outcome-policy-on-combat`  
+Stack: [PR #36 — canonical Survivor participant state service](https://github.com/enginejank-arch/Afterlife/pull/36) → [PR #37 — server-authoritative combat effects and revive lifecycle](https://github.com/enginejank-arch/Afterlife/pull/37) → [PR #39 — outcome-policy foundations](https://github.com/enginejank-arch/Afterlife/pull/39)
 
-The draft adds:
+The draft is stacked after PR #37 so its test-project changes preserve the combat test registration. It adds:
 
 - `DisconnectPolicy.lua`: pure decisions for disconnect, verified rejoin, grace expiry, pre-start disconnect and infrastructure failure.
 - `SurvivorVictoryPolicy.lua`: evaluates canonical individual participant states; it does not treat team extraction readiness as an individual escape.
@@ -47,7 +47,7 @@ This PR is a policy/state foundation, not the complete match lifecycle:
 
 - Policy test cases are authored and registered; they have **not** been executed in Roblox Studio.
 - No Luau parser/build, live DataStore/TeleportService test, target-place runtime test, asset validation, publish or deployment is claimed.
-- PR #38 is a draft and remains unmerged.
+- PR #39 is a draft and remains unmerged.
 - Static source additions are not evidence that any match can currently be played.
 
 ## Next implementation dependencies
