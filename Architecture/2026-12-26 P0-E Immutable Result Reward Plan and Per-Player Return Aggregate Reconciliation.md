@@ -1,7 +1,7 @@
 # Ruined Season — P0-E Immutable Result, Reward Plan and Per-Player Return Aggregate Reconciliation
 
 **Date:** 26 December 2026  
-**Status:** Source-aligned durable result design; proposed, owner approval pending  
+**Status:** Aggregate ownership approved OD-013–OD-017; exact schema/key, policy and return transport parameters remain owner gates; source implementation increment in draft PR #18.  
 **Source baseline:** MatchService.ResolveMatch, RewardService, PlayerDataService, MatchBackend and current result/return contracts  
 **Execution boundary:** Vault-only design/documentation. No game source edits, tests, Studio/runtime execution, publishing, deployment or playtesting.
 
@@ -236,14 +236,24 @@ The newly drafted RewardOutboxRepository/Dispatcher contract is a valid alternat
 - [x] Two-ledger profile replay protocol specified.
 - [x] Return transport gap identified; no invented destination policy.
 - [x] Separate RewardOutboxRepository marked as alternative, not competing V1 authority.
-- [ ] Owner approval of unified aggregate and return transport boundary.
-- [ ] MatchResults/Reward/Return/MatchBackend contracts reconciled.
-- [ ] Source implementation separately authorized.
-- [ ] Verification separately authorized.
+- [x] Owner approval of unified per-MatchId aggregate ownership (OD-013–OD-017).
+- [ ] Exact schema/key and storage provider configuration owner-approved.
+- [ ] Return destination, fallback, continuity, retry/grace and retention policies finalized.
+- [ ] MatchResults/Reward/Return/MatchBackend contracts reconciled end-to-end.
+- [x] Source implementation authorized by the owner's current implementation priority.
+- [ ] Deterministic repository tests executed.
+- [ ] Live Roblox runtime verification separately authorized and performed.
 
-**No game source files were modified. No tests, Studio/runtime execution, publishing, deployment or playtesting occurred.**
+**At the time of this original design note, no game source files were modified and no tests/runtime execution were performed. See the 28 December implementation addendum below for subsequent source work.**
 
 
 ## Exact tuple and return transport follow-on
 
 See [[2026-12-26 P0-E Exact Result Finalization and Return Transfer Tuple Reconciliation]] for exact MatchService finalization statuses, ResultId/fingerprint replay, RewardPolicy/RewardService separation, ReturnTransferBackend and ReturnArrivalService boundaries, and destination-confirmed per-player return. The current source does not implement these APIs.
+
+
+## Source implementation addendum — 28 December 2026
+
+The first MatchResultsRepository source increment is committed to `enginejank-arch/Afterlife`, branch `codex/rs-durable-results-repository`, draft stacked PR [#18](https://github.com/enginejank-arch/Afterlife/pull/18), current commit `8e5ce5b989b6c37592c9b5bd12c25dc7c8fd2e9c`. The module accepts injected Store, KeyBuilder, SchemaVersion, ClaimLeaseSeconds and ReturnFailurePolicy dependencies; no storage key/schema or retry/destination policy is defaulted.
+
+The module implements the aggregate persistence and ledger transition boundary, but is not yet integrated into MatchService, MatchPlaceBootstrap, RewardService or ReturnToHubCoordinator. Twenty-one deterministic service-double tests are authored/registered but not executed. The earlier 23 passing tests remain deterministic source/contract checks only. No live DataStore or Roblox multiplayer operation is claimed.
