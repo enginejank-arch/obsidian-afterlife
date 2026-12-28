@@ -94,3 +94,13 @@ Ruined Season-specific requirements remain project-scoped. Portfolio-wide standa
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Codex Handoff Specification]] — reconciled implementation contract, Codex boundaries and acceptance criteria.
 
 - [[Games/Project 001 - Ruined Season/Design/Lobby/Ruined Season Shop Preview Asset Authoring Guide]] — local Model preview and Survivor Accessory try-on asset contract and QA.
+
+
+## Progression, Salvage and quests — OD-072/OD-073
+
+- [[Design/Progression/README - Progression Design]] — navigation for the full progression and quest domain.
+- [[Architecture/Ruined Season Salvage Economy, Progression and Prestige Architecture]] — Salvage sources/sinks, dual-route cosmetic purchase, XP curve, CareerLevel and optional Prestige.
+- [[Design/Progression/Ruined Season Daily and Weekly Quest Board Specification]] — role/map-neutral daily quests, flexible weekly objectives and persistent Threat specialist contract.
+- [[API Contracts/ProgressionService, QuestService and EconomyService - API Contract]] — typed server ownership and transaction contract.
+- [[Design/Client/Ruined Season Progression HUD, Quest Board and Dual-Route Shop UI]] — progression HUD, profile, Quest Board and dual-route Shop.
+- [[Production/Ruined Season Shop Catalog Expansion/README - Shop Catalog Expansion]] — full catalog and implementation workstream navigation.
