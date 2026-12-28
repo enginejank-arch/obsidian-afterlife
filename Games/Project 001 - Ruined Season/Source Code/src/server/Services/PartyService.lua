@@ -1,8 +1,9 @@
 --!strict
 -- RUINED SEASON | PartyService
 -- Party identity is deliberately separate from the 1–24 social LobbyService.
--- Premade parties are indivisible Survivor groups; solo players remain eligible
--- for either Survivor or the single human Threat Controller role.
+-- Premade parties are indivisible queue groups; every member remains eligible
+-- for either Survivor or the single human Threat Controller during initial role assignment.
+-- Active-match public backfill remains Survivor-only.
 
 local PartyService = {}
 PartyService.__index = PartyService
@@ -298,7 +299,7 @@ function PartyService:_groupSnapshot(groupKind: string, group: any, soloUserId: 
 		groupGeneration = group.Generation
 		groupRevision = group.Revision
 		queuedAt = group.QueuedAt
-		roleEligibility = "SurvivorOnly"
+		roleEligibility = "ControllerOrSurvivor"
 	else
 		local member = memberInLobby(lobby, soloUserId)
 		if member == nil then return nil end

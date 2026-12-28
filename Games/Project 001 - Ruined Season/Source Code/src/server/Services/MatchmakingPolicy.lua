@@ -1,7 +1,8 @@
 --!strict
 -- RUINED SEASON | MatchmakingPolicy
 -- Pure deterministic whole-party roster packing for OD-060/065/066/067.
--- Premade parties are Survivor-only; solo players are the only Controller candidates.
+-- Party/group identity is an atomic allocation unit, not a Threat-role exclusion. Every
+-- member of an admitted group remains eligible for the single Threat role.
 
 local MapCatalog = require(script.Parent:WaitForChild("MapCatalog"))
 local Policy = {}
@@ -49,11 +50,15 @@ local function copyGroup(group: any)
 		return a.JoinOrder < b.JoinOrder
 	end)
 	if group.GroupKind == "Party" then
-		if #members < 2 or #members > 3 or group.RoleEligibility ~= "SurvivorOnly" then return nil end
+		if #members < 2 or #members > 3
+			or (group.RoleEligibility ~= "SurvivorOnly" and group.RoleEligibility ~= "ControllerOrSurvivor") then return nil end
 	else
 		if #members ~= 1 or group.RoleEligibility ~= "ControllerOrSurvivor" then return nil end
 	end
 	local result = table.clone(group)
+	-- Normalize legacy SurvivorOnly party queue snapshots. OD-070 supersedes
+	-- the role restriction; atomic group admission remains unchanged.
+	result.RoleEligibility = "ControllerOrSurvivor"
 	result.Members = members
 	return result
 end
@@ -100,9 +105,8 @@ function Policy.BuildRoster(groups: {any}, mapId: string, now: number, config: a
 		end
 	end
 
-	-- Subset-sum is bounded by the 12-player cap. Keep separate states for
-	-- controller-eligible and Survivor-only subsets. A roster without a solo
-	-- controller candidate is never launchable, regardless of its size.
+	-- Subset-sum is bounded by the 12-player cap. RoleEligibility is normalized
+	-- for complete groups; a party member can supply the match's Threat role.
 	local bestBySize: {[number]: {[boolean]: any}} = {
 		[0] = {
 			[false] = { Groups = {}, Indices = {} },
