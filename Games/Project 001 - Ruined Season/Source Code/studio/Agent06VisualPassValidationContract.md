@@ -17,7 +17,7 @@ Protect the boundary between decorative visual greybox dressing and gameplay-aut
 - Every decorative BasePart carries PrototypeOnly=true and Anchored=true.
 - Decorative BaseParts have CanCollide=false, CanTouch=false and CanQuery=false.
 - No executable scripts, prompts, click detectors, Sound instances, Humanoids, AnimationControllers or Animators exist in any prototype folder.
-- No BasePart name is an exact gameplay-semantic token or combines one with a marker, volume, zone, trigger, anchor, node, target, point, pickup or interactable identifier. Descriptive signage names remain permitted.
+- No BasePart name is an exact gameplay-semantic token or combines one with a marker, volume, zone, trigger, anchor, node, target, point, pickup, interactable, interaction, prompt, boundary, route, exit, checkpoint or gate identifier. Descriptive signage names remain permitted.
 - Prototype lights have shadows disabled.
 - The map model itself remains RuntimeReady=false and has all three prototype status attributes.
 - Reports part, light, GUI and transparent-part counts for later review.
