@@ -34,6 +34,7 @@ function MatchArrivalService.new(dependencies: any)
 	self._retryBaseDelay = dependencies.RetryBaseDelaySeconds or 1
 	self._connection = nil
 	self._admitting = {}
+	self._rosterCompletedMatches = {}
 	self.PlayerAdmitted = Instance.new("BindableEvent")
 	self.RosterCompleted = Instance.new("BindableEvent")
 	self._started = false
@@ -64,12 +65,52 @@ function MatchArrivalService:HandlePlayerAdded(player: any)
 		return false, "UntrustedTeleportSource"
 	end
 	local transferData = joinData.TeleportData
-	if typeof(transferData.LobbyId) ~= "string" or typeof(transferData.MatchId) ~= "string" then
+	if typeof(transferData.MatchId) ~= "string" then return false, "InvalidTransferData" end
+	local isComposite = typeof(transferData.GroupId) == "string"
+		and typeof(transferData.PlayerTransferAttemptIds) == "table"
+	if not isComposite and typeof(transferData.LobbyId) ~= "string" then
 		return false, "InvalidTransferData"
 	end
 
 	-- TeleportData is only a lookup hint. MatchBackend verifies the durable
-	-- roster, MatchId, and actual reserved-server identity before admitting.
+	-- roster, group, exact player attempt and actual reserved-server identity.
+	if isComposite then
+		local transferAttemptId = transferData.PlayerTransferAttemptIds[tostring(player.UserId)]
+		if typeof(transferAttemptId) ~= "string" or transferAttemptId == "" then
+			return false, "InvalidTransferData"
+		end
+		local lastCompositeReason = "Pending"
+		for attempt = 1, self._retryAttempts do
+			local accepted, result = self._backend:RecordCompositeArrival(
+				transferData.MatchId,
+				transferData.GroupId,
+				player,
+				self._privateServerId,
+				transferAttemptId
+			)
+			if accepted then
+				if typeof(result) == "table" then
+					player:SetAttribute("RuinedSeasonLobbyJoinedAt", result.JoinedAt)
+					player:SetAttribute("RuinedSeasonLobbyJoinOrder", result.JoinOrder)
+					if result.Status == "Completed" and not self._rosterCompletedMatches[transferData.MatchId] then
+						local matchRecord, recordReason = self._backend:GetCompositeMatchRecord(
+							transferData.MatchId, self._privateServerId
+						)
+						if matchRecord == nil then return false, recordReason or "Pending" end
+						self._rosterCompletedMatches[transferData.MatchId] = true
+						self.RosterCompleted:Fire(matchRecord)
+					end
+					return true, result
+				end
+				return true, result
+			end
+			lastCompositeReason = result or "Pending"
+			if lastCompositeReason ~= "Pending" or attempt == self._retryAttempts then break end
+			task.wait(math.min(8, self._retryBaseDelay * (2 ^ (attempt - 1))))
+		end
+		return false, lastCompositeReason
+	end
+
 	local lastReason = "Pending"
 	for attempt = 1, self._retryAttempts do
 		local accepted, result = self._backend:RecordArrival(
