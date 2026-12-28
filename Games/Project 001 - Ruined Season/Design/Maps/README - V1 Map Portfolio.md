@@ -201,3 +201,8 @@ The runtime catalog, YAML manifests and greybox authoring pipeline now share the
 The generator sets NodeInstanceId equal to ManifestNodeId and labels it CanonicalDesignIdentityOnly. This is a stable design identity, not a runtime resource definition. ResourceId and Quantity remain unset pending owner approval. The resource compiler requires the physical node's RegionId to match its ResourceId group's RegionId and rejects node IDs not in the canonical set.
 
 See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]] for the map-by-map resource, crafting, shelter, hazard, Threat, lighting and physical verification gaps. All five maps remain MapVersion=TBD, DesignOnly and RuntimeReady=false.
+
+
+## 2026-12-28 — hazard region volume contract
+
+MapLoader now requires the HazardZones folder to contain exactly one region folder for every compiled RegionId. Each folder's Name and RegionId attribute must match, and it must contain an anchored positive-size RegionVolume BasePart. This establishes spatial references for MapHazardService; it does not implement the hazard effect lifecycle. HazardWarnings/HazardEffects assets and wildfire FuelLoad/SpreadDelaySeconds/ConnectedRegions remain open. See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]].
