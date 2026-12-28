@@ -1009,3 +1009,18 @@ The Agent 2 disconnect recovery question remains open: MatchService marks a user
 - ThreatController distinguishes server-reported Unavailable/Rejected from NotFound and shows a compact actionable unavailable state for Threat players, restoring the player camera and hiding in-play controls. Non-Threat NotFound remains hidden.
 - Survivor connection failures use concise player-facing unavailable/incomplete guidance; partial publication states that other domains synchronize independently.
 - GitHub Actions run #372 passed three Rojo builds, 109 Luau compiles and 36 registered test-path checks. No Studio/TestEZ/device/multiplayer/live-service verification is claimed.
+
+## Local source reconciliation — 2026-12-28
+
+Reconciled the currently available source checkout at `D:\Downloads\ruined season\ruined season` against the release gates above. This checkout is separate from the vault and contains its own `src/`, `Design/`, `tests/`, Rojo project files and README. The available source README and current tree still describe a foundation rather than a launch-ready game.
+
+Current local evidence:
+
+- 24 Lua source files are present under `src/`. The tree includes server services, a MatchPlace bootstrap and WaitingRoom bootstrap, but no production client/shared source tree is present in this checkout.
+- `MultiplayerConfig.lua` still sets both `LobbyPlaceId` and `MatchPlaceId` to zero sentinels; these are owner-supplied deployment values and must not be invented.
+- `Design/Maps/` contains encounter-flow documents and YAML manifest drafts, but this does not establish authored map assets or runtime-ready maps.
+- The source README explicitly says MatchPlace gameplay composition and multiple V1 systems remain incomplete. Its older dated continuation entries are not current release evidence and must be read against the actual source tree.
+- The vault's later entries cite CI checks on PR branches (including 109 Luau compiles and 36 registered test paths). Those checks do not prove that the separate local source checkout contains the same merged revision or that the game works in Studio/live Roblox.
+- The source repository's Git metadata cannot currently be read by this sandbox due to Git's dubious-ownership check. No global Git safe-directory setting was changed. Therefore source HEAD, branch, divergence and sync status remain unverified.
+
+Release assessment: **not launch-ready**. The hard blockers remain production PlaceIds, complete MatchPlace composition, authored/runtime-ready maps and player-facing gameplay, client integration, approved result/reward/disconnect policies, monetization configuration, and operational/live verification. The next engineering increment should first make the source checkout identity and sync state verifiable, then close the highest-priority runtime composition gaps without weakening fail-closed gates or fabricating owner-controlled values. Only verification and sync checks have been run or are authorized under the current project instruction; no playtest, publish or deployment was performed.
