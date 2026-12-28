@@ -8,7 +8,12 @@
 
 ## 1. Source evidence
 
-Agent 07's current draft contains:
+Agent 07's current draft contains (source PR: [Afterlife PR #86](https://github.com/enginejank-arch/Afterlife/pull/86)):
+
+- AudioCueCatalog.lua blob SHA: 06246993a91b05264246ef857d527c3d2a0aee82.
+- AudioAbilityCueMap.lua blob SHA: 64c41cfc77a0141e07fff951cf4081ad5ffa0106.
+
+
 - **81 semantic cue definitions** in AudioCueCatalog.lua.
 - **21 AbilityId entries** in AudioAbilityCueMap.lua.
 - **30 phase-to-cue mapping entries**, referencing 29 unique cue IDs (some shared recovery cues are reused).
