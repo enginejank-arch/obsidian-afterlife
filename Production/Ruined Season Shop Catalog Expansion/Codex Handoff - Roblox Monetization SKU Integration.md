@@ -109,37 +109,86 @@ Follow [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, T
 - If Managed Pricing is enabled, ensure the shop UI price always matches the Roblox purchase prompt.
 - Do not enable Managed Pricing or edit Creator Hub defaults automatically; report eligibility and request owner action.
 
-## Phase 4 — UI and player trust
 
-- Keep the shop optional and accessible without interrupting matchmaking.
-- Display exact item name, category, preview, compatibility, ownership state and current platform price.
-- Distinguish owned, available, earnable, draft/hidden and retired states truthfully.
-- Do not expose draft items or products without approved assets and grants.
-- No fake discounts, false scarcity, resetting countdowns or misleading value comparisons.
-- Preserve equivalent visual quality and discovery for all five Threat identities.
-- Tempest and Wildfire remain environmental presentation cosmetics, not character skins.
-- No cosmetic may change hitboxes, collision, detection, movement, stealth, attack timing, hazard bounds, warning windows, damage, route availability, objective speed or counterplay.
+## Phase 4 — Shop, Exchange, invitations, menus and HUD
+
+All screens reuse [[Design/Client/Ruined Season UI Design System and Screen Concepts]]. Do not invent a second visual identity. The UI is a projection of authoritative, revisioned server snapshots.
+
+### Shop and inventory
+- Shop categories: Survivor outfits; Threat cosmetics grouped by Warden, Bellman, Breaker, Tempest and Wildfire; Emotes; Profile banners; Owned/Inventory.
+- Display item name, clear visual preview, compatibility, quantity of Available copies, Equipped/Reserved status, current player-specific platform price and precise death-loss disclosure.
+- Survivor/Threat detail pages say: **One copy is consumed if your equipped/reserved copy is lost to an authoritative death. Stored duplicates are not lost.**
+- Emote/banner detail pages say: **This copy is not lost on death.**
+- Buying the same item again is valid and grants another copy. Remove any AlreadyOwned purchase-block state.
+- The UI never displays CopyId, PurchaseId, receipt payload, private profile data, session lease, TransferId internals or hidden other-player inventory.
+- Draft/Proposed/Unselected items remain hidden from live catalog and prompts.
+- Tempest and Wildfire are environmental presentations, not humanoid character skins.
+
+### Exchange / Pending Invitations
+- Add a persistent but restrained Exchange navigation entry, with a server-derived pending-invite count.
+- Receipt of an invite never forces a menu to open, steals focus, moves the camera, blocks movement or interrupts active play.
+- Show one compact, non-blocking toast with sender, Trade/Gift label and Accept / Decline / Later actions.
+- Later or dismiss only hides the toast. The invite remains in the server-backed Exchange → Pending list until accepted, declined, invalidated or expired.
+- The recipient may manually open Exchange and accept/decline from Pending. Accepting is explicit; only then open a focused session.
+- A trade invite acceptance is not agreement to the proposed contents and does not transfer inventory.
+- V1 exchange is Waiting Room only, online friends in the same server. No trade/gift modal during a match.
+
+### Trade session and countdown
+- Show both players, clearly separated You give and You receive panels, exact item names/categories/quantities and death-loss/persistence disclosures.
+- Offer edits increment OfferRevision and OfferFingerprint. Any edit clears both players' ready confirmations.
+- Each participant explicitly confirms the exact same revision/fingerprint. One ready player cannot start the timer.
+- Only after both confirmations and preflight validation does the server start a five-second countdown.
+- Server owns the countdown deadline and final outcome. Clients render the shared deadline and submit cancel/intent only.
+- Either player may cancel. Offer edit, disconnect, friendship/policy/price-level change, profile lease loss or copy invalidation cancels/resets/aborts.
+- At zero, server performs final validation and durable TransferId commit. Timer completion alone is not success.
+- Show Negotiating, ReadyByOne, BothReady, Countdown, Completing, Completed, Cancelled and RecoveryPending as distinct states. Completion only after durable Completed. Unknown commit outcome remains RecoveryPending against the same TransferId.
+- Pending-invite default expiry is 60 seconds, configurable and server-owned; it is not a client timer authority.
+
+### Clean HUD and cross-device layout
+- Reuse the global dark, restrained Ruined Season design system: charcoal/midnight canvas, storm/ash surfaces, muted teal quiet information, restrained amber/red alerts, icons paired with text, no color-only states.
+- Invite toast and pending badge never obscure essential HUD, mobile movement/camera controls, party actions, matchmaking or objective/threat information. Avoid stacks of attention-grabbing notifications.
+- Shop/Exchange is non-modal until the player deliberately opens it. Trade is a focused Waiting Room panel, never an active-match popup.
+- Touch: large separated actions, no hover-only controls, vertically stacked offers on narrow screens, actions above device safe areas.
+- Gamepad: deterministic focus order, visible focus/selection, semantic action hints and consistent back/cancel behavior.
+- Keyboard/mouse: conventional focus and optional hover; no hover-only information.
+- Support PreferredInput switching, orientation changes, text scaling, localization-ready labels, reduced motion and low effects.
+- Use stable layout constraints and actual device safe areas. Do not shrink critical text to fit desktop density onto a phone.
+- Use a shared server-time deadline for the countdown display. The server's own state and validation remain authoritative.
+- No success sound, celebration, completed copy or inventory delta before durable confirmation.
+
 
 ## Phase 5 — tests and verification
 
-Required tests:
-- manifest schema and unique ProductId checks
-- unique CosmeticId/SkuKey checks
-- verified product type matches purchase path
-- exact ProductId-to-grant mapping
-- duplicate/unknown/missing ID handling
-- wrong-experience ID and Creator Hub mismatch handling
-- pass ownership and already-owned state
-- Developer Product receipt replay and changed-payload conflict
-- profile unavailable, pending receipt, reconnect and multi-server recovery
-- purchase cancellation and failure
-- player-specific dynamic price and UI/prompt parity
-- item compatibility, equip/unequip and retirement
-- no client authority over grants or ownership
-- commerce kill switch prevents all purchase prompts
+Required automated/service tests:
+- manifest schema and unique ProductId, ProductKey, CosmeticId and SkuKey checks;
+- all intended Developer Products resolve to the correct experience, listing and exact copy grant;
+- unlimited purchases of the same CosmeticId under distinct PurchaseIds;
+- replay of the same PurchaseId grants exactly zero additional copies;
+- changed grant fingerprint for an existing PurchaseId is a conflict;
+- schema-v2 to schema-v3 migration, legacy Boolean ownership, malformed records, unknown cosmetics, rollback and old-server drain;
+- no inventory cap silently discards a paid copy;
+- equip/unequip by CopyId and exclusivity between Available/Equipped/MatchReserved/TransferEscrow/Consumed;
+- Survivor death consumes one exact reserved copy; survival/escape returns it; duplicate event and retry are idempotent;
+- Threat death only consumes on authoritative controller death/elimination; Tempest/Wildfire no-invented-death path returns or holds safely;
+- emote/banner copies survive death;
+- invite toast Later/dismiss retains pending invite; accept from toast or pending inbox opens exactly one session; decline/expiry terminal;
+- one Ready player produces no countdown; matching two-party confirmations starts exactly five seconds;
+- changed offer invalidates both confirmations; cancel at every second prevents commit;
+- disconnect, friendship loss, profile lease loss, policy false/missing/error, price-level mismatch/error, item invalidation and duplicate requests block/cancel correctly;
+- two-profile escrow/CommitDecided/delivery/completion recovery after crash or unknown write; no copy duplication/loss;
+- same TransferId replay is idempotent; conflicting fingerprint is rejected;
+- dynamic player-specific price display matches native prompt;
+- no client authority over receipt, ownership, grant, trade commit or death-loss;
+- commerce kill switch prevents new prompts but must not block receipt recovery for previously issued active/recovery definitions.
 
-Run the repo's actual formatter, linter, type/static checks and tests discovered in Phase 0. Then execute Roblox Studio runtime and purchase-sandbox verification if the environment supports it. Clearly mark any unavailable verification as NOT RUN.
-
+Required Studio integration/playtests:
+- Start a local server with two clients in the same Waiting Room server and test friend invite, gift, trade, pending inbox, dual confirmation, five-second countdown and cancellation.
+- Verify no menu auto-opens on the receiving client; no focus steal or interruption.
+- Test actual input: touch, gamepad, keyboard/mouse; switch PreferredInput during open menus.
+- Test multiple viewport classes/aspect ratios, phone safe areas, text scale and 24-player lobby crowding.
+- Start at low-latency baseline, then use Roblox Studio network simulation (initial 50–150 ms inbound/outbound) to observe offer revision ordering, countdown synchronization, disconnect and cancellation races.
+- Inspect server and both client console outputs. Capture screenshots for all static states and short videos for countdown/notification motion where screenshots cannot establish timing.
+- Run the actual repository's formatter, linter, type/static checks and test runner discovered in Phase 0. Clearly mark unavailable checks NOT RUN.
 
 ## Extension concept notes for Codex (draft only)
 
@@ -147,29 +196,64 @@ These nine additions are pricing/catalog proposals, not owner-selected candidate
 
 | Draft ID | Display name | Proposed default price | Build/validation direction |
 |---|---|---:|---|
-| RS-SURV-031 | Signal-Bearer Jacket | 149 R$ | Weathered charcoal field shell, restrained muted-orange signal tabs and reinforced seams; no increased visibility or detection effect. |
-| RS-SURV-032 | Firebreak Crew Layer | 149 R$ | Ash-grey canvas work layer, repaired cuffs and restrained ember-thread detail; no heat/fire resistance or movement effect. |
-| RS-THRT-026 | Mosswater Reliquary (Warden) | 199 R$ | Moss-grey and wet-stone material pass; preserve Warden silhouette, face/hand readability and all tracking/counterplay rules. |
-| RS-THRT-027 | The Closed Pavilion (Bellman) | 229 R$ | Faded dark-velvet and aged-brass presentation; preserve one signature tolling prop and identical lure/audio cues. |
-| RS-THRT-028 | Quenchline Iron (Breaker) | 199 R$ | Cooled steel, water-stained soot and restrained oxide; do not change mass, apparent reach, defensive tells or attack readability. |
-| RS-THRT-029 | Floodplain Static (Tempest) | 179 R$ | Storm-slate cloud layers and bounded localized utility flicker; keep hazard bounds, forecasts, route landmarks and warning states identical. |
-| RS-THRT-030 | Blackwind Afterglow (Wildfire) | 179 R$ | Wind-shaped ember and smoke presentation; preserve authoritative fireline, warning windows, visibility and safe-route readability. |
+| RS-SURV-031 | Signal-Bearer Jacket | 59 R$ | Weathered charcoal field shell, restrained muted-orange signal tabs and reinforced seams; no increased visibility or detection effect. |
+| RS-SURV-032 | Firebreak Crew Layer | 59 R$ | Ash-grey canvas work layer, repaired cuffs and restrained ember-thread detail; no heat/fire resistance or movement effect. |
+| RS-THRT-026 | Mosswater Reliquary (Warden) | 89 R$ | Moss-grey and wet-stone material pass; preserve Warden silhouette, face/hand readability and all tracking/counterplay rules. |
+| RS-THRT-027 | The Closed Pavilion (Bellman) | 99 R$ | Faded dark-velvet and aged-brass presentation; preserve one signature tolling prop and identical lure/audio cues. |
+| RS-THRT-028 | Quenchline Iron (Breaker) | 89 R$ | Cooled steel, water-stained soot and restrained oxide; do not change mass, apparent reach, defensive tells or attack readability. |
+| RS-THRT-029 | Floodplain Static (Tempest) | 79 R$ | Storm-slate cloud layers and bounded localized utility flicker; keep hazard bounds, forecasts, route landmarks and warning states identical. |
+| RS-THRT-030 | Blackwind Afterglow (Wildfire) | 79 R$ | Wind-shaped ember and smoke presentation; preserve authoritative fireline, warning windows, visibility and safe-route readability. |
 | RS-EMOTE-026 | Hold the Line | 69 R$ | Brief planted stance and open-palm gesture; must not communicate a real gameplay command or alter movement/collision. |
 | RS-EMOTE-027 | Radio Check | 59 R$ | Short shoulder-radio mime and return to idle; no audio, range, ping or team-information advantage. |
 
 Treat every one of these rows as Draft / Proposed / Unselected until the owner makes a separate selection decision. Do not generate grant definitions from names alone.
 
-## Phase 6 — owner approval and release gate
 
-Keep `CommerceEnabled = false`, all active product maps empty, and draft listings hidden until:
-- all 114 ID/product-type/listing mappings are verified;
-- the category allocation and key 69 mapping are confirmed;
-- all assets, provenance, CosmeticIds and grants are production accepted;
-- prices are explicitly owner-approved;
-- transaction, receipt, profile, UI and device QA pass;
+## Phase 6 — Roblox Studio MCP execution protocol
+
+Read [[Research/2026-12-27 AI Coding Reliability and Roblox Studio MCP Execution Protocol]] before operating Studio. Use Roblox Studio's built-in MCP server from the user's connected Codex client.
+
+1. Refresh GitHub branches, open PRs and latest commit. The inspected reference branch was feature/ruined-season-junction-shop-area-sync at bcfa87a236f6a97bf798f9ee6ca4305e53c44c42; Codex must refresh rather than assume that snapshot remains current.
+2. In Roblox Studio, enable Assistant → Manage MCP Servers → Studio as MCP server and connect Codex through the documented local stdio/Quick Connect flow.
+3. Call list_roblox_studios, select the exact active Studio instance and retain its studio_id. Call get_studio_state; confirm universe/place identity, edit/play mode and DataModel hierarchy.
+4. Save a recoverable local place copy/checkpoint. Do not begin on a live production place. Inspect DataModel, Rojo mappings, scripts, remotes, UI hierarchy, bootstraps and current console before changing anything.
+5. Read all relevant scripts before editing: PlayerDataService, profile schema/migration, MonetizationCatalog, MonetizationService, ShopService, CosmeticCatalog, trade coordinator, transfer store/repository, match-result/death-result services, client controllers, remotes and bootstraps.
+6. Write the dependency/ownership matrix and API/state contracts before implementation. One integration owner controls shared profile, receipt, inventory and transfer files. Parallel reviewers must not write those same files concurrently.
+7. Implement in dependency order: migration contract/tests; one-copy receipt vertical slice; copy equip/reserve/return/consume; durable transfer state machine; remote/UI snapshots; passive inbox/toast; negotiation/countdown; visual/device polish.
+8. Use Studio MCP read/search/inspect tools before editing. Use multi_edit only for one coherent bounded change against the current instance/path. After every edit, re-read changed scripts, inspect the tool result and check Studio console.
+9. Use execute_luau only with explicit DataModel context. Run static/runtime assertions and test fixtures; do not assume executing a snippet proves production behavior.
+10. Use start_stop_play for two-client tests, get_console_output for server and both clients, screen_capture for static UI states, and short video capture for countdown/notification motion. Use supported input simulation for touch/gamepad/keyboard; test network latency and disconnect paths.
+11. Re-enumerate Studio IDs after Studio closes/reopens. Never use stale studio_id values.
+12. Never publish, upload paid assets, edit live Creator Hub prices, create/modify product listings or enable commerce without separate explicit authorization.
+
+### MCP evidence packet
+
+For each phase return:
+- repository, branch, commit and changed paths;
+- exact Studio instance/place identity and edit/play mode;
+- DataModel path changes and script diff;
+- tests run, commands/tools and actual results;
+- server/client console output summary;
+- screenshot/video evidence for relevant UI states;
+- failures and NOT RUN items;
+- profile migration compatibility, backup and rollback state;
+- remaining risks. Agent narration is not evidence.
+
+## Phase 7 — owner approval and release gate
+
+Keep CommerceEnabled = false, active product maps empty and draft listings hidden until all are complete:
+- all 114 supplied IDs verified as Developer Products in the correct Creator Hub experience, with exact listings and one-to-one candidate/grant mapping reconciled;
+- category allocation and key 69 (##) anomaly confirmed against the owner's original inventory source;
+- all 105 retained candidate selections, nine extension decisions, final assets, provenance and CosmeticIds handled at their appropriate approval states;
+- exact one-copy grant, purchase receipt replay and profile schema-v3 migration pass tests;
+- death-loss, survival-return and ambiguous match recovery pass authoritative tests;
+- gifts/trades satisfy PolicyService and any applicable Managed Pricing price-level rules for both participants;
+- transfer escrow, CommitDecided recovery, dual confirmation, five-second countdown, cancellation and delivery pass two-client fault-injection tests;
+- Shop/Exchange/invite/HUD UI passes touch, gamepad, keyboard/mouse, safe-area, text-scale, network-latency and 24-player Waiting Room review;
+- prices and support/refund/revocation policies are explicitly owner-approved;
 - the owner explicitly authorizes commerce activation.
 
-Codex must not edit live Creator Hub prices or enable commerce. Those are separate explicit owner-controlled actions.
+Codex must not edit live Creator Hub prices, change Product IDs, publish, or turn commerce on. Those are separate explicit owner-controlled actions.
 
 ## Required Codex report
 
