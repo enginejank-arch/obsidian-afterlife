@@ -343,7 +343,7 @@ All 38 SVG files and all 13 pack notes were individually fetched. The 38 unique 
 
 ### Review and integration status
 
-- Vault documentation/source PR: [GitHub PR #144](https://github.com/enginejank-arch/obsidian-afterlife/pull/144) — draft, unmerged.
+- Vault documentation/source PR: [GitHub PR #148](https://github.com/enginejank-arch/obsidian-afterlife/pull/148) — draft, unmerged.
 - Derived Studio prototype PR: [GitHub PR #96](https://github.com/enginejank-arch/Afterlife/pull/96) — draft, unmerged, rebuilt on the latest Agent 03 base. PR #90 was closed as superseded. Agent 03 review and Studio/QA compile evidence remain pending.
 - Earlier PR 84 was closed as superseded by PR 90; no work was merged or lost.
 - Agent 03, Agent 04, Agent 05, Agent 07 and Agent 08 handoffs have been posted to their relevant review threads.
