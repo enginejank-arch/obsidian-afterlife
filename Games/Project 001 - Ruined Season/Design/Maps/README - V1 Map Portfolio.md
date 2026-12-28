@@ -250,3 +250,13 @@ Map authoring must identify coherent region/model groups and all required traver
 Threat/NPC animation integration inherits the [[Games/Project 001 - Ruined Season/Production/Animation/Animation Asset Registry and Naming Standard]]: Animator creation/replication owner is explicit, server-controlled NPC tracks are started on the server, track instances are reused, and animation markers never control combat or objective outcomes.
 
 No map is runtime-ready from these specifications alone. Physical Studio traversal, selected streaming settings, actual device profiling, two-client Threat animation replication and the five-map test packet remain required gates.
+
+## Asset dependency, permission and collision gate — 27 December 2026
+
+Each map's production asset manifest must distinguish design IDs from Roblox asset IDs and include exact owner/source rights, asset type, moderation, dependency asset IDs, privacy/permission mode and target UniverseId permission. Mesh texture maps, decals, animation assets, audio assets, model/package children and embedded scripts are part of the permission/review closure; top-level Model insertion does not prove runtime readiness.
+
+The Roblox Asset Privacy toggle applies only to new Images/Decals/Meshes, while audio/animations/models/packages/MeshParts have their own permission workflows. Game-level permission to Restricted assets is permanent; validate in a development UniverseId first and require owner approval before production grants.
+
+Every map asset also requires a render/collision separation record: collision proxy ID, CollisionFidelity/Precision, RenderFidelity and traversal evidence. CollisionFidelity Precise is still not an exact visual match and can be expensive. Inspect collision visualization and test actual route openings, shelters, resource/objective interactions, cover, extraction and high ground with the supported player rig.
+
+No map is RuntimeReady because all files imported or a thumbnail renders. Missing/denied dependencies and collision mismatch are blockers.
