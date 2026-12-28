@@ -268,3 +268,7 @@ Ran `npm run qa` with local pinned tool paths (Luau 0.751, Lune 0.11.2, `lune-te
 - Lune test corpus: 44 passed, 23 failed, 17 blocked by Lune emulator limitations. Exact result JSON and per-suite logs were written under `.artifacts/qa/` at that checkout. Among map/world tests, map identity and manifest catalog identity passed; the five-map template contract was blocked by unsupported fake `Configuration`; hazard pause, interaction resolver, runtime readiness and resource definition compiler suites failed in the emulator. Do not treat any of these as Roblox Studio results or as proof of physical map readiness.
 
 All five maps remain design/prototype content and `RuntimeReady=false`. This observation updates the crosswalk only; it does not approve missing catalog mappings, versions, numerical balance, assets, or production geometry.
+
+### QA re-run at synchronized source HEAD c152326b
+
+After the previous note, the source checkout advanced to `c152326ba99a8500732b6cd48ac2411b09d6cdce`. Re-ran the complete `npm run qa` against that head with the same pinned tools. Verification (84/84 registrations), shop artwork (18 IDs/36 assets), client checks, Luau compilation (233 files), and all three Rojo builds passed again. Lune returned the same 44 passed / 23 failed / 17 emulator-blocked totals. No source-map Studio instance was edited. This recheck supersedes the earlier d6ea2f78 QA result for the observed current source head; the two earlier result snapshots remain historical.
