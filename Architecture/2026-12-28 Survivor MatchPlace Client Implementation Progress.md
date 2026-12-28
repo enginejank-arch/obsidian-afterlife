@@ -15,7 +15,7 @@ The increment adds:
 
 1. `src/match/client/MatchClientState.lua`: a client-side state reducer for the OD-071 snapshot, notification and response envelope baseline.
 2. `src/match/client/MatchClientController.client.lua`: a responsive map/phase status HUD and discovery of server-created MatchSnapshot, MatchNotification and MatchStatusResponse RemoteEvents.
-3. `tests/MatchClientStateTest.server.lua`: contract tests for initial snapshots, stale phase/domain revisions, map identity mismatch, notification deduplication and response status validation.
+3. `tests/MatchClientStateTest.server.lua`: contract tests for initial snapshots, stale phase/domain revisions, same-revision phase conflicts, map identity mismatch, notification deduplication and response status validation.
 4. Rojo mappings in `match.project.json` and `test.project.json`.
 
 ## Authority and safety boundaries
