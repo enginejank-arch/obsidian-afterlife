@@ -1099,3 +1099,12 @@ Added `Design/MapInteractionManifestContract.md` to the Afterlife repository and
 - Agent 1's remaining requirement to pin client-supplied Placement.ZoneId to the server-authored definition.
 
 Cross-agent handoffs were posted to PR #69 (Agent 1) and PR #66 (Agent 2). The adapter's client ZoneId override is a security follow-up for Agent 1; no ShelterPlace interactions are currently authored, so this remains a future integration gate.
+
+
+## Implementation wave 28 — physical shelter bounds parity
+
+**Date:** 2026-12-28
+
+MapLoader and MapInteractionManifestResolver now independently compare any approved shelter PlacementBounds.CFrame/Size against the actual active-clone ShelterZones BasePart CFrame/Size and compare the marker StructureLimit attribute against the compiled StructureLimit. An unexpected physical StructureLimit when the manifest has none is rejected. This prevents a version-pinned manifest from authorizing a different physical placement region or limit.
+
+The current five map prototypes have no approved PlacementBounds or StructureLimit, so this path remains a future Production gate. Resolver tests now cover mismatched physical bounds and structure limits. Test source has 19 resolver cases; execution remains pending.
