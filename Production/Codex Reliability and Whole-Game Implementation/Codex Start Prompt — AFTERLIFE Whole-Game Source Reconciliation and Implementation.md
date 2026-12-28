@@ -6,39 +6,28 @@ You are working on AFTERLIFE, a Roblox asymmetric multiplayer survival-horror ex
 
 ## Required reading
 
-Read these in full before feature work:
-1. `Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard.md`
-2. `Research/34 - AFTERLIFE Project Audit Current State and Decision Backlog.md`
-3. `Research/37 - AFTERLIFE Gameplay Mechanics and System Contracts Specification.md`
-4. `Research/38 - AFTERLIFE Code Audit Risk Register and Verification Plan.md`
-5. `Research/48 - AFTERLIFE V1 Completion Architecture Monetization and Release Gates.md`
-6. `Research/50 - AFTERLIFE MatchPlace Composition Reward Lifecycle and Discovery Design.md`
-7. `Research/52 - AFTERLIFE Profile Lease Fencing Ordered Persistence and Shutdown Design.md`
-8. `Research/55 - AFTERLIFE MatchBackend Persistence Ownership Launch Recovery and Inventory Contract Reconciliation.md`
-9. `Research/56 - AFTERLIFE ObjectiveService Source Alignment Trusted Interaction Adapter and Candidate Map Graphs.md`
-10. `Research/57 - AFTERLIFE Resource Crafting Shelter Atomic Transaction Integration Design.md`
-11. `Research/58 - AFTERLIFE Threat Ability Catalog and Counterplay Design.md`
-12. `Research/59 - AFTERLIFE Immutable Results Reward Fingerprints and Pre-Start Roster Recovery.md`
-13. `Research/60 - AFTERLIFE Client Experience Architecture and Accessibility Design.md`
-14. `Research/64 - AFTERLIFE Combat State Individual Escape and Match Outcome Ownership Audit.md`
-15. `Research/66 - AFTERLIFE MatchBackend Single-Writer Persistence Ownership and Transfer Recovery Migration Design.md`
-16. `Research/67 - AFTERLIFE MatchPlace Composition Event Ordering Roster Loss and Shutdown Design.md`
-17. `Research/69 - AFTERLIFE Inventory Resource Crafting and Shelter Exact Transaction Tuple Reconciliation.md`
-18. `Research/70 - AFTERLIFE Combat Individual Escape Threat Effect and Map Runtime Contract Deep Reconciliation.md`
-19. `Research/71 - AFTERLIFE Client Experience Input Accessibility and Server UI Contract Deep Design.md`
-20. `Research/72 - AFTERLIFE Monetization Receipt Concurrency Pass Trials and Operational Readiness Source Re-Audit.md`
-21. `Research/84–90` — latest profile, transfer, return, gameplay transaction and Threat integration contracts.
-22. `Research/91 - AFTERLIFE Forgotten Valley and Hollow Forest Versioned Map Manifest Drafts.md`
-23. `Research/92 - AFTERLIFE Client UI Match Remote Protocol Cross-Platform Input and Accessibility Design.md`
-24. `Research/93 - AFTERLIFE Analytics Event Dictionary Privacy Retention Feature Kill Switches and Incident Runbook.md`
-25. `Research/95 - AFTERLIFE Screen-by-Screen Client UX State Dependencies and Asset Requirements.md`
-26. `Research/97 - AFTERLIFE Roblox Content Maturity Horror Safety Chat Compliance and Player Protection Design.md`
-27. `Research/98 - AFTERLIFE V1 Map Encounter Beat Sheets Objective Pacing and Threat Counterplay.md`
-28. `Research/99 - AFTERLIFE Ordered V1 Readiness Gates Dependency Register and Human Playtest Entry Criteria.md`
-29. `Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI.md`
-30. `Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration.md`
+Use progressive disclosure. Do not load every long vault document into context before every task. OpenAI's current Codex guidance recommends a concise root router and loading only the documentation relevant to the active task. The full project corpus remains available; select from it by domain.
 
-If any path is missing or changed, search the vault and report the exact path/branch; do not silently substitute an unrelated document.
+### Always load at kickoff
+1. [[Production/Codex Reliability and Whole-Game Implementation/AGENTS.md Starter Draft — AFTERLIFE]] — concise root operating rules; this is a draft to be reviewed before copying into the game repository.
+2. [[Production/Codex Reliability and Whole-Game Implementation/Codex Repository-Wide Misinterpretation Audit and Execution Standard]] — use as the master router for source discovery, branch conflicts, ownership, whole-game scope and verification.
+3. [[Production/Codex Reliability and Whole-Game Implementation/GitHub Source and Open PR Reconciliation Snapshot 2026-12-27]] — time-bound PR/branch inventory; refresh all refs and PRs from GitHub before action.
+4. Game repository README, current project mappings, current branch/PR code, and the active Studio DataModel. These are implementation evidence, not substitutes for owner-approved policy.
+
+### Load by active workstream
+- **Persistence, receipts, rewards, trading:** profile lease and shutdown contracts; DataStore/receipt/transaction sections of [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]]; copy/death-loss policy; trade state machine; inventory transaction contract.
+- **Lobby, parties, queue, teleport and arrival:** canonical lobby/queue contracts; MatchBackend/MatchRecordRepository and MatchPlace composition; return/recovery contract.
+- **Maps, objectives, hazards, resources and shelters:** five-map catalog/manifest; selected map spec and threat bible; map compiler/MapLoader; objective/interaction graph; resource/crafting/shelter contracts.
+- **Combat, survivor and Threat:** SurvivorState ownership; CombatService/effect catalog; ThreatAbilityCatalog/ThreatService; selected map counterplay and match phase/result rules.
+- **Client, menus, HUD, input and accessibility:** client architecture; exact remote envelopes; screen-by-screen state requirements; UI design system; accessibility and device test matrix.
+- **Models, animation, audio and VFX:** exact asset-family or map/role brief; asset registry; rig, animation-marker and server-event ownership; accessibility/performance requirements.
+- **Monetization, shop, copies, gifts and trades:** 114-SKU implementation bible/crosswalk; monetization architecture; copy policy; friend trade state machine; receipt and price-level controls; implementation blueprint.
+- **Analytics, privacy, moderation and release:** event dictionary; content maturity and player protection; privacy/retention; incident runbook; ordered readiness gates.
+
+For each task, state which authoritative references were loaded and why. Load additional documents only when source/contract conflicts require them. For a whole-game audit, inspect the complete source and PR inventory and build a domain-by-domain document dependency map; do not dump every item brief and research file into the context at once.
+
+### Historical and superseded material
+Research/Legacy Source Archive and older snapshots are evidence/history, not automatic current authority. Resolve the canonical current document through the Vault Home, Research Authority and Evidence Map, and current architecture links before applying a legacy contract.
 
 ## Phase 0 — Source Truth Packet (blocking)
 
