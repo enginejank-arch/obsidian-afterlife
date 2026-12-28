@@ -46,6 +46,7 @@
 - [[Research/2026-12-26 Ruined Season Asymmetric Horror Competitive Landscape]]
 
 ## 6. Implementation traceability
+- [[Research/101 - OD-069 Existing Forming Match Fill Roblox Cross-Reference]] — source implementation and Roblox platform cross-reference for OD-069 Forming-match priority, durable reservation lifecycle and remaining runtime blockers.
 - [[Games/Project 001 - Ruined Season/Implementation Traceability and Release Readiness Matrix]] — requirement-to-source status, critical gaps and release gates.
 - [[Games/Project 001 - Ruined Season/Source Code/README]] — canonical code, runtime/prototype boundary and import provenance.
 
