@@ -90,3 +90,19 @@ The 105 retained concepts are not 105 approved launch listings. The current laun
 - [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
 
 The owner supplied 114 unique placeholder Product ID rows across the original 100-row list and a later 14-ID extension. The linked crosswalk preserves the original 100 names/prices/IDs and adds 14 provisional assignments: five remaining retained banners and nine draft concepts (two Survivor outfits, five Threat presentations and two emotes). This yields 32 Survivor, 30 Threat, 27 emote and 25 banner price rows. The 105 owner-selected concept pool remains distinct from the nine new unselected extensions. Keys 10 and 104 are absent; key 69 was supplied as `##`; key 1 carries source-name alias `name`. Product type, live listing identity and experience ownership remain unverified. No live prices, Product IDs or game catalog entries were modified.
+
+## 8. Owner-directed copy economy and exchange rules — OD-070/OD-071
+
+- [[Production/Ruined Season Shop Catalog Expansion/Paid Cosmetic Copies, Trading, Gifting and Death-Loss Policy]]
+- [[Production/Ruined Season Shop Catalog Expansion/Friend Trade and Gift UX State Machine]]
+- [[Production/Ruined Season Shop Catalog Expansion/Roblox SKU Placeholder Reconciliation and Proposed Prices]]
+- [[Production/Ruined Season Shop Catalog Expansion/Codex Handoff - Roblox Monetization SKU Integration]]
+
+All 114 supplied SKU IDs are intended repeatable Developer Products, subject to Creator Hub listing/type/experience verification. Each unique receipt grants one Available quantity unit; distinct PurchaseIds for the same product may repeat; replay of the same PurchaseId grants nothing additional. Available inventory is represented by compact AvailableCounts by CosmeticId, not an unbounded per-copy record in the profile. Bounded CopyId/ReservationId tokens are used for equipped/match-reserved units. The implementation must respect Roblox's 4 MiB DataStore per-key limit and throughput quotas, with a durable receipt-ledger partition/recovery strategy.
+
+Death-loss: one equipped/reserved Survivor outfit copy or applicable Threat presentation copy is consumed only on authoritative death/elimination. Survival/escape returns that unit. Stored duplicates remain. Emotes and profile banners persist through death. Tempest/Wildfire remain environmental presentations; do not invent a death event if the match-result contract has no authoritative Threat Controller elimination.
+
+Gifting/trading: online Roblox friends in the same Waiting Room server for V1; gifts are one-way and trades item-for-item. PolicyService eligibility is required for both users. If Managed Pricing is enabled, final confirmation must use fresh price levels: sender >= recipient for gifts, equal levels for trades. Invitations are passive; Accept/Decline/Later toast, optional Exchange → Pending inbox. Both players must confirm the same offer revision/fingerprint before a five-second server-owned countdown. Any edit/cancel/eligibility change resets or aborts; success only after durable TransferRecord completion.
+
+The proposed one-copy-per-SKU price total for all 114 mapped rows is 7,086 Robux. This is a catalogue sum, not a revenue forecast or live Creator Hub price. Commerce remains disabled pending Creator Hub verification, assets, schema migration, receipts, transfers, death-loss, UX/device QA and explicit release approval.
+
