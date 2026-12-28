@@ -97,7 +97,7 @@ Preview/try-on must be local-only and must never write ownership, inventory, pro
 
 Loading; catalog available; catalog unavailable/retry; category empty; item detail; preview unavailable/active; unavailable item; earnable; for sale; Available quantity; Equipped/MatchReserved; TransferEscrow; Consumed; RecoveryPending; purchase prompt opened; purchase cancelled; purchase pending; copy grant pending recovery; copy granted; profile unavailable; equip success; equip rejected; death-loss pending/confirmed; invite pending/accepted/declined/expired; trade negotiating/ready/countdown/completing/completed/cancelled/recovery pending.
 
-Do not show "Purchased" based only on a client callback. Ownership is shown only after a durable grant or verified permanent pass entitlement is visible to the server.
+Do not show "Purchased" based only on a client callback. Show an increased Available quantity only after the unique PurchaseId has been durably applied to the player's inventory stack and receipt ledger.
 
 ## 5. V1 product and fairness policy — repeatable paid copies
 
