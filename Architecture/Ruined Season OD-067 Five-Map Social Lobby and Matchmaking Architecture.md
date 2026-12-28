@@ -426,3 +426,18 @@ A source audit of MapVoteService found the current lobby code implements a per-l
 The architecture's tie-break and no-vote behaviors remain listed as unresolved owner decisions. Therefore, source behavior and product authority are not aligned. Confirm whether random tie resolution and no-vote rejection are the intended V1 policy before treating this as approved behavior. Add a dedicated MapVoteServiceTest; the reviewed test.project.json inventory has no such suite.
 
 This vote is per social lobby. It does not supply a cross-lobby global matchmaking vote or cohort map preference. Global queue selection and dispatch remain missing. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] for exact source references.
+
+
+---
+
+## Queue worker branch reconciliation — source implementation is not yet party-aware end-to-end — 2026-12-27
+
+The earlier statement that the queue worker is absent applies to the newer party-aware queue source branch, not all development branches.
+
+A separate v5 prototype branch (`codex/rs-durable-matchmaking-queue-v5`) does contain a composed MatchmakingQueueWorker and MatchmakingQueueDispatchService and passed a GitHub Actions Luau/contract/Rojo workflow. It is not a drop-in implementation for this architecture: it converts the whole lobby snapshot into one ticket, does not encode PartyService's SurvivorOnly versus ControllerOrSurvivor eligibility, supports only ForgottenValley and HollowForest, and predates the schema-v2 source group lock/ack protocol.
+
+The newer party-aware source line (PR #15 / PartyService + schema-v2 repository) has the correct 2–3 member SurvivorOnly group and solo ControllerOrSurvivor candidate semantics, but its WaitingRoom bootstrap does not start a worker or dispatch consumer. The v5 implementation and schema-v2 repository are divergent/incompatible; use the v2 branch's semantics and explicitly implement its worker/lock/dispatch protocol.
+
+A further v5 issue is that arrival completion uses a best-effort PartyArrived notification to close the source lobby without a durable source-completion notification outbox/reconciliation path. Duplicate delivery of the same current AttemptId can also repeat TeleportAsync after the local in-flight map clears. These require explicit durable completion and attempt-idempotency tests.
+
+See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for branch ancestry, workflow evidence, source SHAs and the target integration sequence. Keep all five map readiness gates closed.
