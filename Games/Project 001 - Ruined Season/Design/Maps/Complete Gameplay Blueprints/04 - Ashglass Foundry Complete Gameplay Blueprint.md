@@ -154,3 +154,8 @@ Measure attack lane visibility, cover consistency, time to exit Grounding Blow, 
 Build collision-authored greybox and region graph first, then interaction/objective panels, then cover tagging and Breaker attack geometry, then static ambient hazard cycles, then animation/VFX. Do not polish smoke/fire before verifying the hitboxes and route graph.
 
 **Related authority:** [[Games/Project 001 - Ruined Season/Design/Maps/04 - Ashglass Foundry Map Specification]] · [[Art/Threat Bibles/Breaker — Threat and Character Art Bible]] · [[Games/Project 001 - Ruined Season/Design/Maps/Codex Five-Map Gameplay Systems and Implementation Prompt Pack]]
+
+
+## Shared asset production inventory
+
+See [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] for the full environment modular kit, landmark, objective prop, world-state variant, audio, VFX, HUD icon, LOD/streaming and provenance checklist for this map.
