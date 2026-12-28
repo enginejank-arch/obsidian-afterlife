@@ -418,3 +418,12 @@ Both `WildfireSpreadService` and `DisasterControllerService` must query the same
 - [ ] A water/suppression interaction changes active hazard state through a server-owned action and is replay-safe.
 - [ ] One Survivor can restore the pump, acquire tools/suppression, clear the firebreak, clear the ridge route and escape sequentially.
 - [ ] Firebreak state is not client-settable, cannot cover all routes unfairly, and is correctly cleaned/reconciled on match end or failed operation.
+
+
+## 13. PR #21 follow-on evidence — controller proposal and manifest point defect
+
+See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
+
+PR #21 is open/draft/unmerged, base `implementation/five-map-greybox-authoring`, head `codex/rs-three-map-manifest-authoring`. It adds a proposed Disaster Controller Strategic Command Deck: ControllerAnchor camera start, bounded pan/zoom, a server-backed objective/region/ability console and no in-world controller avatar. This is a useful candidate design default, but it is not owner approval or client runtime implementation; the PR's changed files do not add the actual controller camera/presentation code.
+
+The same PR's Cinderline manifest incorrectly binds all six ObjectivePoints to CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK. The same file defines separate objective/interaction IDs, and the PR's own greybox builder maps those objectives to the correct regions. Its validator checks only that each point's region and objective ID exist, not that the exact pair matches the canonical interaction. This is a concrete false-negative in the validation strategy. Add exact point/interaction/objective/region cross-reference validation.
