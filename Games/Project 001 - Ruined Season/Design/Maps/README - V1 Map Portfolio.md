@@ -198,3 +198,5 @@ Shared handoffs:
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Map Design Completion and Codex Execution Tracker]] — per-map design status, remaining manifest/runtime blockers and ordered Codex gates.
 
 - [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Roblox Streaming, Interaction Security, Physics and Accessibility Research Delta]] — current Roblox platform evidence translated into map interaction, physics ownership, streaming, networking, accessibility and QA requirements.
+
+- [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Spawn Distribution, Topology and Encounter Fairness Research Delta]] — 11-spawn distribution, branch reconciliation, physical route validation and encounter fairness protocol.
