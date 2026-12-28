@@ -810,13 +810,14 @@ The adapter is not composed by MatchPlaceBootstrap. Its approved Config/factory/
 Implemented:
 - MatchmakingPolicy.SelectExistingFormingMatch prioritizes compatible existing Forming reservations before new-roster creation, uses queue age/stable tie-breaks, and rejects player role-choice fields.
 - MatchmakingQueueRepository adds one-player-capable initial reservation, OpenFormingReservation, atomic AppendReservationGroups, stable queue generation, worker lease re-fencing and deadline-aware commit.
+- MatchmakingQueueMessagingAdapter adds source JobId-scoped lock/unlock subscriptions, exact source identity checks and worker-fenced repository acknowledgements; authored but not yet composed.
 - Full 12-player commit is immediate; valid 2–11 player commit is blocked until the original 30-second deadline. Whole parties remain intact and the final Threat-candidate slot is protected.
 
-Authored/registered tests: 13 policy cases and 10 repository cases. **Not executed** in Roblox Studio or a Luau runtime.
+Authored/registered tests: 13 policy cases, 10 repository cases and 5 messaging-adapter cases. **Not executed** in Roblox Studio or a Luau runtime.
 
 Still blocked:
 - No queue worker invokes the new Forming-match APIs.
-- MessagingService source-server lock/unlock RPC, durable polling and restart recovery are absent.
+- The source-side MessagingService lock/unlock adapter is authored but not composed; worker publication, durable polling and restart recovery are absent.
 - Composite MatchId record storage, MatchBackend V2 subset-roster transfer and dispatch outbox consumption are absent.
 - Production client queue controls and MatchPlace runtime composition are incomplete.
 - All five V1 map entries remain RuntimeReady=false.
