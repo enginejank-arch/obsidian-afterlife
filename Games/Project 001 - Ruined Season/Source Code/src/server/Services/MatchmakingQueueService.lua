@@ -294,21 +294,27 @@ end
 
 function QueueService:_runWorkerOnce()
 	if self._destroyed then return false, "ServiceDestroyed" end
-	PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerPasses")
+	if PerformanceDiagnostics.Enabled then
+		PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerPasses")
+	end
 	local now = self._clock()
 	if not self._isLeader or self._fence == nil or now >= self._leaseRenewAt or now >= self._leaseUntil then
 		local acquired, lease, leaseReason = self._queueRepository:AcquireWorkerLease(
 			self._workerId, WORKER_LEASE_SECONDS
 		)
 		if not acquired or lease == nil then
-			PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquireFailures")
+			if PerformanceDiagnostics.Enabled then
+				PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquireFailures")
+			end
 			self._isLeader = false
 			self._fence = nil
 			self._leaseUntil = 0
 			return false, leaseReason or "LeaseHeld"
 		end
 		self._isLeader = true
-		PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquisitions")
+		if PerformanceDiagnostics.Enabled then
+			PerformanceDiagnostics.Increment("MatchmakingQueue.WorkerLeaseAcquisitions")
+		end
 		self._fence = lease.Fence
 		self._leaseUntil = lease.LeaseUntil
 		self._leaseRenewAt = now + WORKER_LEASE_RENEW_SECONDS
