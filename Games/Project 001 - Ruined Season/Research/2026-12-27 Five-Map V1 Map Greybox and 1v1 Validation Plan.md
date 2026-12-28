@@ -263,3 +263,13 @@ Add these cases to the five-map Studio validation packet; they are release tests
 - Verify the exact Animation and Audio asset permissions for the target experience; a local editor preview is not sufficient.
 - Test the same clip/AudioKey from the actual runtime owners and clients, with permission failure and asset-removal fallbacks.
 - Check source-file/asset-ID/owner/permission/version crosswalk. No rbxassetid://0 or fabricated ID may pass.
+
+
+## Hazard gameplay consequence and firebreak acceptance
+
+- [ ] Every disaster/threat action has a server-observed gameplay consequence beyond its presentation cue where the design requires it.
+- [ ] PressureFront's wind mechanics, FlashFlood traversal effects, GridBlackout device rules and StructuralShock consequences are explicitly validated.
+- [ ] Wildfire WindShift changes approved spread behavior, SpotIgnition has a complete bounded effect, SmokeWall has its approved navigation/visibility effect, and Falling Timber has a real matching implementation or an approved replacement.
+- [ ] Cinderline firebreak placement commits an authoritative region firebreak state and resource/kit transaction; objective progress alone cannot activate it.
+- [ ] FirebreakActive blocks both new SpotIgnition and wildfire neighbor propagation in the intended affected area.
+- [ ] Firebreak removal/expiry, fuel consumption, effect expiry and match cleanup restore exact state without a permanently safe or permanently blocked route.
