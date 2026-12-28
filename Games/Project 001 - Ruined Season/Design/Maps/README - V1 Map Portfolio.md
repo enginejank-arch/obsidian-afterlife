@@ -212,3 +212,6 @@ Static source comparison on 2026-12-28 confirms that BuildFiveMapGreyboxes.lua r
 
 
 MapLoader also validates the exact per-map ThreatAbilities identity set against the server-only ThreatAbilityDefinitions Configurations (Name=AbilityId). This closes the map identity boundary for Agent 2, but does not provide AllowedRegionIds, target eligibility, effect assets or numeric ability tuning.
+
+
+Full static source parity is now confirmed for ResourceNodeIds, ThreatAbilities, Regions, ProtectedVolumes, Threat/controller start anchors, extraction marker IDs and all 30 objective InteractionId/ObjectiveId/RegionId tuples between MapManifestCatalog and BuildFiveMapGreyboxes.lua. This does not establish physical Studio correctness.
