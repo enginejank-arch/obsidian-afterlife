@@ -37,7 +37,7 @@ Use schema-validated typed Luau definitions. Fail startup validation for duplica
 
 ## 3. Universal purchase and copy rules
 
-- Every successful, unique ProcessReceipt PurchaseId grants exactly one additional copy. A genuinely new PurchaseId for the same DeveloperProductId grants another copy even if the player already has copies.
+- Every successful, unique Developer Product receipt PurchaseId grants exactly one additional copy. The central receipt owner may use legacy ProcessReceipt or the newer BindReceiptHandler DeveloperProduct route after verifying engine support; do not create duplicate grant owners. A genuinely new PurchaseId for the same DeveloperProductId grants another copy even if the player already has copies.
 - A replayed PurchaseId grants nothing extra and returns the previously committed receipt outcome.
 - Never grant from client purchase-finished events. The server's single ProcessReceipt owner is authoritative.
 - No AlreadyOwned block, Boolean ownership set, arbitrary purchase cap or copy deletion on re-purchase.
