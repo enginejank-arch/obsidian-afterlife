@@ -680,3 +680,5 @@ Before authoring runtime interactions, read current Roblox Creator Hub guidance:
 The current API contracts and source code remain the implementation authority. These references do not authorize a new API shape without reconciliation.
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Environment, Prop, Audio and VFX Asset Inventory]] — detailed per-map environment kits, landmarks, interactive props, state variants, audio, VFX, HUD assets, performance and provenance requirements.
+
+- [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Optional Activities, Lore and Risk-Reward Registry]] — full optional objectives, environmental storytelling, risk/reward steps and non-blocking InteractionIds for all five maps.
