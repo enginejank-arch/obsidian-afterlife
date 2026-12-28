@@ -780,3 +780,19 @@ Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Ge
 ## 19. Greybox validator coverage — do not treat structural PASS as map validation
 
 Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]]. The current validator checks abstract route connectivity, marker/folder counts, objective DAG and one extraction BasePart. It does **not** assert that extraction is placed in the final objective's declared region, that spawn names equal the eleven manifest IDs, that ResourceSpawns/ShelterZones exist and are correctly assigned, or that objective prompts are enabled/handled (the generator intentionally disables them). It also does not check physical corridor traversal, spawn clearance, hazard/protection overlaps or full route invariants. Extend the validator as specified in the research audit; keep explicit human Studio geometry/traversal blockers.
+
+
+## 21. Objective-point region parity — hard pre-compile gate
+
+Read [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]].
+
+The game-repository YAML currently has objective-point defects:
+- all six Rookery points repeat RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL;
+- all six Ashglass points repeat AF_LOCATE_CONTROL_STATION / AF_CONTROL_LOFT;
+- all six Cinderline points repeat CR_RESTORE_WATER_PUMP / CR_WATER_TANK_CREEK.
+
+Do not build those point projections. Correct each `pointId → ObjectiveId → RegionId` assignment against the approved blueprint and interaction registry. The extraction marker must also match the FinalEscape objective's declared region.
+
+Hollow Forest and Forgotten Valley point mappings are largely aligned, but HF_PREPARE_EXTRACTION region needs explicit decision because the blueprint describes Radio Room/cable/antenna work while the code YAML places the point in Facility Exterior.
+
+Use the audit's recommended schema: InteractionPointId is a physical authored marker; InteractionId is an individual server action; ObjectiveId owns progress; RegionId identifies the point; StageId/sequence defines multi-step actions. Do not equate a station marker to one one-shot interaction when the objective needs diagnose/install/repair/verify stages. All client progress values remain untrusted.
