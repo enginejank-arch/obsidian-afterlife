@@ -184,3 +184,20 @@ The runtime catalog and Agent 1 PR #69 require two stable protected-volume refer
 | CinderlineRidge | CR_SPAWN_PROTECTION_VOLUME | CR_FIRST_OBJECTIVE_PROTECTION_VOLUME |
 
 These IDs identify prototype-only BaseParts generated from the existing opening region and first-objective region centers. They do not approve the current greybox dimensions, establish live gameplay protection, or satisfy physical clearance review. All map versions and RuntimeReady flags remain unapproved/false.
+
+
+## 2026-12-28 — canonical resource node identity register and readiness boundary
+
+The runtime catalog, YAML manifests and greybox authoring pipeline now share these exact design-time resource node identity sets:
+
+| MapId | Canonical ResourceNodeIds |
+|---|---|
+| HollowForest | HF_NODE_WOOD_01, HF_NODE_SCRAP_01, HF_NODE_METAL_01, HF_NODE_CLOTH_01, HF_NODE_MEDICAL_01, HF_NODE_ELECTRICAL_01, HF_NODE_RESEARCH_01 |
+| ForgottenValley | FV_NODE_WOOD_01, FV_NODE_SCRAP_01, FV_NODE_METAL_01, FV_NODE_CLOTH_01, FV_NODE_FOOD_01, FV_NODE_MEDICAL_01, FV_NODE_ELECTRICAL_01, FV_NODE_FUEL_01 |
+| RookeryFairgrounds | RF_NODE_WOOD_01, RF_NODE_SCRAP_01, RF_NODE_METAL_01, RF_NODE_CLOTH_01, RF_NODE_MEDICAL_01, RF_NODE_ELECTRICAL_01, RF_NODE_LEDGER_01 |
+| AshglassFoundry | AF_NODE_WOOD_01, AF_NODE_SCRAP_01, AF_NODE_METAL_01, AF_NODE_CLOTH_01, AF_NODE_MEDICAL_01, AF_NODE_ELECTRICAL_01, AF_NODE_FUEL_01 |
+| CinderlineRidge | CR_NODE_WOOD_01, CR_NODE_SCRAP_01, CR_NODE_METAL_01, CR_NODE_CLOTH_01, CR_NODE_FOOD_01, CR_NODE_MEDICAL_01, CR_NODE_FUEL_01, CR_NODE_ELECTRICAL_01 |
+
+The generator sets NodeInstanceId equal to ManifestNodeId and labels it CanonicalDesignIdentityOnly. This is a stable design identity, not a runtime resource definition. ResourceId and Quantity remain unset pending owner approval. The resource compiler requires the physical node's RegionId to match its ResourceId group's RegionId and rejects node IDs not in the canonical set.
+
+See [[Games/Project 001 - Ruined Season/Technical/Five-Map Runtime Content Deficiency Report]] for the map-by-map resource, crafting, shelter, hazard, Threat, lighting and physical verification gaps. All five maps remain MapVersion=TBD, DesignOnly and RuntimeReady=false.
