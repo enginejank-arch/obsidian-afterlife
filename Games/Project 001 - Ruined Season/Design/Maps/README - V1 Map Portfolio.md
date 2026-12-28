@@ -281,3 +281,8 @@ The current PR #40 bootstrap still does not compose MatchService or MatchRuntime
 The newer source line contains a more complete candidate MapLoader than the older greybox-authoring branch: it validates the full nine-field catalog bundle, eleven unique Survivor starts and the EmbodiedHunter/EnvironmentController spawn split. It also contains authored template-contract tests. These are candidate source improvements, not merged or Studio-verified release evidence.
 
 The newer compiler still consumes a hand-maintained Luau MapManifestCatalog rather than the YAML manifests and omits Interactions, ObjectivePoints and ExtractionRegionId. PR #40's ThreatService is not yet connected to MatchService/MatchPlaceBootstrap through a concrete AbilityRuntime. See [[Development Intelligence/Deep Research - PR35-PR40 Manifest Compiler and Threat Runtime Integration Audit]]. All five maps remain design-only and RuntimeReady=false.
+
+
+## Extraction-region semantic gate
+
+Each map must have an explicit approved extraction region in its manifest, distinct from its final readiness objective and individual escape outcome. Generation/validation must resolve the marker to that exact RegionId; array ordering or the last region in a list is not a location contract. PR #21 currently misplaces Forgotten Valley and conflicts with the canonical Ashglass extraction approach. See [[Development Intelligence/Deep Research - PR21 Five-Map Manifest Draft and Controller Proposal Reconciliation]].
