@@ -814,3 +814,18 @@ New high-impact corrections:
 - Rojo Syncback is a one-time snapshot import that can rewrite/delete files. Use a narrow scope, clean disposable branch, dry-run and full rebuild/round-trip validation. Never use a broad unattended syncback on main or production.
 
 The operational checklist is [[Production/Codex Reliability and Whole-Game Implementation/Studio MCP Session Preflight, Asset Import and Release Checklist]]. No MCP connection or upload was made in this pass.
+
+## Studio-side generated assets and nested publishing — 27 December 2026
+
+Important new distinction: Roblox's Creator tooling APIs now provide AssetService:CreatePlatformContentAsync through Studio MCP/Assistant/plugin/Open Cloud Luau contexts. This is not the same endpoint as the Open Cloud HTTP Assets API.
+
+The 16 December 2026 full-release announcement states:
+- CreateAssetAsync and CreateAssetVersionAsync are out of beta; CreatePlatformContentAsync is the preferred unified API for new creator-tool code.
+- Studio MCP can call asset creation when Publish & manage assets / asset:write is granted. Balanced currently includes asset:write; still use least privilege.
+- CreatePlatformContentAsync supports Model, Plugin, Animation, EditableMesh, EditableImage and Studio-only AudioTextToSpeech.
+- A Model publish automatically includes unpublished nested EditableMesh, EditableImage, union, SurfaceAppearance, texture-pack, WrapDeformer and opaque content.
+- It operates on a copy and does not replace the original DataModel references. The returned Content URI is version-pinned; update references deliberately after upload.
+- UpdateTarget creates a new version and preserves creator/name/description/package settings.
+- Current limitations: Mesh/Image versioning unavailable until early 2027; UpdateTarget unsupported in Open Cloud Luau tasks (use CreateAssetVersionAsync for CI/CD until fixed); Studio-only AudioTextToSpeech is unsupported in Open Cloud tasks and has a lower limit.
+
+This Studio-side API does not remove the HTTP Assets API route-specific constraints or the need for rights, moderation and experience permission. See [[Research/2026-12-27 Roblox Studio, Open Cloud Assets API, Rojo and Codex Delivery Research]] §11.
