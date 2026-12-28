@@ -186,3 +186,15 @@ New evidence-backed work has been linked in [[Games/Project 001 - Ruined Season/
 ## Disaster Controller client experience handoff
 
 - [[Games/Project 001 - Ruined Season/Design/Maps/Five-Map Disaster Controller Command Deck UI and Network Contract]] — shared command-deck UX and server contract for Tempest/Wildfire, including current source gap and acceptance tests.
+
+
+## 10. Current catalog parity blocker
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Catalog and Manifest Projection Parity Research Delta]] documents a newly verified content/source mismatch:
+- game YAML has 11 numbered spawn markers per map, while PR #35 Luau MapManifestCatalog still has two A/B candidates;
+- compiler only validates the candidate array is non-empty/unique; no count-eleven check was found;
+- MapLoader checks eleven template BaseParts, but exact marker-name-set equality with the compiled manifest was not found;
+- code YAML SharedCatalog uses MAT/SUPPLY/TOOL/KIT IDs, whereas Luau projection and vault catalog use other IDs and type boundaries;
+- some Rookery/Ashglass/Cinderline map-specific items/recipes are not defined in the game SharedCatalog, and several KIT_ identifiers have no exact vault counterpart.
+
+Do not resolve by automatic rename. Require a versioned field-level parity generator and owner-reviewed typed crosswalk. This is a release blocker before map manifest production compilation.
