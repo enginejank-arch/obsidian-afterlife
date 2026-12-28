@@ -10,16 +10,16 @@
 
 The development organization has substantial implementation work, but the two repositories are not synchronized and the open pull-request graph is heavily stacked.
 
-Latest live inventory (refreshed 2026-12-28 10:50 UTC):
+Latest live inventory (refreshed 2026-12-28 during active branch updates):
 
 | Repository | Default branch | Branches | Open PRs | Draft open PRs | Default-branch blobs |
 |---|---|---:|---:|---:|---:|
-| enginejank-arch/Afterlife | main | 102 | 66 | 66 | 207 |
+| enginejank-arch/Afterlife | main | 104 | 67 | 67 | 207 |
 | enginejank-arch/obsidian-afterlife | main | 178 | 42 | 42 | 1,098 |
 
-All open PRs returned in the latest inventory are drafts. The game repository has 36 branches without an open PR head; the vault repository has 136. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
+All open PRs returned in the latest inventory are drafts. The game repository has 37 branches without an open PR head; the vault repository has 136. These branches are not automatically abandoned and must be reviewed by history and unique contribution before any cleanup.
 
-The complete 280-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
+The complete 282-row branch/head-SHA/open-PR mapping is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Branch and PR Inventory.csv]].
 
 The 14-item cross-agent blocker and dependency register is recorded in [[Games/Project 001 - Ruined Season/Technical/2026-12-28 Agent 03 Integration Blocker Register.csv]].
 
@@ -534,7 +534,7 @@ Not performed:
 - No physical map inspection.
 
 Remaining uncertainties:
-- 36 Afterlife and 136 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
+- 37 Afterlife and 136 vault branches have no open PR head; the full tip-SHA/PR mapping is recorded in the branch inventory, but every unlinked branch still requires last-commit and unique-contribution review before archival classification.
 - Agent 02's OD-070–OD-072 reconstruction branch is 7 commits ahead of main and not diverged, but Agent 01's audit disputes OD-070 approval. Direct owner confirmation and controlled synchronization remain pending.
 - The complete historical PR/commit lineage for all branches is not yet fully enumerated.
 - The current latest Lune per-script failure details were not returned by the inspected check-run metadata.
