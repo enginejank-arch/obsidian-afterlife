@@ -87,3 +87,8 @@ Orthographic views; grayscale silhouette lineup; head/shoulder/hand/foot studies
 ## Audio event implementation dependency
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for Grounding Blow, Ripper Charge, Forge Lock and Tempered Hide cue states. Current feature-branch source exposes BreachCharge/ShatterGrip barrier effects instead; no one-to-one ability mapping is established. Audio must not imply hit, damage, route lock or invulnerability unless the corresponding server outcome exists. Retain clear anticipation, impact and recovery boundaries.
+
+
+## Threat runtime profile and audio integration audit
+
+Before implementation, follow [[Production/Ruined Season Audio Production/Threat Runtime Audio Integration and Ability Profile Audit]]. PR #40 defines Grounding Blow/Ripper Charge/Forge Lock/Tempered Hide, but the EffectDefinitionIds are placeholders, the AbilityRuntime is injected/not delivered in the PR, and AudioProfileIds are TBD. Impact cues require confirmed CombatService/effect-owner results; no animation marker alone can prove a hit.
