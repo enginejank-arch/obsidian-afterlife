@@ -261,3 +261,7 @@ Before implementation:
 - crosswalk MAT/SUPPLY/TOOL/KIT to ItemId/KitItemId/BuildableId/RecipeId without semantic guessing;
 - validate every map-specific item, kit, recipe, resource and buildable reference;
 - keep all runtime compile gates fail-closed until owner-approved version and values exist.
+
+## 17. Greybox generator review gate
+
+[[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Greybox Generator Geometry and Marker Audit]] adds confirmed generator issues and prototype limits. Do not mark greybox review ready until the extraction marker is positioned from explicit final-objective region data; Rookery's shelter candidate is explicit at First Aid Pavilion; opening protection is either implemented by server-owned exclusion rules or visibly treated as review-only; disabled interaction prompts are not mistaken for working objectives; and the flat route strips have been replaced/refined into map-specific physical routes that pass actual character traversal.
