@@ -857,3 +857,40 @@ Added [[Games/Project 001 - Ruined Season/Research/2026-12-28 Roblox Map Streami
 | RuntimeReady | False for all five maps |
 
 This wave is source implementation and research only. It does not close physical map content, owner approvals, Studio verification or runtime readiness.
+
+
+## Implementation wave 17 — canonical compiler and interaction projection
+
+**Date:** 2026-12-28  
+**Afterlife PRs:** #70 resolver; #72 compiler/catalog integration  
+**Status:** Draft source handoff; physical map and Studio verification remain blocked.
+
+### Compiler/catalog changes
+- Canonical MapManifestCatalog now carries all five maps, exact eleven Survivor spawn identities per map, and the two stable ProtectedVolumes identities per map.
+- Each map now has six authored objective interactions (30 total) with TargetStableId, ObjectiveId, RegionId, ActionType, AllowedRoles and AllowedPhases.
+- MapManifestCompiler emits a frozen Interactions dictionary keyed by InteractionId and InteractionCount.
+- The compiler verifies that every non-FinalEscape objective has at least one interaction, that references resolve to known objectives/regions, and that target IDs are unique.
+- The compiler no longer uses RequiredProgress=1 as a greybox placeholder. RequiredProgress, ProgressAmount, MaxDistance and CooldownSeconds remain unset until owner approval. Authoring compilation preserves this absence; production compilation rejects missing values.
+- MapLoader now validates the exact canonical eleven spawn names against the compiled manifest, in addition to exact ProtectedVolumes IDs.
+
+### Draft PR handoff
+- [PR #70 — stable interaction manifest resolver](https://github.com/enginejank-arch/Afterlife/pull/70).
+- [PR #72 — canonical five-map compiler/catalog integration](https://github.com/enginejank-arch/Afterlife/pull/72), stacked on PR #70.
+- Agent 1 PR #69 was notified of both handoffs and the dependency on the PR #68 exact catalog/readiness stack.
+
+### Static source checks
+- Five canonical MapManifestCatalog entries.
+- Five eleven-entry SurvivorSpawnCandidates arrays.
+- Five ProtectedVolumes arrays.
+- Thirty objective interaction definitions (six per map).
+- Compiler output includes Interactions and InteractionCount.
+- MapLoader checks exact spawn identity and stable protected-volume identity.
+- MapManifestCompilerTest, MapManifestCatalogIdentityTest, MapLoaderFiveMapTemplateContractTest and MapInteractionManifestResolverTest are all registered.
+
+These are static source inspections only. The Luau suites have not been run. The Studio generator/validator have not been executed. No physical map, collision/traversal, asset import, streaming profile, solo match or multiplayer test is verified.
+
+### Tooling and physical-content blocker
+
+The connected tool inventory contains no Roblox Studio MCP or live Studio inspection action. GitHub and the Afterlife Obsidian repository are accessible, but there is no authenticated Studio session exposed in this execution environment. Therefore no Studio generation, asset import, physical inspection, publish or deployment is claimed.
+
+The repository still has no verified production map models/meshes/textures/audio. Existing Studio scripts generate prototype greyboxes only. All five manifests remain DesignOnly, RuntimeReady=false; all production readiness gates remain closed.
