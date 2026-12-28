@@ -609,3 +609,17 @@ The canonical vault source now contains `src/server/Services/MatchRecordReposito
 The repository preserves `AFTERLIFE_MatchTransfers_v1`, `L_<LobbyId>` and the existing record schema. It serializes reads/writes per LobbyId within each server process. It does not add a second store, dual-write, attempt-index migration or MatchId-keyed records.
 
 **Remaining Phase A gaps:** MatchBackend still defines the transform callbacks; the full repository operation API, ordered retry, stable RecordRevision, deterministic transform relocation, unknown-write recovery and exact attempt-correlated TeleportInitFailed semantics are not complete. No Luau parsing, automated tests, Studio execution, live DataStore/TeleportService exercise or playtest was run.
+
+## Third-pass TeleportService contract precision — 27 December 2026
+
+The proposed attempt/transfer state machine above remains authoritative. Apply these exact current platform rules when implementing it:
+
+1. TeleportInitFailed signature includes the fifth TeleportOptions argument. It fires separately for each failed player in a group and supplies a new retry-ready options object for the exact destination. Inspect its GetTeleportData() and route fields. Do not correlate using UserId alone.
+2. Distinguish synchronous TeleportAsync pcall errors from asynchronous TeleportInitFailed events; tie both observations to the same durable launch/per-player attempt ledger.
+3. Retry only an exact failed player with no ArrivalVerified fact. Reuse MatchId, TransferId and ReservedServerId; assign a new PlayerTransferAttemptId. Never relaunch a whole group because one player failed.
+4. TeleportData must be non-secret correlation hints only. It is client-visible and unencrypted; durable MatchRecord state determines admission.
+5. Validate the maximum of 50 Player objects per TeleportAsync call.
+6. ReservedServerId, PrivateServerId, JobId, ReservedServerAccessCode and VipServerId are not interchangeable. Only one private-server route field may be set at once.
+7. Studio Test and Team Test have different JobId/PrivateServerId/ReservedServerId semantics than production. Reuse the original ReservedServerId, and verify production routing separately. Studio supports TeleportAsync testing only, and only within the same GameId.
+
+Source and scenario detail: [[Research/2026-12-27 Second-Pass Roblox API Edge Cases, Studio MCP Tooling and Codex Context Controls]] §17.
