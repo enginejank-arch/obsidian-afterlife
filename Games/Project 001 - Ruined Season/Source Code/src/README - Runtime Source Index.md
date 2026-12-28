@@ -33,12 +33,18 @@
 | ObjectiveService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | PlayerDataService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | PlayerProfileSessionService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
+| PerformanceDiagnostics.lua | Disabled-by-default bounded instrumentation for hot paths, DataStore budgets and MicroProfiler scopes. |
 | RewardService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | RoleHistoryStore.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | RoleService.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 | WaitingRoomServer.lua | See the matching API contract and architecture record; source presence is not runtime proof. |
 
+## Test source
+- `test.project.json` is the separate QA mapping; it maps the service modules and the current four tests under `tests/`.
+- `tests/MatchmakingQueueServiceTest.server.lua` — deterministic fake-dependency queue tests.
+- `tests/PerformanceDiagnosticsTest.server.lua` — diagnostics pass-through, timing, counter and request-budget adapter tests.
+- `tests/ObjectiveServicePerformanceTest.server.lua` — 128-node chain, 64-node fan-out, fan-in and interaction ledger stress coverage.
+- `tests/LobbyServicePublicIndexTest.server.lua` — public browse index transitions.
+
 ## Known composition gap
 MatchPlaceBootstrap currently does not instantiate MatchRuntimeService, MatchService, RoleService, MapLoader, ObjectiveService or RewardService. See [[Development Intelligence/Deep Research - Ruined Season Project Audit]].
-
-- PerformanceDiagnostics.lua — opt-in diagnostics for server hot paths; disabled by default.
