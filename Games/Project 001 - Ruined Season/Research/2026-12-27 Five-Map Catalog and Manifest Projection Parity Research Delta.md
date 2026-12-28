@@ -219,3 +219,61 @@ Before approving a migration, provide an owner-review table for every code ID:
 - test/evidence status.
 
 **Conclusion:** do not start production compile or map asset grants until the three content representations are reconciled, generated or parity-tested, and every ID is typed unambiguously.
+
+
+## 10. Resource and shelter projection parity — additional source findings
+
+A further comparison of the PR #21 YAML manifests and PR #35 Luau `MapManifestCatalog.lua` (blob `1aeadc51c8e4835172742bb4f892d1775c455471`) shows that the divergence also affects resource nodes and shelter zones. The code projection is not a complete field-level projection of the YAML content.
+
+| Map | PR #35 Luau resource projection | PR #21 YAML resource nodes | Luau shelter zones | YAML shelter zones | Parity finding |
+|---|---|---|---:|---:|---|
+| Hollow Forest | wood, decoy materials, facility component, electrical | additional scrap, metal, cloth, medical, research sample nodes | 2 | 2 | Resource node IDs/item lists differ; YAML research sample has no corresponding Luau node |
+| Forgotten Valley | residential supplies, civic medical, utility cache, flood salvage | individual wood/scrap/metal/cloth/food/medical/electrical/fuel nodes | 2 | 3 | Resource representation differs; Underground Shelter zone exists in YAML but is missing in Luau |
+| Rookery Fairgrounds | midway salvage, medical cache, service electrical cache | additional node definitions for wood/scrap/metal/cloth/medical/electrical plus incident ledger | 1 | 2 | Ledger node exists only in YAML, placed in Mirror Pavilion; Service Yard shelter zone exists only in YAML |
+| Ashglass Foundry | receiving salvage, furnace components, pump repair cache | additional wood/scrap/metal/cloth/medical/electrical/fuel nodes | 1 | 2 | Resource granularity differs; Control Loft shelter zone exists only in YAML |
+| Cinderline Ridge | ranger supply, water-pump components, quarry salvage | individual wood/scrap/metal/cloth/food/medical/fuel/electrical nodes | 1 | 2 | Resource IDs/item groupings differ; Ranger Station shelter zone exists only in YAML |
+
+Resource nodes may be aggregated into caches rather than one node per ItemId, but the semantics must still be equivalent:
+- every mandatory ItemId has an approved source and deterministic fallback;
+- optional collectibles are not silently treated as mandatory resource nodes;
+- each node has stable ResourceId, map/region ownership, yield/respawn/claim policy and server interaction;
+- the Luau projection and map YAML must describe the same availability and fallback graph.
+
+Shelter zones are not just placement convenience. Differences in allowed BuildableIds/map allowlists can affect route obstruction, cover, safe-loop strength and disaster mitigation. Therefore a zone omitted from one projection is a gameplay change, not a harmless metadata omission.
+
+### Specific missing/differing content
+
+- **Hollow Forest:** Luau Resources includes HF_WOOD_CACHE, HF_DECOY_MATERIAL_CACHE, HF_FACILITY_COMPONENT_CACHE, HF_ELECTRICAL_CACHE; YAML adds separate scrap/metal/cloth/medical/research nodes. YAML research sample is at Facility Interior while the optional archive interaction is Underground Facility. This needs a deliberate item/interaction decision.
+- **Forgotten Valley:** Luau shelters include High Ground Shelter A in High Ground and Shelter B in Residential. YAML adds an Underground Shelter zone. Decide whether it is a legal buildable placement zone or only a temporary refuge.
+- **Rookery Fairgrounds:** Luau has only RF_FIRST_AID_SHELTER. YAML adds RF_SHELTER_SERVICE in Service Yard. The YAML Incident Ledger resource node is in Mirror Pavilion, while the vault optional-lore specification locates the ledger in the staff/first-aid side. Reconcile both.
+- **Ashglass Foundry:** Luau only declares AF_BREAK_ROOM_SHELTER. YAML adds AF_SHELTER_CONTROL in Control Loft. Confirm whether the Control Loft is a valid placement zone; it could create a strong elevated safe-loop and conflicts with the vault placement inventory that only defines Break Room Cover.
+- **Cinderline Ridge:** Luau only declares CR_CAMPGROUND_SHELTER. YAML adds CR_SHELTER_RANGER. Confirm Ranger Station is a legal shelter/buildable zone or remove it from the map YAML; a safe opening hub must not become a permanent fireproof camp.
+
+### Objective-point mapping is a separate parity defect
+
+See [[Games/Project 001 - Ruined Season/Research/2026-12-27 Five-Map Objective Point and Interaction Region Parity Audit]] for exact mappings. Code YAML Rookery/Ashglass/Cinderline objectivePoints repeat the first ObjectiveId/RegionId across all six rows, while the Studio generator's hard-coded `objectiveRegions` table gives the expected map-specific assignments. This means the four sources differ:
+1. Obsidian vault map/interaction blueprints;
+2. PR #21 YAML map manifests;
+3. PR #35 typed Luau projection;
+4. PR #21 Studio generator's hard-coded objectiveRegions.
+
+Do not rely on the generator's embedded table as proof that the authored YAML or Luau projection is correct.
+
+## 11. Required content projection parity matrix
+
+Before Production compile, compare the same canonical data fields across all sources:
+
+- MapId, display name, Pillar, SurvivalPillar, ThreatArchetypeId, ThreatRole, ControllerMode;
+- exactly 11 Survivor SpawnMarkerIds, ThreatSpawn or ControllerAnchor mode, all protected volume IDs;
+- RegionIds, landmarks, physical route IDs/edges, hazard RegionIds;
+- ObjectiveIds, types, dependencies, required/optional classification, gatesExtraction, requiredPlayers and final readiness semantics;
+- every ObjectivePointId/InteractionPointId, ObjectiveId, RegionId and target marker;
+- every InteractionId, StageId, role, phase, tool/consumed item semantics, range/LOS and idempotency metadata;
+- ResourceIds, ItemIds, yields, respawn, fallback sources and deterministic fallback policy;
+- Shelter/Placement ZoneIds, RegionIds, allowed KitItemIds/BuildableIds, footprints and protection profiles;
+- ExtractionMarkerId and RegionId, required readiness ObjectiveId, EscapeCoordinator ownership;
+- AbilityIds, controller mode, legal regions, effect definitions and tuning approval status;
+- MapVersion, ContentRevision and every catalog/graph version.
+
+The parity process must compare semantic values, not just names or array counts. Grouping multiple resource ItemIds into one cache is acceptable only if the resulting server resource catalog is explicitly equivalent and the source generator proves it.
+
