@@ -246,8 +246,10 @@ function ResourceService:ReconcilePendingCollections()
 			if player ~= nil and node ~= nil then
 				local status, snapshot, result = self._inventory:GetTransactionStatus(player, record.CollectionOperationId)
 				if status == "Succeeded" or status == "AlreadyApplied" then
-					node.State = "Depleted"
-					node.Revision += 1
+					if node.State == "Claimed" and node.Generation == record.CollectionGeneration then
+						node.State = "Depleted"
+						node.Revision += 1
+					end
 					record.Status = "Succeeded"
 					record.InventoryRevision = if snapshot then snapshot.Revision else record.InventoryRevision
 					record.Reason = nil
@@ -258,9 +260,11 @@ function ResourceService:ReconcilePendingCollections()
 						OperationId = record.CollectionOperationId, CollectionGeneration = record.CollectionGeneration,
 					})
 				elseif status == "Rejected" then
-					node.State = "Available"
-					node.Generation += 1
-					node.Revision += 1
+					if node.State == "Claimed" and node.Generation == record.CollectionGeneration then
+						node.State = "Available"
+						node.Generation += 1
+						node.Revision += 1
+					end
 					record.Status = "Rejected"
 					record.Reason = result
 				end
