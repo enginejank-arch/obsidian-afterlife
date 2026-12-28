@@ -369,3 +369,92 @@ The historical GDD and old multiplayer architecture remain preserved as evidence
 - Current technical: MatchService API Contract; Threat Ability Catalog and Counterplay Handoff; Shop and Monetization Architecture; owner decision register; architecture authority/conflict register; implementation traceability.
 - Source/agent evidence: Afterlife main tree and source files; PRs #66, #69, #71, #73, #78, #79, #80 and #81; vault PRs #107, #109 and #132; issues #95 and #105.
 
+
+
+---
+
+## 12. Live swarm synchronization audit — 28 December 2026, 10:50 UTC
+
+**Purpose:** supersede stale PR-state and QA summaries earlier in this document. This is a dated evidence update, not a change to owner-approved gameplay policy.
+
+### 12.1 Repository and branch snapshot
+
+- Canonical vault `main`: `84e16e41624750dc9442e9523af37dbfa50cef2c`. The main owner-decision register still contains OD-001–OD-069; OD-070–OD-072 remain unsynchronized into main.
+- Game source `main`: `0016b9f2b93fc057196e621238bb911416a5853a`.
+- This Agent 02 canon branch: `agent02/canon-reconstruction-od001-072-2026-12-28` @ `2542cb50bd7f300c78085fdf9536e85a2cb8246d`; PR #141 remains open, draft, unmerged and mergeable at the latest inspected snapshot.
+- Agent 01 PR #69: open, draft, unmerged; head advanced to `7ca7f34b210fbbaff130ae67999c3a6569aeac9d`, base `codex/afterlife-policy-results-port-v1` @ `ea807782fce530dc68b07cc237c0fe8fe1e78ea6`. GitHub currently reports mergeable against that declared base. This does not mean it is integrated into main or runtime-ready.
+- Agent 02 source PR #66: open, draft, unmerged; head `042d9e7b014898b72868d262798f80e689df322d`, base `codex/rs-policy-results-stack-on-threat-orchestrator` @ `ca01ed6e5611f99b9d2a692c209f85b6ac41da91`. GitHub currently reports mergeable against its declared base.
+- Agent 03 vault PR #145, Agent 05 vault PR #143 and #147 are open draft documentation handoffs based on vault main @ `84e16e41624750dc9442e9523af37dbfa50cef2c`. They are useful evidence and coordination inputs, not merged canon.
+
+### 12.2 QA PR #78 — corrected state and exact evidence
+
+Agent 05 QA PR #78 is **closed and merged** on 28 December 2026 at 10:38 UTC, merge commit `c41ada5a6db84640447ff7e942427553fac403a1`. Its base was the Agent 01 branch `codex/agent1-gameplay-runtime-factory-20261228`, not source main. Therefore the QA tooling and results are present in the Agent 01 integration history but are not a main-branch release certification.
+
+The later integrated workflow run **52278323908** executed on Agent 01 commit `1ffcb5ca5a2ea6a6f9d6ef055357a922671bb17a` and reported:
+
+- Luau parser and bytecode compilation: PASS.
+- Rojo builds for Junction, MatchPlace and test projects: PASS.
+- Project mapping and registered-test inventory: PASS.
+- Advisory lint/format/type diagnostics: completed successfully as advisory jobs.
+- Lune sandbox: **36/79 passed, 20 failed, 23 blocked**; the job failed.
+
+The 23 blocked suites are emulator limitations, not passes. The 20 failed suites are real non-passes requiring triage; they must not be relabeled as emulator blocks without evidence. This run is older than the currently observed Agent 01 PR #69 head `7ca7f34b210fbbaff130ae67999c3a6569aeac9d`. No current-head QA pass is established.
+
+**Release determination remains NO-GO.** No TestEZ/Roblox Studio, device, multi-client, 1v1/five-map, 12-player, 24-lobby, live DataStore/MessagingService/TeleportService, receipt, performance, publishing or deployment evidence is established by these workflow jobs.
+
+### 12.3 OD-070 — cross-layer source conflict remains P0
+
+Direct inspection of current PR #66 branch `codex/agent2-threat-runtime-match-completion` confirms that `ResultValidator.lua` still rejects any party member whose result role is not Survivor, returning `ThreatRoleCannotJoinPremadeSurvivorParty`. Its comments explicitly cite OD-067's old initial Survivor-only party rule.
+
+This is not an isolated validator defect. Agent 03's PR #145 audit and Agent 05's PR #147 handoff independently identify the need to reconcile:
+- PartyService and queue-group eligibility/normalization;
+- MatchmakingPolicy and final roster construction;
+- RoleService's complete-roster candidate set;
+- MatchBackend and party metadata validation;
+- immutable result snapshots and ResultValidator;
+- PartyContinuityPolicy and post-match requeue behavior;
+- affected contracts, fixtures and tests.
+
+Vault PR #109 implements a partial OD-070 queue/role selection correction but explicitly depends on PR #115 for remaining admission pipeline normalization. It does not prove the complete result/continuity path is compliant. The smallest correct implementation unit is a coordinated cross-layer contract change, not a local validator exception. Keep party admission and continuity atomic, allow any member to be the sole Threat Controller only at initial match formation, and preserve Survivor-only active-match public backfill.
+
+### 12.4 MatchPlace composition — P0 remains
+
+The latest inspected Agent 01 `MatchPlaceBootstrap.server.lua` still initializes the following required references to nil and passes them into `MatchPlaceStartupCoordinator` without assigning concrete instances before `Start()`:
+
+- `MatchService`
+- `MatchRuntimeService`
+- `MatchSnapshotPublisher`
+- `MatchResultsService`
+- `RewardService`
+- `ReturnToHubCoordinator`
+- `GameplayRuntimeService`
+
+The coordinator's fail-closed behavior is appropriate; the missing dependency composition is not a successful startup. A GameplayRuntimeFactory module, passing syntax checks, or passing isolated tests does not prove the complete service graph exists. Agent 01 owns this composition and must resolve dependency order, lifecycle ownership and reverse-order cleanup without duplicate service instances.
+
+### 12.5 Agent 03 and Agent 05 design evidence
+
+- **Vault PR #145 — Agent 03 repository integration audit:** reports a larger live branch/PR inventory (96 Afterlife branches / 65 open draft PRs; 100 vault branches / 39 open draft PRs) and a 14-item cross-agent blocker register. These are PR #145's reported inventory counts, not independently re-counted by this Agent 02 pass. It identifies divergent branch histories, duplicate/overlapping runtime families, incomplete dispatch-consumer wiring, enum/controller-mode mismatches, map compiler integration gaps and preservation requirements. No branch should be selected by age or PR number alone; inspect exact ancestry and file-level ownership before any port.
+- **Vault PR #147 — Agent 05 five-map objective parity:** specifies the shared solo-completion, optional-objective independence, dedicated per-player EscapeCoordinator ownership, server-authoritative interaction and route-integrity invariants. It reports 30 objective interaction identities (six per map) in parity across YAML, Lua catalog and prototype markers on the cited PR #79 source. This is identity/source parity only; it does not prove 30 physical Studio targets or playable maps.
+- All five map manifests remain `MapVersion=TBD`, design-only and `RuntimeReady=false`. Eleven Survivor spawn IDs, two ProtectedVolumes IDs, map-specific controller start identity, six objective interactions and one extraction marker per map are stable identity contracts—not physical geometry or acceptance proof.
+- Agent 05's map handoff preserves the two distinct pillars: Warden/Bellman/Breaker are embodied hunters; Tempest/Wildfire are command-only environmental controllers. Numeric ability, objective, resource, shelter, hazard and progression values remain unresolved and must not be filled by creative guesswork.
+- Agent 05's earlier PR #143 remains a useful gameplay reconciliation handoff, superseded where PR #147 or later owner decisions provide newer evidence.
+
+### 12.6 Mandatory V1 shop correction
+
+The current Obsidian `00_CODEX_ENTRYPOINT.md`, repository reconciliation record and release checklist establish the **full V1 shop/catalog and end-to-end purchase, ownership, equip and recovery path as mandatory launch scope**. This supersedes older descriptions of commerce as optional, open-ended or disabled as a V1 scope decision.
+
+This does not mean the shop is ready. The known 18 entries remain planning slots/draft catalog records. Each launch SKU still needs a reconciled approved inventory, final assets and provenance, compatibility and grant definition, real Creator Hub product/pass ID, approved pricing, publication validation and tested receipt/grant/ownership/equip/recovery behavior. No placeholder SKU may be exposed, and no platform identifier, price or grant may be fabricated. Live commerce remains fail-closed until real configuration and evidence exist. Cosmetic-only expression and exclusion of paid randomized items remain controlling.
+
+### 12.7 Required next handoffs
+
+1. **Agent 01:** fix the seven-service MatchPlace composition blocker; reconcile OD-070 across admission, role assignment, result validation and continuity; integrate only one coherent result/reward/return aggregate.
+2. **Agent 02:** reconcile the OD-070 result/continuity source contract with Agent 01 and preserve the effect undo-journal and Threat lifecycle ownership boundaries; classify current QA failures against exact current source.
+3. **Agent 03:** port map/compiler work only after exact branch comparison with the current Agent 01 head; preserve MapVersion and physical-readiness fail-closed gates.
+4. **Agent 04:** reconcile OD-071 remote envelopes and client state projections against the current service owners; do not invent per-domain fields.
+5. **Agent 05 / Agent 08:** triage the current 20 Lune failures and 23 emulator blocks separately; run the full QA suite against the newest integration head and retain the NO-GO gate until all required evidence exists.
+6. **Agent 06 / Agent 07:** preserve security, effect rollback, transfer and durable-result invariants while resolving dependencies against the actual integration spine; do not overwrite divergent branches.
+7. **Project Owner:** resolve only genuinely owner-controlled missing values (catalog SKUs/prices/IDs, map versions/content approvals, numeric tuning, release/playtest authorization). Agents may continue non-conflicting design and source reconciliation without inventing these values.
+
+### 12.8 Supersession note
+
+This section supersedes earlier statements in this document that described PR #78 as open/draft or reported the earlier 33/78 and 35/79 QA snapshots as the latest integrated result. The authoritative QA snapshot in this section is run 52278323908 on commit `1ffcb5c`, with 36/79 passed, 20 failed and 23 blocked. It does **not** supersede the source branch's newer head SHA; no current-head QA run is established.
