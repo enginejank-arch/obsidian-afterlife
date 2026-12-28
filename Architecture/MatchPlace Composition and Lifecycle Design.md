@@ -350,3 +350,16 @@ The current MatchPlace source branch also does not construct MatchRuntimeService
 2. **MatchPlace runtime gate:** trusted arrival → complete durable roster → all profile leases → versioned map/role/gameplay initialization → authoritative Active state.
 
 No client should render the active match HUD or enable gameplay before the second gate is satisfied. See [[Production/Ruined Season Model and Animation Production/Research Addendum - Global Matchmaking Queue Dispatch and Match Client State Integration]] and [[Production/Ruined Season Model and Animation Production/Research Addendum - MatchPlace Composition Event Ordering Canonical State and Service Ownership]].
+
+
+---
+
+## Queue worker prototype versus current PartyService integration — 2026-12-27
+
+A composed queue worker and dispatch service exists on the separate `codex/rs-durable-matchmaking-queue-v5` branch, but its admission/role schema treats the entire locked lobby as one ticket and permits any roster member to be Threat. It is not compatible with the newer PartyService schema-v2 queue, where 2–3 member premade groups are SurvivorOnly and solos are the only ControllerOrSurvivor candidates.
+
+The current party-aware branch still lacks a worker/dispatch consumer for its BeginReservation → source group lock/ack → CommitReservation → dispatch/unlock outbox protocol. The worker should be ported as a deliberate new implementation against schema v2, not cherry-picked as v5 source.
+
+Even v5's MatchPlaceBootstrap does not construct MatchRuntimeService, MatchService, MapLoader, ObjectiveService or the full result/reward/return graph. Its queue MatchArrivalService can emit RosterCompleted, but the bootstrap has no gameplay consumer. Queue completion and playable MatchPlace readiness remain separate gates.
+
+See [[Production/Ruined Season Model and Animation Production/Research Addendum - Queue Worker Branch Reconciliation Party Eligibility Completion Outbox and Storage Scaling]] for exact branch comparison, v5 CI evidence, source completion-notification gap, duplicate dispatch risk and the v2 integration target.
