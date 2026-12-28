@@ -427,7 +427,7 @@ function Repository:CreateReturnObligations(matchId: string, returnPolicyVersion
 	end)
 end
 
-function Repository:ClaimReturn(matchId: string, userId: number, returnAttemptId: string, claimIdentity: string, expectedRevision: number)
+function Repository:ClaimReturn(matchId: string, userId: number, returnAttemptId: string, claimIdentity: string, expectedRevision: number, destination: any?)
 	if not self:_validMatchId(matchId) or not isInteger(userId) or userId <= 0
 		or not nonEmpty(returnAttemptId) or not nonEmpty(claimIdentity)
 		or not isInteger(expectedRevision) or expectedRevision < 1 then
@@ -451,6 +451,18 @@ function Repository:ClaimReturn(matchId: string, userId: number, returnAttemptId
 			if current.RecordRevision ~= expectedRevision then return current, "Conflict", "RevisionMismatch" end
 			local nextRecord = copy(current)
 			local nextEntry = nextRecord.ReturnLedger[tostring(userId)]
+			if destination ~= nil then
+				if typeof(destination) ~= "table" or not isInteger(destination.DestinationPlaceId)
+					or destination.DestinationPlaceId <= 0 then
+					return current, "Invalid", "InvalidReturnDestinationSnapshot"
+				end
+				if destination.ServerInstanceId ~= nil and not nonEmpty(destination.ServerInstanceId) then
+					return current, "Invalid", "InvalidReturnServerInstance"
+				end
+				nextEntry.TargetDestinationPlaceId = destination.DestinationPlaceId
+				nextEntry.TargetDestinationServerId = destination.ServerInstanceId
+				nextEntry.TargetDestinationKind = destination.DestinationKind
+			end
 			nextEntry.State = "Claimed"
 			nextEntry.ReturnAttemptId = returnAttemptId
 			nextEntry.ClaimIdentity = claimIdentity
