@@ -556,3 +556,24 @@ Relevant source commits:
 - Updated source validation report: `65527b4383661c9aa9e647ae507a671cb1475a4d`.
 
 Markers remain prototype-only. Resource markers deliberately omit runtime NodeInstanceId, ResourceId and Quantity pending PR #59 owner approval. Shelter markers do not represent approved footprint volumes; PR #60 owner approval remains pending. No production resource or shelter runtime bindings are claimed.
+
+
+### Objective interaction point authoring and manifest corrections
+
+The PR #21 YAML objectivePoints sections contained copy/paste errors: five of six point records on each of Rookery Fairgrounds, Ashglass Foundry and Cinderline Ridge pointed to the first objective/region instead of the corresponding interaction. Agent 3 corrected all fifteen records to match the corresponding interactionId, objectiveId and map objective-region assignment.
+
+The greybox generator now authors six ObjectivePoints markers per map. Markers carry canonical pointId/MarkerId/InteractionId, ObjectiveId, RegionId, ActionType, AllowedRoles and AllowedPhases, and include a disabled ProximityPrompt. The ObjectiveInteractionAdapter's numeric ProgressAmount, MaxInteractionDistance and InteractionCooldownSeconds remain intentionally absent until owner-approved server-catalog values exist. FinalEscape remains represented by ExtractionPoints and owned by EscapeCoordinator.
+
+Static source comparison passed for all five maps: six YAML interactions, six objective points and six generated markers per map, with matching point IDs, objective IDs, regions, actions, roles and phases. This has not been executed in Roblox Studio.
+
+Source commits:
+- Rookery YAML correction: `1b68a6b4f42bf8ed2e69e61f587e62a5a4810c19`.
+- Ashglass YAML correction: `bcc1f746f4e03aa1dda296224d05b9bb1d63a148`.
+- Cinderline YAML correction: `ea6edf4096a730399ca51295319a8e6d41f32c64`.
+- Generator interaction points: `cd1b7a921367cd53ad79b2775ea69886363c537c`.
+- Studio validator interaction checks: `59221dd87a6228d95cf2a9978d91e570b8ddb8ed`.
+- Crosswalk update: `5921f667e9a8efdc5838974c3c818508c0ac184a`.
+- README/authoring contract/review checklist: `864bf88bace903929ed47ad57907d01c27ad14db`, `e46c6915d661d50e25259d65c68a3061153ea62a`, `032e5ff3882f3d0fb2a690fe3b21557d6a4aea7b`.
+- Updated source validation report: `9ea69bbf0397c15eb3b2a02a890caf26e977aeae`.
+
+PR #21 authoring owner was notified in comment 8144083105. PR #59 interaction adapter owner was asked to confirm pointId → MarkerId in comment 8144083725. No owner approval or Studio evidence is recorded. Source PR #63 remains draft; no map is RuntimeReady.
