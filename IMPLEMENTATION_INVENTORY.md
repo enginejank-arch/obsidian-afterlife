@@ -21,6 +21,8 @@
 | [#104](https://github.com/enginejank-arch/obsidian-afterlife/pull/104) | `codex/rs-full-launch-catalog-gate` | main at `eb33f53` | 1 | Clean, stale base | Complete V1 launch catalog release gate | Rebase only if needed; preserve designated store-agent ownership |
 | [#106](https://github.com/enginejank-arch/obsidian-afterlife/pull/106) | `codex/ruined-season-project-harness` | current main `4708b13` | 20 | Clean; CI passed | Codex harness, project docs, skills, structural validation | Review/merge independently when ready |
 | [#107](https://github.com/enginejank-arch/obsidian-afterlife/pull/107) | `docs/ruined-season-party-threat-eligibility` | current main `4708b13` | 1 | Clean; documentation-only, no runtime checks | OD-070 owner clarification | Review/merge decision record before dependent role/party changes |
+| [#108](https://github.com/enginejank-arch/obsidian-afterlife/pull/108) | `docs/od070-party-role-contract-reconciliation` | #91 head `f3d399c` | 4 | Open; mergeability pending | PartyService, party matchmaking and continuity contracts | Preserve #91 stack; clarifies initial role selection vs active Survivor-only backfill |
+| [#109](https://github.com/enginejank-arch/obsidian-afterlife/pull/109) | `codex/rs-od070-party-role-runtime` | #102 head `ab4cd3f` | 9 | Clean; draft child | PartyService, MatchmakingPolicy, MatchService, RoleService and tests | Preserve #102 stack; review role candidate and five-map mapping tests; Studio run pending |
 
 ### Canonical branch observations
 
@@ -29,7 +31,7 @@
 - #101 is a child of #99 and must be reconciled with its parent before integration.
 - #103 is based on the inspected current main SHA and is clean; this is the strongest isolated gameplay transaction tranche.
 - #104 is clean but its base SHA predates current main.
-- #106's structural workflow completed successfully. #107 is documentation-only and has no runtime test evidence.
+- #106's expanded structural workflow completed successfully. #107 is the owner decision record; #108 reconciles the party contract stack; #109 implements the source behavior on top of #102. Keep both child PRs stacked on their declared parents.
 
 ## Derived executable repository PRs
 
