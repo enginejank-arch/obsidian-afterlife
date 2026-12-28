@@ -47,6 +47,12 @@ local function containsForbiddenName(name: string): boolean
     return false
 end
 
+assert(containsForbiddenName("ThreatSpawnMarker"), "GameplayNameClassifierMissedThreatSpawn")
+assert(containsForbiddenName("ObjectiveNode"), "GameplayNameClassifierMissedObjectiveNode")
+assert(containsForbiddenName("HazardBoundary"), "GameplayNameClassifierMissedHazardBoundary")
+assert(containsForbiddenName("InteractionPrompt"), "GameplayNameClassifierMissedInteractionPrompt")
+assert(not containsForbiddenName("CampgroundShelterSign"), "GameplayNameClassifierRejectedDescriptiveSignage")
+
 local totalParts, totalLights, totalGui, totalTransparentParts, totalDescendants = 0, 0, 0, 0, 0
 local seenMaps: {[string]: boolean} = {}
 
