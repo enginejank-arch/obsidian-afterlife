@@ -28,7 +28,49 @@ The adapter is deliberately a server-side module. It listens to server-observed 
 
 Interaction IDs are generated server-side. The adapter rejects markers that specify a required item because the inventory transaction service is not yet implemented and a required-item action must not be allowed to grant progress without consuming its cost.
 
-## 2. Marker authoring contract
+
+## 2. Atomic match-local inventory implementation
+
+A second source module has now been added to the same game-source feature branch:
+
+- File: `src/server/Services/InventoryService.lua`
+- Initial commit: `d8ae86b567b07814c728c7bd524f51d9b3e78a7b`
+- Subsequent correctness hardening: length-prefixed canonical fingerprints, deterministic related-context encoding, transfer status lookup, transfer rejection tombstones, and safe snapshot minimization.
+
+The module implements the Research/69 and Research/89 transaction boundary:
+
+- Match-local inventories keyed by the verified match roster.
+- Injected item catalog and capacity/ledger rules; no item weights, stack limits, slot capacities, starting kits or balance values are invented.
+- Safe sorted snapshots, item checks and server-only item definition validation.
+- Atomic input/output transaction planning followed by a non-yielding commit.
+- Expected-revision conflicts, stable OperationId payload fingerprints, idempotent replay and terminal rejection records.
+- Atomic two-player transfer: both candidate inventories are validated before either is mutated; both revisions advance together.
+- Read-only transaction/transfer status lookup.
+- Bounded operation ledgers with no unsafe eviction; when full, new operations fail closed.
+- Explicit stop-mutations lifecycle for shutdown coordination.
+
+Persistent currency, XP, profile state and permanent rewards remain owned by PlayerDataService/RewardService. This service is deliberately match-local and does not call DataStoreService.
+
+### Inventory implementation limits
+
+- No canonical ItemCatalog module or approved numeric item definitions currently exists in runtime source.
+- InventoryRules must be injected with owner-approved MaxSlots, MaxWeight, MaxOperationsPerPlayer and MaxTransferOperations.
+- No starting loadout is authored.
+- No ResourceService, CraftingService or ShelterService currently calls the transaction API.
+- The MatchPlace bootstrap does not construct InventoryService.
+- No Luau typecheck, unit test or Roblox Studio runtime test has been run.
+
+### Platform cross-reference
+
+Roblox recommends server authority for critical gameplay decisions and validates all client inputs. The inventory module follows that model by exposing server-side methods and never accepting client-supplied item definitions or costs. Persistent profile/economy work must additionally follow Roblox's DataStore guidance: use UpdateAsync for multi-server state transitions, keep transformation callbacks non-yielding, process same-key mutations in order, and reconcile unknown write outcomes rather than blindly retrying a different operation.
+
+References:
+- [Roblox server authority](https://create.roblox.com/docs/projects/server-authority)
+- [Roblox client-server security](https://create.roblox.com/docs/scripting/security/client-server-boundary)
+- [Roblox DataStore best practices](https://create.roblox.com/docs/cloud-services/data-stores/best-practices)
+- [Roblox player data and purchasing implementation](https://create.roblox.com/docs/cloud-services/data-stores/player-data-purchasing)
+
+## 3. Marker authoring contract
 
 A map's cloned runtime model must contain anchored, queryable BaseParts with a ProximityPrompt descendant and these attributes:
 
@@ -46,7 +88,7 @@ Supported phases: `Preparation`, `Active`, `Escalation`, `FinalObjective`.
 
 These values are implementation guardrails, not approved balance values. The marker's prompt presentation (text, icon, hold duration) is not authorization. Server-side distance, visibility, phase, role and objective checks remain authoritative.
 
-## 3. Research cross-reference
+## 4. Research cross-reference
 
 The implementation follows and narrows the existing project contract:
 
@@ -56,18 +98,18 @@ The implementation follows and narrows the existing project contract:
 - Research/68 explicitly keeps numeric reward values and reconnect/disconnect grace durations owner-pending. This implementation does not invent those values or policies.
 - Research/100 says client audio/UI presentation must consume server-confirmed semantic events and that AudioController remains a vault-only prototype. This adapter does not emit client presentation events or assume audio assets exist.
 
-## 4. Official Roblox platform references
+## 5. Official Roblox platform references
 
 - [Securing the client-server boundary](https://create.roblox.com/docs/scripting/security/client-server-boundary): validate all client-triggered actions on the server; verify context, permissions, values, and instance structure; ProximityPrompt is not a trust boundary.
 - [Remote events and callbacks](https://create.roblox.com/docs/scripting/events/remote): RemoteEvents are communication primitives, not authorization; server must remain authoritative.
 - [Server authority model](https://create.roblox.com/docs/projects/server-authority): server is the source of truth for gameplay state.
 - [Luau documentation](https://create.roblox.com/docs/luau): strict typing and runtime type checks are appropriate for critical boundaries.\n- [Network ownership, movement validation, and physics](https://create.roblox.com/docs/scripting/security/network-ownership): client network ownership can allow a player to manipulate character physics/position; the adapter's position checks must be paired with a movement-integrity policy.
 
-## 5. Integration and verification status
+## 6. Integration and verification status
 
 | Gate | Status | Evidence / remaining work |
 |---|---|---|
-| Source module authored | Complete | Feature-branch file exists |
+| Objective interaction adapter authored | Complete | Feature-branch file exists |\n| Match-local inventory service authored | Complete | Feature-branch file exists |
 | Existing ObjectiveService API matched | Static match | Calls existing `UpdateProgress(player, objectiveId, amount, interactionId, matchId)` |
 | MatchService API matched | Static match | Uses `PhaseChanged` and `GetMatchSnapshot()` |
 | MapLoader API matched | Static match | Uses `GetLoadedMap(matchId)` |
@@ -80,7 +122,7 @@ The implementation follows and narrows the existing project contract:
 
 Do not describe this module as an integrated feature or playable gameplay loop yet. It is the first source implementation slice and a dependency for later map interaction work.
 
-## 6. Next implementation order
+## 7. Next implementation order
 
 1. Reconcile MatchPlace bootstrap with the exact constructors and startup event order.
 2. Implement versioned RewardPolicy, DisconnectPolicy and SurvivorVictoryPolicy behind explicit owner-approval gates; do not silently approve provisional values.
@@ -91,6 +133,6 @@ Do not describe this module as an integrated feature or playable gameplay loop y
 7. Add client/shared source, remote snapshots and UI/input/accessibility systems from the current vault contracts.
 8. Integrate and verify the full graph in Roblox Studio; do not equate GitHub source commits with Studio verification.
 
-## 7. Evidence boundary
+## 8. Evidence boundary
 
 This record is an implementation delta, not a claim of completion. The GitHub feature-branch write confirms source synchronization only. It does not prove successful Luau compilation, Roblox runtime behavior, Studio place connectivity, asset availability, or game readiness. Roblox Studio's built-in MCP server runs locally and exposes place inspection, script editing, Luau execution and playtesting; the current ChatGPT Android session does not expose a Roblox Studio connector. Roblox documents quick-connect support for the ChatGPT desktop app and Codex CLI, not the mobile app. See [Roblox Studio MCP setup](https://create.roblox.com/docs/studio/mcp).
