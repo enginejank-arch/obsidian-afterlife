@@ -457,3 +457,7 @@ Required static screenshots:
 - the same states on touch, gamepad and keyboard/mouse layouts.
 
 Use short video capture for countdown synchronization, toast entrance/dismissal and menu transitions where screenshots cannot verify timing. Record server + both client console logs with the two-client scenarios. UI acceptance requires visual inspection and interaction tests; a successful script compile is not UI proof.
+
+## Implementation blueprint cross-reference
+
+The executable engineering contract for this design is [[Production/Ruined Season Shop Catalog Expansion/Implementation Blueprint - Copy Economy Trading and UI]]. It defines Luau module ownership, server remote contracts, persistence semantics, cross-profile transfer recovery, match reservation/death-loss operations, client screen states, accessibility requirements and mandatory Studio/test acceptance gates. This document remains the product/design authority; the implementation blueprint supplies the coding contract.
