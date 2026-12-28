@@ -281,3 +281,15 @@ A second parity example: the validator's hard-coded Rookery expectation for RF_R
 - CI must report YAML schema validation, compiler validation, generated prototype structure validation and physical Studio review as separate evidence classes.
 
 A green greybox validation must not be used as evidence that the YAML files or runtime compiled manifest are correct.
+
+
+## 8. Latest optional-dependency cross-check — snapshot delta
+
+A refresh of the current PR #21 head YAML showed that the earlier Ashglass optional dependency finding in [[Development Intelligence/Deep Research - Five-Map Manifest to Runtime Conformance Audit]] is stale for the latest fetched snapshot: AF_RESTORE_SAFETY_LIGHTS now has an empty dependency list, matching the current generator/validator expectation. Do not carry that older mismatch forward as a current defect.
+
+The current confirmed optional dependency mismatch is Rookery Fairgrounds:
+- PR #21 YAML: RF_RESTORE_PUBLIC_LIGHTS depends on RF_RESTORE_FAIR_POWER.
+- Current generator and validator expected tables: no dependency.
+Resolve the canonical design choice and make the YAML, generated prototype and compiler share one source of truth.
+
+This update does not change the three map ObjectivePoint defects or the manifest-compiler omission documented above.
