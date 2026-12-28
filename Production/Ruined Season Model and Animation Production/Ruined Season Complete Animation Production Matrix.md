@@ -234,3 +234,7 @@ Apply [[Production/Ruined Season Model and Animation Production/Research Addendu
 
 ## Map runtime, streaming and navigation constraints
 Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Runtime Contracts Streaming and Navigation]] to all environmental Threat sequences and map-specific animation/VFX. Environmental state presentation must use stable MapId/MapVersion and authoritative hazard revisions; client effects must tolerate streaming and must never imply a hazard state that the server has not committed. Smoke, flood, fire, wind and storm visuals must preserve readable hazard boundaries, escape routes and counterplay.
+
+## Objective, Threat and MatchPlace branch reconciliation
+
+Apply [[Production/Ruined Season Model and Animation Production/Research Addendum - Five Map Branch Reconciliation Objective Transactions and Runtime Readiness]] before implementing map-specific clips or controller UI. ThreatService orchestration exists in draft source, but the concrete AbilityRuntime, numeric tuning and full MatchPlace composition remain unresolved. Animation markers remain presentation-only; authoritative ability phases, telegraph timing, effect commits and extraction outcomes belong to server services.
