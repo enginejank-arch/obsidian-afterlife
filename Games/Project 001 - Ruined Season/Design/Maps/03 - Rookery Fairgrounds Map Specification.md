@@ -100,3 +100,8 @@ Greybox tests must measure region readability, route ambiguity, cue discriminati
 ## Audio implementation cross-reference
 
 Use [[Production/Ruined Season Audio Production/Five-Map Audio Cue Ledgers and Runtime Source Reconciliation]] for RF region beds, objective cues, Tolling Bell/Mirror Lure/Ride Reversal/Showtime events and recipient rules. The inspected source catalog contains BELLMAN_FALSE_CALL and BELLMAN_RESONANCE_PULSE, but no approved one-to-one mapping to the four RF_* abilities; Ride Reversal and Showtime have no matching effect definitions in that catalog. Existing direct legacy Sound playback must be migrated or isolated behind the central audio registry, not duplicated.
+
+
+## Manifest point-integrity audit dependency
+
+See [[Production/Ruined Season Audio Production/PR21 Five-Map Manifest Objective-Point Cross-Reference Defect Audit]]. The inspected PR #21 draft manifest currently maps all six Rookery ObjectivePoints to RF_FIND_MAINTENANCE_ACCESS / RF_MAINTENANCE_TUNNEL, although the points represent power restoration, perimeter release, rescue signal and optional ledger/lights objectives. The required objective regions in the greybox generator differ for the latter nodes. Do not wire point audio, ObjectiveService bindings or map runtime from that draft until each point's ObjectiveId and RegionId match its interaction definition and canonical objective-region assignment.
