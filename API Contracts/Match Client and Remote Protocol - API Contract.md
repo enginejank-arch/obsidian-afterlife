@@ -76,3 +76,8 @@ Ping routes to [[PingService - API Contract]] only when the PingService is const
 ItemUse routes to a named UseItemCoordinator only when an item definition has an explicit approved effect owner, operation tuple and accessibility/fairness contract. Until then, generic ItemUse is disabled/rejected; no client-supplied item effect is executed.
 
 TrustedInteractionAdapter is the only server-side route from a client world-interaction intent to ObjectiveService/ResourceService/CraftingService/ShelterService. ThreatAbility and AttemptEscape use their dedicated owning services.
+
+
+## Audio event contract cross-reference
+
+See [[Production/Ruined Season Audio Production/Audio Gameplay Event Contracts and Authority Matrix]] for authoritative sound-trigger semantics. Audio is presentation only and consumes safe, server-authoritative, revisioned outcomes. Never treat a client intent, UI click, local countdown, prompt completion or animation marker as proof of gameplay success. Success cues follow committed domain state; stale revisions and duplicate EventIds/OperationIds are ignored. Critical audio retains visual/text equivalents.
