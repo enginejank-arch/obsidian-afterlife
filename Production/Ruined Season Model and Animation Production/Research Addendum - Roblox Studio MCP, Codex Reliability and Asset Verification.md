@@ -268,3 +268,62 @@ Game-source cross references (separate repository):
 - Source runtime integration: not performed.
 - Runtime/playtest verification: not performed.
 - Owner acceptance: pending.
+
+
+## 13. Additional verified Studio MCP operational details
+
+A closer review of the current Studio MCP documentation adds operational constraints that must be in Codex's runbook:
+
+- Every MCP tool call requires an explicit `studio_id`. Codex must call `list_roblox_studios`, identify the intended Studio instance by its place ID/name, and pass that ID explicitly. Do not rely on whichever Studio window happens to be focused.
+- A Studio instance can receive a new ID after a place is closed. Re-list connected Studio instances after close/open transitions and bind subsequent calls to the new ID.
+- Each Studio instance can have only one place open at a time. Opening a different place can require closing the currently open place first. Codex must verify and preserve unsaved work before switching.
+- `save_place` saves a new place version (for Roblox-hosted places) or saves the local file. The documentation explicitly says it does **not** publish. Treat Save, Publish and Release as distinct approval-controlled operations.
+- Studio MCP can list places, open Roblox places by PlaceId or local .rbxl/.rbxlx files, and operate with Team Create sessions. A listed place is not proof it is the intended production target; compare universe/place identity against owner-approved configuration.
+- MCP playtesting can follow supported teleports between places in the same experience without publishing. This is useful for validating Lobby → MatchPlace transfer and return, but it does not replace live multi-client, network-condition and production-server verification.
+- Player input simulation supports keyboard and mouse sequences and character navigation. Codex should use it for repeatable UI flows and interaction paths, while still testing touch/gamepad separately where the tool surface does not directly simulate them.
+- Screenshots are the default visual evidence. Use recorded video only for motion/timing issues that a still frame cannot establish.
+
+Source: https://create.roblox.com/docs/studio/mcp
+
+## 14. Animation asset save/export distinction
+
+Roblox's Animation Editor documentation distinguishes local work preservation from game-usable published assets:
+- Saving an animation stores a `KeyframeSequence` in Studio's `ServerStorage` and adds a reference under the rig's `AnimSaves` folder.
+- Local saved animation data is not the same as a published animation asset. Export the animation before the game references the published animation ID.
+- Local `ServerStorage` data does not replicate to clients. If a workflow intentionally requires clients to read a local sequence, the sequence and descendants must be placed in a client-accessible location, but the normal runtime should reference the published animation asset.
+- A looping animation does not interpolate from the final keyframe back to the first. Duplicate the first pose at the end when a seamless loop is required.
+- Priority controls which tracks override others. Select priorities against the actual Animate/controller stack and interruption matrix, not by copying arbitrary values.
+- Keyframe optimization is available, but always preview after optimization; do not optimize away contact, anticipation or silhouette-defining holds.
+
+**Codex acceptance rule:** a locally saved clip is `AnimationDraftSaved`; an exported clip with a verified ID is `AnimationPublished`; a clip loaded and tested on the target rig is `AnimationRuntimeVerified`; owner acceptance remains a separate status.
+
+Source: https://create.roblox.com/docs/animation/editor
+
+## 15. Additional performance controls for character and map assets
+
+Roblox's performance documentation gives more precise asset constraints:
+- For large NPC populations, server-simulated NPC animation can add server work and replication. Consider client-side animation for non-authoritative presentation, with server-owned state/action decisions and a clear fallback when an NPC streams in or out.
+- Static NPC-like display models may use an `AnimationController` rather than a `Humanoid` if they do not need Humanoid behavior. Moving actors may also use custom movement plus AnimationController when justified by complexity and tested against the chosen rig.
+- Disable unused Humanoid states on NPCs. Avoid frequent avatar hierarchy mutation, scaling and attachment churn.
+- For custom procedural animation, Roblox recommends using `Motor6D.Transform` rather than repeatedly changing `C0`/`C1`.
+- Reuse identical mesh and texture assets when repeating props to benefit from instancing; importing one giant scene with unique duplicate mesh IDs can undermine draw-call reduction.
+- Excessive decals, textures, particles, transparent overdraw, shadow casters and high RenderFidelity can dominate rendering costs. The map asset review must count repeated unique meshes/materials and evaluate dense vista frames, not only isolated props.
+- Moving skinned MeshParts outside a Humanoid model can trigger spatial FastCluster rebuilds; do not add a Humanoid as a blanket optimization. Apply the documented workaround only to moving skinned models where measurements justify it.
+
+**Ruined Season application:** each map kit must include at least one stress scene representing the densest intended vista, the most active environmental Threat state, and the maximum expected player/prop concentration. Record Render Stats and MicroProfiler captures on target devices before setting numeric budgets.
+
+Source: https://create.roblox.com/docs/performance-optimization/improve
+
+## 16. Revised preflight checklist
+
+Before any Codex asset work begins, confirm all of the following:
+- [ ] Connected Studio instance enumerated; exact `studio_id` and place ID recorded.
+- [ ] Universe, place, environment and owner-approved target branch confirmed.
+- [ ] Unsaved work checked before any place switch.
+- [ ] Correct Rojo project mapping and source revision identified.
+- [ ] Actual rig fingerprints captured; target animation class and duration constraints known.
+- [ ] AssetGapRegister reconciled with both live Studio and source repo.
+- [ ] Candidate model/animation proof approved against canonical art direction.
+- [ ] Collision/render separation, streaming behavior and performance sampling plan defined.
+- [ ] Save, publish and deployment approvals treated as separate gates.
+- [ ] Runtime test plan includes interruption, network delay, respawn, streaming, device input and failure recovery.
