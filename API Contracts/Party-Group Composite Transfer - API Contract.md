@@ -1,7 +1,7 @@
 # Ruined Season — Party-Group Composite Transfer Contract
 
 **Version:** 2.0 (proposed integration contract)  
-**Status:** Adapter required; PR #93 composite primitives are not directly PartyService-compatible  
+**Status:** Group-scoped adapter implemented in draft PR #120; runtime verification pending  
 **Implementation issue:** Obsidian #95 / #96
 
 ## 1. Required distinction
@@ -79,3 +79,16 @@ Creation rejects duplicate groups/users, mixed MapIds, invalid Party sizes, inco
 - V1 L_<LobbyId> regression tests remain green.
 
 **This contract requires a new group-scoped adapter; PR #93's current lobby-scoped coordinator is not directly compatible.**
+
+## 8. Implementation evidence — PR #120
+
+- CompositeMatchTransfer schema now persists one M_<MatchId> aggregate with ReservationId and exact PartyService group-lock identity: GroupId, GroupKind, GroupGeneration, RoleEligibility, LobbyId, MapId, expected/locked lobby and group revisions, StartToken, source JobId/PlaceId, exact UserIds and Members.
+- Multiple queue groups from the same social LobbyId are explicitly supported; LobbyId is not a unique key within a composite match.
+- CompositeMatchTransfer validates party size (2–3), solo size (1), unique group/user membership, exact member join metadata, ControllerOrSurvivor eligibility, lock revisions and per-player transfer attempts.
+- MatchRecordRepository adds M_<MatchId> ReadMatch/UpdateMatch while preserving L_<LobbyId> V1 reads/writes through one writer and one DataStore.
+- MatchBackend adds PrepareCompositeMatch, group claim/launch, LaunchUnknown, definitive failure, arrival and reconciliation methods. It validates the trusted source-group lock snapshot and teleports only the exact local group.
+- MatchCoordinator.BeginCompositeTransfer dispatches a locked local group without calling LobbyService.MarkTransferring or completing the social lobby.
+- MatchArrivalService accepts both V1 lobby transfers and V2 composite transfers; V2 admission checks MatchId, GroupId, exact player attempt, source PlaceId/GameId and reserved-server identity.
+- Registered tests cover same-lobby multiple parties, exact group lock/attempt state, LaunchUnknown/arrival, full roster completion, invalid group/role/lock data, L_/M_ namespace isolation and no lobby-wide state transition.
+
+**Evidence limitation:** Source changes and TestService cases are authored. Luau parser/analyzer, TestService, DataStore concurrency, TeleportAsync, reserved-server and multiplayer Studio execution are unavailable in this environment. MatchPlace gameplay composition and the MatchmakingQueueService worker remain separate blockers.
