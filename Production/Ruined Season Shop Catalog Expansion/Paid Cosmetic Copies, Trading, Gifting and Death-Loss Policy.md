@@ -94,6 +94,35 @@ Paid cosmetic copies may be transferred to Roblox friends in the experience, sub
 - Rate-limit new offers, confirmations and cancellations; maintain a support/audit trail; provide clear refusal reasons and safe cancellation before commit.
 - Third-party sales, real-money trades, off-platform deals and cash-convertible rewards are prohibited. Roblox Community Standards apply.
 
+### 4.1 Non-forcing invitation and pending-inbox UX
+
+- Sending a trade/gift request never opens a menu on the recipient's client and never steals focus, changes camera, blocks controls or interrupts gameplay.
+- The recipient receives a compact, non-blocking notification/toast: sender display name, request type (trade or gift), short expiry indicator, and **Accept**, **Decline** and **Later** actions.
+- **Later** or dismissing the toast does not decline the request. The invitation remains pending and is discoverable in the optional Junction **Exchange → Pending** inbox until it expires or is otherwise invalidated.
+- The recipient may also open Exchange manually at any time in the Waiting Room and accept or decline from the Pending list. The menu is never forced open because an invitation arrived.
+- Accepting from either the toast or Pending inbox is an explicit user action. Only after acceptance does the focused trade/gift session surface open for both participants. No item is transferred by accepting an invitation.
+- Proposed default invitation expiry is 60 seconds, stored as a server deadline and configurable from one source of truth. Expiry removes the pending item from the active inbox and records a terminal result; it never affects inventory.
+- Limit duplicate invitations and apply server-side per-sender/per-recipient rate limits. Repeated requests must not flood notifications. A dismissed or ignored invitation must not be silently reissued.
+- If a player is already in a trade session, queued for a match, or in a MatchPlace, new invitations are rejected or retained only as a clearly marked pending request according to the Waiting Room-only V1 boundary; do not pop open a modal during active play.
+
+### 4.2 Mutual offer agreement and five-second commit countdown
+
+1. The trade session opens only after the recipient explicitly accepts the invitation.
+2. Both players independently add/remove available copy quantities to their own offer. The server resolves each quantity to concrete CopyIds; clients never choose or assert trusted CopyIds.
+3. Every offer edit increments a server-owned `OfferRevision` and changes the canonical `OfferFingerprint`. It clears both players' prior Ready/Agree state.
+4. Each participant presses **Confirm Offer** to agree to the exact same OfferRevision and OfferFingerprint. One player's confirmation is not enough.
+5. Only when both current confirmations match the current immutable offer revision/fingerprint and all validation is green does the server enter `Countdown`.
+6. The server owns a fixed **five-second** countdown and sends a server-time deadline plus the offer revision/fingerprint. Both clients render the same countdown from that deadline; clients do not decide when the trade is accepted.
+7. During the countdown either participant may press **Cancel Trade**. Any offer edit, decline, disconnect, player departure, friendship change, policy denial/error, price-level mismatch/error, profile lease loss, CopyId no longer available, inventory revision conflict or other eligibility failure cancels the countdown and returns the session to a non-committed state or aborts it.
+8. At zero, the server performs final validation against both current profiles, policy responses, price levels when applicable, exact offer revision/fingerprint, item reservations and session membership. It then begins the durable transfer transaction.
+9. The five-second timer reaching zero is not itself proof of success. Clients show **Completing trade…** while the durable transfer coordinator resolves the commit. Show **Trade complete** only after the server reports the durable `Completed` state.
+10. If a durable commit may have happened but its result is unknown, show **Trade pending recovery** and reconcile the same TransferId. Never restart with a new TransferId or return escrowed items based only on a timeout.
+
+The offer must be fully visible to both players throughout review and countdown: exact item name, category and quantity on each side, clear give/receive labels, and the death-loss disclosure for Survivor outfits and Threat presentations. No hidden add-on, random selection, last-frame offer mutation or changing price/contents is permitted.
+
+**Canonical UX states:** InvitePending, InviteAccepted, InviteDeclined, InviteExpired, Negotiating, OfferUpdated, ReadyByOne, BothReady, Countdown, Completing, Completed, Cancelled, Rejected, Expired and RecoveryPending. The server owns every state transition; clients render server snapshots and submit bounded intent only.
+
+
 Roblox's PolicyService reference defines `IsPaidItemTradingAllowed`: when true, a player may trade virtual items purchased with in-experience currency or Robux. Its paid-item trading policy says users for whom the flag is not true must not access paid-item trading. [PolicyService](https://create.roblox.com/docs/reference/engine/classes/PolicyService) · [Paid random items and per-user policy](https://create.roblox.com/docs/production/monetization/paid-random-items).
 
 ## 5. Regional/Managed Pricing transfer safeguards
