@@ -117,15 +117,18 @@ function CraftingService:_eligible(player: any, recipe: any, stationContext: any
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return false, "InvalidPlayer"
 	end
-	local ok, reason = self._validatePlayer(player, recipe)
+	local policyOk, ok, reason = pcall(self._validatePlayer, player, recipe)
+	if not policyOk then return false, "PlayerEligibilityPolicyError" end
 	if not ok then return false, reason or "PlayerNotEligible" end
-	local phase = self._getPhase()
+	local phaseOk, phase = pcall(self._getPhase)
+	if not phaseOk then return false, "MatchPhaseUnavailable" end
 	if typeof(recipe.AllowedPhases) == "table" and recipe.AllowedPhases[phase] ~= true then
 		return false, "PhaseNotAllowed"
 	end
 	if recipe.RequiredStationTag ~= nil then
 		if self._validateStation == nil then return false, "StationValidatorUnavailable" end
-		local stationOk, stationReason = self._validateStation(player, stationContext, recipe)
+		local stationCallOk, stationOk, stationReason = pcall(self._validateStation, player, stationContext, recipe)
+		if not stationCallOk then return false, "StationPolicyError" end
 		if not stationOk then return false, stationReason or "InvalidStation" end
 	end
 	return true, nil

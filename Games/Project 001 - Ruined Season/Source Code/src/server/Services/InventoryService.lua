@@ -208,8 +208,8 @@ function InventoryService:CreateInventory(player: any)
 	if typeof(player) ~= "Instance" or not player:IsA("Player")
 		or player.Parent ~= self._players then return false, nil, "InvalidPlayer" end
 	if self._inventories[player.UserId] ~= nil then return false, nil, "InventoryAlreadyExists" end
-	local eligible, eligibilityReason = self._isEligible(player)
-	if not eligible then return false, nil, eligibilityReason or "PlayerNotEligible" end
+	local policyOk, eligible, eligibilityReason = pcall(self._isEligible, player)
+	if not policyOk or not eligible then return false, nil, eligibilityReason or "PlayerNotEligible" end
 	local inventory = {
 		MatchId = self._matchId, UserId = player.UserId, Player = player,
 		Items = {}, CurrentWeight = 0, MaxWeight = self._maxWeight, Revision = 0,

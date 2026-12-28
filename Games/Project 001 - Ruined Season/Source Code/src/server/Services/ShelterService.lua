@@ -125,9 +125,11 @@ function ShelterService:CanPlace(player: any, buildableId: string, placementRequ
 	if typeof(player) ~= "Instance" or not player:IsA("Player") or player.Parent ~= self._players then
 		return "Rejected", nil, "InvalidPlayer"
 	end
-	local eligible, eligibilityReason = self._validatePlayer(player, definition)
+	local playerPolicyOk, eligible, eligibilityReason = pcall(self._validatePlayer, player, definition)
+	if not playerPolicyOk then return "Unavailable", nil, "PlayerEligibilityPolicyError" end
 	if not eligible then return "Rejected", nil, eligibilityReason or "PlayerNotEligible" end
-	local ok, validated, reason = self._validatePlacement(player, definition, placementRequest, self._context)
+	local placementPolicyOk, ok, validated, reason = pcall(self._validatePlacement, player, definition, placementRequest, self._context)
+	if not placementPolicyOk then return "Unavailable", nil, "PlacementPolicyError" end
 	if not ok then return "Rejected", nil, reason or "InvalidPlacement" end
 	return "Allowed", copy(validated), nil
 end

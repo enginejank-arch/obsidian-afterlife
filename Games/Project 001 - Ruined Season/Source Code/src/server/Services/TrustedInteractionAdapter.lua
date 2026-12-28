@@ -184,9 +184,11 @@ function TrustedInteractionAdapter:HandleInteraction(player: any, requestEnvelop
 	if count >= MAX_OPERATIONS then return "Unavailable", nil, "InteractionLedgerFull" end
 	local worldOk, worldReason = self:_validateWorld(player, definition)
 	if not worldOk then return "Rejected", nil, worldReason end
-	local allowed, policyReason = self._allowRequest(player, definition, requestEnvelope)
+	local policyCallOk, allowed, policyReason = pcall(self._allowRequest, player, definition, requestEnvelope)
+	if not policyCallOk then return "Unavailable", nil, "InteractionPolicyUnavailable" end
 	if not allowed then return "Rejected", nil, policyReason or "InteractionRateLimited" end
-	local context = self._getContext(player)
+	local contextCallOk, context = pcall(self._getContext, player)
+	if not contextCallOk then return "Unavailable", nil, "MatchContextUnavailable" end
 	if typeof(context) ~= "table" or context.MatchId ~= self._context.MatchId
 		or context.MapVersion ~= self._context.MapVersion or context.InRoster ~= true then
 		return "Rejected", nil, "PlayerNotInActiveMatch"

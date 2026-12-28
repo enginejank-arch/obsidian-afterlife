@@ -7,6 +7,7 @@ ResourceService.__index = ResourceService
 
 local MAX_REQUEST_ID = 40
 local MAX_NODE_ID = 48
+local MAX_OPERATIONS = 512
 
 local function isPositiveInteger(value: any): boolean
 	return typeof(value) == "number" and value == value
@@ -145,6 +146,9 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 		local replayStatus = if previous.Status == "Succeeded" then "AlreadyApplied" else previous.Status
 		return replayStatus, copy(previous), previous.Reason
 	end
+	local operationCount = 0
+	for _ in pairs(self._requests) do operationCount += 1 end
+	if operationCount >= MAX_OPERATIONS then return "Unavailable", nil, "CollectionLedgerFull" end
 	local node = self._nodes[nodeInstanceId]
 	if node == nil then return "Rejected", nil, "ResourceNodeNotFound" end
 	if node.Instance.Parent == nil or not node.Instance:IsDescendantOf(self._context.Model) then
@@ -180,7 +184,8 @@ function ResourceService:CollectResource(player: any, nodeInstanceId: string, cl
 	end
 
 	if self._validateCollector ~= nil then
-		local ok, reason = self._validateCollector(player, node)
+		local policyOk, ok, reason = pcall(self._validateCollector, player, node)
+		if not policyOk then return releaseClaim("Unavailable", "CollectorPolicyError") end
 		if not ok then return releaseClaim("Rejected", reason or "CollectorNotEligible") end
 	end
 	local inventorySnapshot, inventoryReason = self._inventory:GetInventorySnapshot(player)
