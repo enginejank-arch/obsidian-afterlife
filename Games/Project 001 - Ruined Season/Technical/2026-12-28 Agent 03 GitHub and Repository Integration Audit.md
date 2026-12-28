@@ -118,12 +118,12 @@ OD-071 is recorded as owner-approved in PR #141 and its supporting PR #132, but 
 PR #69: https://github.com/enginejank-arch/Afterlife/pull/69
 
 - Head: codex/agent1-gameplay-runtime-factory-20261228
-- Head SHA inspected: 68e6f9f6c75071b91ca282c3a8e47ba144ac9af4
+- Head SHA inspected: 1515dacef45d99291a40c791f9bff240fc9d2269
 - Base: codex/afterlife-policy-results-port-v1
 - Draft, open, unmerged.
 - GitHub reports the branch mergeable against its declared base.
-- Latest Luau syntax and project validation check passed; the AFTERLIFE QA workflow is queued on this head, so no current full QA result is established.
-- Compare against main: 902 commits ahead and 11 behind, 254 changed files.
+- Latest Luau syntax and project validation and AFTERLIFE QA workflows are both in progress on this head; no completed current-head result is established.
+- Compare against main: 928 commits ahead and 11 behind, 254 changed files.
 
 This is a large stacked integration branch, not a small standalone PR. It includes MatchPlace startup coordination, GameplayRuntimeFactory, MatchRuntimeService, durable transfer-attempt work, selected matchmaking worker modules and imports from Agent 02.
 
@@ -153,7 +153,7 @@ PR #79: https://github.com/enginejank-arch/Afterlife/pull/79
 - Head SHA inspected: f0b5c3f987d2189526a64683a27e3ed05fdb21b7
 - Base: codex/agent1-gameplay-runtime-factory-20261228 at an older base SHA.
 - Draft, open; no check runs were returned for the current head.
-- Compared with the current PR #69 head: 123 commits ahead and 213 behind, 29 changed files. GitHub currently reports this PR branch non-mergeable.
+- Compared with the current PR #69 head: 140 commits ahead and 210 behind, 31 changed files. GitHub currently reports this PR branch non-mergeable.
 
 The PR adds a large map-content tranche: map manifest projection, compiler, resource definition compiler, interaction resolver, MapLoader validation, Studio greybox authoring scripts and associated tests. It does not provide physical Roblox map assets or Studio verification.
 
@@ -182,7 +182,7 @@ PR #78: https://github.com/enginejank-arch/Afterlife/pull/78
 - Head: qa/agent5-release-validation-20261228
 - Head SHA inspected: 91c6c7bccecf0dbc781cbc100446975fd7a31035
 - Draft, open.
-- Compared with current PR #69 head: 0 commits ahead and 137 behind; this QA branch is a stale snapshot of Agent 01 integration.
+- Compared with current PR #69 head: 0 commits ahead and 163 behind; this QA branch is a stale snapshot of Agent 01 integration.
 
 Latest observed checks:
 - Rojo mapping and registered-test inventory: passed.
@@ -235,10 +235,10 @@ The latest open draft PR graph now includes parallel agent deliverables:
 | Obsidian #141 | Agent 02 | 12 ahead / 1 behind main; 6 files | OD-070–OD-072 owner-decision reconstruction. Main sync pending; current authority update candidate. |
 | Obsidian #142 | Agent 01 | 8 ahead / 0 behind main; 3 files | Live integration audit. Its Research/108 file still carries the 10:43 OD-070-unsupported status and predates PR #141 and current PR #69 source reconciliation; update before treating it as current. |
 | Obsidian #144 | Agent 06 | 52 ahead / 1 behind main; 16 files | Visual asset reconciliation, Studio-only landmark/Threat prototype builders and validator, visual safety contract. No production model package or Studio execution evidence. |
-| Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 285-row branch inventory and 14-item blocker register. Draft, not merged. |
+| Obsidian #145 | Agent 03 | 36 ahead / 1 behind main; 4 files | This repository audit, 287-row branch inventory and 14-item blocker register. Draft, not merged. |
 | Obsidian #146 | Agent 08 | 38 ahead / 1 behind main; 24 files | Performance diagnostics, objective/lobby indexing and operational instrumentation. Tests authored, not executed; no measured performance baseline. Queue service remains unintegrated. |
 | Obsidian #147 | Agent 05 | 1 ahead / 1 behind main; 1 file | Five-map objective parity and runtime gameplay contract. Explicitly a handoff proposal, not canon amendment or test authorization. |
-| Afterlife #92 | Agent 08 QA | 7 ahead / 28 behind current PR #69; 6 files | OD-070 focused test/document changes. The run tested older source head c349b3c; rebase and rerun against current PR #69. |
+| Afterlife #92 | Agent 08 QA | 7 ahead / 54 behind current PR #69; 6 files | OD-070 focused test/document changes. The run tested older source head c349b3c; rebase and rerun against current PR #69. |
 
 The Agent 02 PR #141 register records 72 approved decisions and zero known rejected decisions. Agent 01's Research/108 file in PR #142 still says OD-070 is unsupported, but its latest content is timestamped 10:43 and predates the later PR #69 source reconciliation and PR #141. Treat the stale audit paragraph as a documentation update task, not a current policy veto.
 
@@ -261,7 +261,7 @@ The Afterlife repository has multiple unlinked Agent 03 map branches:
 - agent3/interaction-manifest-resolver-20261228 — 618 ahead / 11 behind main, 183 changed files.
 - agent3/interaction-resolver-current-20261228 — 679 ahead / 11 behind main, 185 changed files.
 - agent3/manifest-compiler-catalog-integration-20261228 — 625 ahead / 11 behind main, 183 changed files.
-- agent3/map-content-runtime-integration-20261228 — current PR #79 head; 24 changed files, but 71 ahead / 105 behind current Agent 01 head.
+- agent3/map-content-runtime-integration-20261228 — current PR #79 head; 31 changed files, but 140 ahead / 210 behind current Agent 01 head.
 - codex/rs-map-manifest-identity-parity — 273 ahead / 11 behind main, 62 changed files.
 - codex/rs-three-map-manifest-authoring — 270 ahead / 11 behind main, 61 changed files.
 - implementation/five-map-runtime-registration — 118 ahead / 11 behind main, 23 changed files.
