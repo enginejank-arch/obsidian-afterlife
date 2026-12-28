@@ -151,3 +151,18 @@ R17–R21 are binding:
 - R21: network simulation at 50–150 ms in each direction; privacy-safe production Observability; keep authored, executed, Studio, physical-device and live evidence distinct.
 
 Static source audit found the draft lobby UI calls clearContent() on every render, and its gateway uses yielding InvokeServer(). Treat these as review findings and required follow-ups, not as permission to replace the legacy server protocol without approval. PR #13 is a stacked draft; inspect its exact base/head and current Studio DataModel before implementation.
+
+
+## Additional mandatory research: presentation systems and localization
+
+Read [[Research/2026-12-27 Ruined Season Camera Animation Audio Asset Loading and Localization Research]] before implementing the presentation stack.
+
+R22–R27 are binding:
+- R22: one CameraController; CurrentCamera/respawn recovery; valid subject and restored mode; reduced-motion/shake and spectator privacy.
+- R23: server-created Animator replication; cached tracks; markers are presentation-only; ability hit/effect windows remain server-owned.
+- R24: modular Audio API or approved legacy exception; deterministic mix/duck/voice lifecycle; caption/visual parity; mono/mute/low-effects and Threat-information privacy tests.
+- R25: staged essential asset preloading; on-demand optional assets; explicit per-asset failures and fallbacks; never gate readiness on RequestQueueSize.
+- R26: async translator with fallback; localization keys and formatting arguments; Largest PreferredTextSize, long-string and supported RTL tests.
+- R27: end-to-end semantic cue trace across HUD, caption, audio, animation and accessibility fallback, including duplicate/stale/cancel/reconnect cases.
+
+The vault-side AFTERLIFEAudioController prototype is not production-ready. Its single-Sound one-shot model is not polyphonic; critical duck delayed restores can race; cleanup leaves SoundGroups and pending tweens/tasks; MasterVolume does not cover the Critical group; and exact distance input can leak hidden Threat information. Do not copy this prototype directly into runtime source.
