@@ -67,3 +67,17 @@ Prototype choices: low directional front, sparse flame masses, layered smoke and
 - [ ] Studio execution and device review completed before any verification claim.
 
 **Current verification:** source authored and statically reviewed; no Roblox Studio execution or visual playtest performed.
+
+## Greybox anchor reconciliation — 28 December 2026
+
+Agent 06 checked the exact region IDs against Agent 03's current studio/BuildFiveMapGreyboxes.lua. All configured region IDs exist in the generator. The generator creates each RegionVolume at the authored region center plus 22 studs vertically, with a volume size of 82 × 48 × 72 studs; both Agent 06 builders subtract the same 22-stud offset to recover the authored region center. This is a source-level hierarchy/placement check only, not Studio visual verification.
+
+| Map | Landmark prototype region IDs |
+|---|---|
+| Hollow Forest | HF_FOREST_EDGE; HF_FACILITY_EXTERIOR; HF_UNDERGROUND_FACILITY |
+| Rookery Fairgrounds | RF_MAIN_GATE; RF_MIRROR_PAVILION; RF_CAROUSEL_GRANDSTAND |
+| Ashglass Foundry | AF_FURNACE_HALL; AF_CASTING_FLOOR; AF_PUMP_COOLING_PLANT |
+| Forgotten Valley | FV_CIVIC_EMERGENCY_DISTRICT; FV_UTILITY_DISTRICT; FV_MOUNTAIN_EVAC_ROUTE |
+| Cinderline Ridge | CR_RANGER_STATION; CR_WATER_TANK_CREEK; CR_LOOKOUT; CR_NORTH_FIREBREAK |
+
+The Threat presentation anchors are HF_DEEP_WOODLAND, RF_MIDWAY, AF_FURNACE_HALL, FV_FLOOD_CORRIDOR and CR_RIDGE_ROAD, respectively. All five are present in the same generator source.
